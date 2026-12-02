@@ -196,7 +196,7 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .loop{margin-top:56px;background:var(--forest);color:var(--bone);border-radius:16px;padding:clamp(20px,3vw,40px)}
 .loop .tier{color:var(--sage);margin:0 0 8px}
 .loop h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;max-width:34ch}
-.loop-fig{margin:26px 0 6px}
+.loop-fig{margin:30px 0 10px}
 .loop :is(.loop-fig,.loop-figv) svg{display:block;width:100%;height:auto;overflow:visible}
 .loop :is(.loop-fig,.loop-figv) text{font-family:"Inter Tight",sans-serif;font-size:15px;fill:var(--bone)}
 .loop :is(.loop-fig,.loop-figv) .lbl{fill:var(--sage);text-anchor:middle;transition:fill .3s}
@@ -214,6 +214,18 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .loop :is(.loop-fig,.loop-figv) .st:focus-visible rect{stroke:var(--bone);stroke-width:2}
 .loop :is(.loop-fig,.loop-figv) .spoke{fill:none;stroke:var(--sage);stroke-opacity:.6;stroke-dasharray:3 4}
 .loop :is(.loop-fig,.loop-figv) .spl{font-size:13px}
+.loop :is(.loop-fig,.loop-figv) .ttl{font-size:21px;font-weight:500;text-anchor:middle;letter-spacing:-.02em;cursor:pointer}
+.loop :is(.loop-fig,.loop-figv) .ttl.on{fill:var(--orange)}
+.loop :is(.loop-fig,.loop-figv) .dsc{font-size:13.5px;fill:var(--sage);text-anchor:middle}
+.loop :is(.loop-fig,.loop-figv) .num{font:500 12px "JetBrains Mono",monospace;fill:var(--orange);text-anchor:middle}
+.loop :is(.loop-fig,.loop-figv) .inp{font-size:14px;fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) .inh{font-size:13px;font-weight:600;fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) .fan{fill:none;stroke:var(--sage);stroke-opacity:.45}
+.loop :is(.loop-fig,.loop-figv) .main{fill:none;stroke:var(--orange);stroke-width:1.5}
+.loop :is(.loop-fig,.loop-figv) .ico rect{fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) .st.on .ico rect{fill:var(--ink)}
+.loop :is(.loop-fig,.loop-figv) .end rect.b{fill:none;stroke:var(--orange);stroke-width:1.5}
+.loop :is(.loop-fig,.loop-figv) .end .ico rect{fill:var(--orange)}
 .loop-bd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:start;border-top:1px solid var(--hair);padding-top:24px}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 20px;padding:0;list-style:none}
 .steps button{font:500 12px "JetBrains Mono",monospace;color:var(--sage);background:none;border:1px solid var(--hair);border-radius:999px;padding:0 12px;height:34px;cursor:pointer}
@@ -348,8 +360,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div id="cases"></div>
   <div class="loop" id="loop">
    <div class="loop-hd"><p class="tier">How I build the evidence package</p><h3>Every assertion answered, then round again until the lab agrees.</h3></div>
-   <div class="loop-fig"><svg viewBox="0 0 1120 214" id="loopsvg" role="group" aria-label="Evidence package loop. Seven steps left to right, then back to the start for the next lab round; select a step to read what it involves."></svg></div>
-   <div class="loop-figv"><svg viewBox="0 0 400 560" id="loopsvgv" role="group" aria-label="Evidence package loop. Seven steps top to bottom, then back to the start for the next lab round; select a step to read what it involves."></svg></div>
+   <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Inputs feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
+   <div class="loop-figv"><svg viewBox="0 0 400 700" id="loopsvgv" role="group" aria-label="Evidence package loop. Six steps top to bottom; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-bd">
     <div><div class="detail" id="detail" aria-live="polite"></div>
     <div class="loop-ctl"><button type="button" id="loopplay">Pause</button><span class="mono">Select any step, or use the arrow keys.</span></div></div>
@@ -513,35 +525,53 @@ const LOOP=[
  {s:'Lab review',t:'Accredited lab review',p:'The lab checks the package against its tester evidence (TE) requirements and comes back with comments, assertion by assertion.',out:'Answers to every lab comment.',ref:'ISO/IEC 24759 TE requirements'},
  {s:'Revise',t:'Revise and go again',p:'Each comment traces back to an assertion. I fix the map, the FSM, the VE document or the Security Policy, and the package goes round again.',out:'An updated package for the next round.',ref:'Back to the assertion map'}
 ];
-const LS=document.getElementById('loopsvg'),LN=LOOP.length,LY=96,lpx=i=>70+i*163;
-LS.innerHTML=`<defs><marker id="lah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`+
- LOOP.map((_,i)=>i?`<path class="seg" data-i="${i}" marker-end="url(#lah)" d="M${lpx(i-1)+26} ${LY}H${lpx(i)-27}"/>`:'').join('')+
- `<path class="seg ret" data-i="0" marker-end="url(#lah)" d="M${lpx(LN-1)} ${LY+60}V176Q${lpx(LN-1)} 190 ${lpx(LN-1)-14} 190H${lpx(0)+14}Q${lpx(0)} 190 ${lpx(0)} 176V${LY+62}"/>`+
- `<rect x="${(lpx(0)+lpx(LN-1))/2-92}" y="180" width="184" height="20" fill="var(--forest)"/><text class="rlab" data-i="0" x="${(lpx(0)+lpx(LN-1))/2}" y="194">NEXT LAB ROUND ↺</text>`+
- `<path class="spoke" d="M${lpx(0)} 34V${LY-28}"/><text class="spl" x="${lpx(0)-30}" y="24" style="fill:var(--sage)">Module boundary agreed</text>`+
- `<path class="spoke" d="M${lpx(5)} ${LY-28}V34"/><text class="spl" x="${lpx(5)}" y="24" text-anchor="middle" style="fill:var(--orange)">To CMVP: #5493, #4931 ↗</text>`+
- LOOP.map((l,i)=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${l.t}" transform="translate(${lpx(i)} ${LY})"><rect x="-24" y="-24" width="48" height="48" rx="10"/><text y="5">0${i+1}</text></g>`+
- `<text class="lbl" data-i="${i}" x="${lpx(i)}" y="${LY+50}">${l.s}</text>`).join('');
-const LV=document.getElementById('loopsvgv'),vy=i=>70+i*64,VX=74;
-LV.innerHTML=`<defs><marker id="lahv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`+
- LOOP.map((_,i)=>i?`<path class="seg" data-i="${i}" marker-end="url(#lahv)" d="M${VX} ${vy(i-1)+22}V${vy(i)-23}"/>`:'').join('')+
- `<path class="seg ret" data-i="0" marker-end="url(#lahv)" d="M${VX-22} ${vy(LN-1)}H30Q18 ${vy(LN-1)} 18 ${vy(LN-1)-12}V${vy(0)+12}Q18 ${vy(0)} 30 ${vy(0)}H${VX-24}"/>`+
- `<rect x="10" y="${(vy(0)+vy(LN-1))/2-62}" width="16" height="124" fill="var(--forest)"/><text class="rlab" data-i="0" transform="translate(22 ${(vy(0)+vy(LN-1))/2}) rotate(-90)">NEXT LAB ROUND ↺</text>`+
- `<path class="spoke" d="M${VX} 18V${vy(0)-24}"/><text class="spl" x="${VX+12}" y="22" style="fill:var(--sage)">Module boundary agreed</text>`+
- `<path class="spoke" d="M206 ${vy(5)}H230"/><text class="spl" x="236" y="${vy(5)+5}" style="fill:var(--orange)">To CMVP: #5493, #4931</text>`+
- LOOP.map((l,i)=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${l.t}" transform="translate(${VX} ${vy(i)})"><rect x="-21" y="-21" width="42" height="42" rx="9"/><text y="5">0${i+1}</text></g>`+
- `<text class="lbl" data-i="${i}" x="${VX+38}" y="${vy(i)+6}" style="text-anchor:start;font-size:17px">${l.s}</text>`).join('');
+const LS=document.getElementById('loopsvg'),LN=LOOP.length,LV=document.getElementById('loopsvgv');
+const DSC=['Every applicable AS|mapped to evidence.','States and transitions,|checked against code.','Noise data, incl. memory|latency; 90B tests.','Evidence for each|VE requirement.','The public document|posted with the cert.','Lab checks TE, then|comments come back.'];
+const GLY=[['11011110','11000000','00000000','11011110','11000000','00000000','11011110','11000000'],
+ ['01100000','01100000','00100000','00111100','00100110','00100110','00100000','01100000'],
+ ['00010000','00010010','01010010','01011010','11111111','01011010','01001010','00001000'],
+ ['01111100','01000110','01011111','01000001','01011101','01000001','01011101','01111111'],
+ ['01111110','11111111','11100111','11011011','11100111','01111110','00111100','00011000'],
+ ['00111000','01000100','10000010','10000010','01000100','00111110','00000111','00000011']];
+const SEAL=['00000000','00000011','00000111','10001110','11011100','01111000','00110000','00000000'];
+const ico=(g,c)=>`<g class="ico">`+g.map((r,y)=>[...r].map((v,x)=>v==='1'?`<rect x="${(x-4)*c}" y="${(y-4)*c}" width="${c}" height="${c}"/>`:'').join('')).join('')+`</g>`;
+const marker=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents','Noise-source data','Self-test results'];
+/* desktop */
+{const TY=180,tx=i=>330+i*150,J=258,iy=k=>112+k*34;
+ LS.innerHTML=marker('lah')+`<text class="inh" x="0" y="84">What I start from</text>`+
+ INP.map((t,k)=>`<text class="inp" x="0" y="${iy(k)+5}">${t}</text><path class="fan" d="M170 ${iy(k)}C215 ${iy(k)} 210 ${TY} ${J} ${TY}"/>`).join('')+
+ `<path class="main" marker-end="url(#lah)" d="M${J} ${TY}H${tx(0)-36}"/>`+
+ [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lah)" d="M${tx(i-1)+32} ${TY}H${tx(i)-36}"/>`).join('')+
+ `<path class="main" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}C1150 ${TY} 1150 ${TY} 1150 ${60+34}"/>`+
+ `<g class="end" transform="translate(1150 60)"><rect class="b" x="-28" y="-28" width="56" height="56" rx="12"/>${ico(SEAL,4)}</g><text class="inh" x="1108" y="56" text-anchor="end" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="1108" y="76" style="text-anchor:end">#5493 · #4931</text>`+
+ `<path class="seg ret" data-i="6" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}H1168Q1190 ${TY} 1190 ${TY+22}V396Q1190 410 1176 410H112Q98 410 98 396V${iy(5)+22}"/>`+
+ `<rect x="${(1190+98)/2-170}" y="398" width="340" height="24" fill="var(--forest)"/><text class="rlab" data-i="6" x="${(1190+98)/2}" y="414" style="cursor:pointer">07 · LAB COMMENTS FEED THE NEXT ROUND ↺</text>`+
+ `<path class="spoke" d="M${tx(0)} 66V${TY-38}"/><text class="spl" x="${tx(0)}" y="56" text-anchor="middle" style="fill:var(--sage)">Module boundary agreed</text>`+
+ [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${tx(i)} ${TY})"><rect x="-32" y="-32" width="64" height="64" rx="12"/>${ico(GLY[i],4)}</g>`+
+ `<text class="num" x="${tx(i)}" y="${TY+64}">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${tx(i)}" y="${TY+94}">${LOOP[i].s}</text>`+
+ DSC[i].split('|').map((d,k)=>`<text class="dsc" x="${tx(i)}" y="${TY+120+k*19}">${d}</text>`).join('')).join('');}
+/* phones */
+{const VX=80,vy=i=>112+i*84;
+ LV.innerHTML=marker('lahv')+`<text class="inh" x="0" y="18">What I start from</text><text class="dsc" x="0" y="40" style="text-anchor:start">ISO/IEC 24759 · SP 800-140 · source code</text><text class="dsc" x="0" y="60" style="text-anchor:start">design docs · noise-source data · self-tests</text><path class="main" marker-end="url(#lahv)" d="M${VX} 70V${vy(0)-36}"/>`+
+ [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lahv)" d="M${VX} ${vy(i-1)+30}V${vy(i)-34}"/>`).join('')+
+ `<path class="main" marker-end="url(#lahv)" d="M${VX} ${vy(5)+30}V${vy(5)+90}"/>`+
+ `<g class="end" transform="translate(${VX} ${vy(5)+122})"><rect class="b" x="-28" y="-28" width="56" height="56" rx="12"/>${ico(SEAL,4)}</g><text class="inh" x="${VX+44}" y="${vy(5)+118}" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="${VX+44}" y="${vy(5)+138}" style="text-anchor:start">#5493 · #4931</text>`+
+ `<path class="seg ret" data-i="6" marker-end="url(#lahv)" d="M${VX-30} ${vy(5)}H30Q18 ${vy(5)} 18 ${vy(5)-12}V${vy(0)+12}Q18 ${vy(0)} 30 ${vy(0)}H${VX-34}"/>`+
+ `<rect x="10" y="${(vy(0)+vy(5))/2-110}" width="16" height="220" fill="var(--forest)"/><text class="rlab" data-i="6" transform="translate(22 ${(vy(0)+vy(5))/2}) rotate(-90)">07 · COMMENTS: NEXT ROUND ↺</text>`+
+ [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${VX} ${vy(i)})"><rect x="-28" y="-28" width="56" height="56" rx="11"/>${ico(GLY[i],3.5)}</g>`+
+ `<text class="num" x="${VX+46}" y="${vy(i)-14}" style="text-anchor:start">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${VX+46}" y="${vy(i)+8}" style="text-anchor:start;font-size:19px">${LOOP[i].s}</text><text class="dsc" x="${VX+46}" y="${vy(i)+28}" style="text-anchor:start">${DSC[i].replace('|',' ')}</text>`).join('');}
 const FIG=[LS,LV];
 const det=document.getElementById('detail'),playB=document.getElementById('loopplay');
 let li=0,playing=!reduce,lt=null;
 const show=(i,user)=>{li=i;
  FIG.forEach(F=>{F.querySelectorAll('.st').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.tabIndex=on?0:-1});
- F.querySelectorAll('.seg,.lbl,.rlab').forEach(g=>g.classList.toggle('on',+g.dataset.i===i))});
+ F.querySelectorAll('.seg,.lbl,.rlab').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));F.querySelectorAll('.seg.main').forEach(g=>g.classList.toggle('on',+g.dataset.i<=i&&i<6))});
  const l=LOOP[i];det.innerHTML=`<span class="k">Step 0${i+1} of 0${LN}</span><h4>${l.t}</h4><p>${l.p}</p><dl><dt>I produce</dt><dd>${l.out}</dd><dt>Against</dt><dd>${l.ref}</dd></dl>`;
  if(user)stop()};
 const stop=()=>{playing=false;clearInterval(lt);playB.textContent='Play'};
 const start=()=>{playing=true;playB.textContent='Pause';clearInterval(lt);lt=setInterval(()=>show((li+1)%LN),3400)};
-FIG.forEach(F=>{F.addEventListener('click',e=>{const g=e.target.closest('.st,.lbl');if(g)show(+g.dataset.i,true)});
+FIG.forEach(F=>{F.addEventListener('click',e=>{const g=e.target.closest('.st,.lbl,.rlab,.ret');if(g)show(+g.dataset.i,true)});
 F.addEventListener('keydown',e=>{if(!e.target.closest('.st'))return;let t=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')t=(li+1)%LN;if(e.key==='ArrowLeft'||e.key==='ArrowUp')t=(li-1+LN)%LN;if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li,true);return}if(t!==null){e.preventDefault();show(t,true);F.querySelector(`.st[data-i="${t}"]`).focus()}})});
 playB.addEventListener('click',()=>playing?stop():start());
 show(0);
