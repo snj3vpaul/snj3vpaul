@@ -621,6 +621,11 @@ document.getElementById('pitch').innerHTML=`
  <path d="M409 113 q11 6 22 0 M409 127 q11 -6 22 0" stroke="${F}" fill="none"/>
  ${[...Array(9)].map((_,i)=>{const a=i/9*Math.PI*2+.3,r=i%2?170:95;return `<rect x="${(260+Math.cos(a)*r-4)|0}" y="${(230+Math.sin(a)*r-4)|0}" width="8" height="8" fill="${i===2?O:B}" fill-opacity="${i===2?1:.7}"/>`}).join('')}`;
 
+/* ---- Eyebrows decode out of hex once, the first time they are seen (kept from the current site) ---- */
+const HEX='0123456789ABCDEF';
+const decode=el=>{const fin=el.textContent,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/700),f=Math.floor(k*fin.length);el.textContent=[...fin].map((c,i)=>i<f||/\s/.test(c)?c:HEX[Math.random()*16|0]).join('');if(k<1)requestAnimationFrame(st);else el.textContent=fin};requestAnimationFrame(st)};
+if(!reduce&&'IntersectionObserver' in window){const eio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){eio.unobserve(e.target);decode(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.eyebrow').forEach(el=>eio.observe(el))}
+
 /* ---- Page rail ---- */
 const ids=['top','work','about','beyond','projects','contact'];
 const rail=document.querySelector('.rail'),bar=rail.querySelector('i');
