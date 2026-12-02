@@ -14,7 +14,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist');
-const always = ['index.html', 'favicon.svg', 'og.png', 'cv.pdf'];
+// The home page builds its case-study links in script, so the crawler can't see them: list them here.
+const always = ['index.html', 'favicon.svg', 'og.png', 'cv.pdf',
+  'project-forticlient-crypto-module.html', 'project-forticlient-7-0-2.html', 'project-fortiproxy.html',
+  'project-forkcast.html', 'project-what-the-fabric.html', 'project-canterbury-cricket-club.html'];
 
 const isLocal = ref => ref && !/^(?:[a-z]+:|\/\/|#|data:)/i.test(ref) && !ref.startsWith('/_vercel/');
 const clean = ref => normalize(ref.split(/[?#]/)[0].replace(/^\.?\//, ''));

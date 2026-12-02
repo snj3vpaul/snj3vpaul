@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f1e8">
-  <meta name="description" content="Sanjeev K Paul, Project Management Compliance Analyst at Fortinet in Ottawa. FIPS 140-3 cryptographic validation: NIST CMVP #5493, and Fortinet’s first FIPS 140-3 VPN certification.">
-  <meta property="og:title" content="Sanjeev K Paul — Cybersecurity &amp; compliance, FIPS 140-3 cryptographic validation">
-  <meta property="og:description" content="Cryptographic module validation at Fortinet, Ottawa. Selected work, projects, and contact.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1C1C1E">
+  <meta name="description" content="Sanjeev K Paul, compliance analyst at Fortinet in Ottawa. Writes the Security Policy, finite state model and evidence for Fortinet's FIPS 140-3 validations: NIST CMVP #5493 and #4931. Common Criteria evaluation of FortiProxy 7.4 under way.">
+  <meta property="og:title" content="Sanjeev K Paul — FIPS 140-3 and Common Criteria, Fortinet, Ottawa">
+  <meta property="og:description" content="FIPS 140-3 validation documentation at Fortinet: CMVP #5493 and #4931. Selected work, projects and contact.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://snj3vpaul.vercel.app/">
   <meta property="og:image" content="https://snj3vpaul.vercel.app/og.png">
@@ -14,13 +14,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://snj3vpaul.vercel.app/">
-  <title>Sanjeev K Paul — Cybersecurity &amp; Compliance, FIPS 140-3 · Fortinet, Ottawa</title>
+  <title>Sanjeev K Paul — FIPS 140-3 &amp; Common Criteria · Fortinet, Ottawa</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('skp-intro')){document.documentElement.classList.add('is-intro');setTimeout(function(){document.documentElement.classList.remove('is-intro')},4000)}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,308 +34,475 @@
   </script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="script.js" defer></script>
-  <script src="life.js" defer></script>
+<style>
+/* VOICE work, a personal portfolio read by recruiters, engineers and labs
+   IDEA one validation, traced: Sanjeev's own Fig. 1 graph from requirement to CMVP certificate
+   PICTURE the existing traceability graph, restyled: hover, tap or arrow-key a node and its chain lights orange
+   COLOUR Charcoal & Ice: charcoal #1C1C1E, panel #2A2A2D, muted #A1A1A8, light #F2F2F0, ice blue #9DC3E6
+   TYPE Inter Tight display and text, VT323 for the one accent word, JetBrains Mono labels
+   LAYOUT hero (headline left, Fig. 1 right, proof below), then Work, About, Beyond work, Projects, Contact; phone: headline, proof, figure */
+:root{color-scheme:light;--forest:#1C1C1E;--pine:#2A2A2D;--bone:#F2F2F0;--paper:#FAFAF8;--ink:#18181A;--sage:#A1A1A8;--sage-d:#5E5E66;--orange:#9DC3E6;--orange-d:#36678F;--hair:color-mix(in srgb,var(--sage) 24%,transparent);--hair-d:color-mix(in srgb,var(--ink) 15%,transparent)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--bone);color:var(--ink);padding:8px 12px;border-radius:6px}
+.skip:focus{left:16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--forest);color:var(--bone);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.dark{background:var(--forest);color:var(--bone)}
+.dark::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--sage) 15%,transparent) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 75%)}
+.cream{background:var(--bone);color:var(--ink)}
+.cream::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+.band>*{position:relative}
+.eyebrow{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 20px}
+.cream .eyebrow{color:var(--orange-d)}
+h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0}
+h1{font-size:clamp(42px,5.2vw,76px)}
+h2{font-size:clamp(36px,4.6vw,64px)}
+h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.px{font-family:"VT323",monospace;font-weight:400;color:var(--orange);font-size:1.2em;letter-spacing:-.01em;line-height:.8}
+.cream .px{color:var(--orange-d)}
+.lede{color:var(--sage);font-size:18px;max-width:34em;margin:0}
+.cream .lede{color:var(--sage-d)}
+.head{display:grid;gap:24px 64px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:8px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--hair)}
+.btn.solid{background:var(--bone);color:var(--forest);border-color:var(--bone)}
+.btn.ghost{color:var(--bone)}
+.btn:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 "JetBrains Mono",monospace;padding:6px 10px;border-radius:999px;border:1px solid var(--hair);color:var(--sage);white-space:nowrap;text-decoration:none}
+.pill.on{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 50%,transparent);background:color-mix(in srgb,var(--orange) 8%,transparent)}
+.pill.on::before{content:"";width:6px;height:6px;background:var(--orange)}
+.cream .pill{border-color:var(--hair-d);color:var(--sage-d)}
+.cream .pill.on{color:var(--orange-d);border-color:color-mix(in srgb,var(--orange-d) 40%,transparent)}
+.cream .pill.on::before{background:var(--orange-d)}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--forest) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;text-decoration:none;font-size:18px;white-space:nowrap}
+.links{display:flex;gap:26px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--sage)}
+.links a:hover,.links a.cur{color:var(--bone)}
+nav .btn{height:36px;font-size:14px;padding:0 14px}
+
+/* page rail */
+.rail{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:96px;bottom:32px;width:12px;z-index:15;display:none}
+.rail::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--sage);opacity:.35}
+.rail i{position:absolute;left:5px;top:0;width:1px;background:var(--orange);height:var(--p,0%)}
+.rail a{position:absolute;left:1px;width:9px;height:9px;border:1px solid var(--sage);background:var(--forest);transform:translateY(-4px)}
+.rail a.on{background:var(--orange);border-color:var(--orange)}
+@media(min-width:1100px){.rail{display:block}}
+
+/* hero */
+.hero{padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(40px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.keys{color:var(--sage);margin:0 0 26px}
+.hero .lede{margin:22px 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.now{display:flex;gap:12px;align-items:baseline;margin-top:32px;padding-top:20px;border-top:1px solid var(--hair);color:var(--sage);font-size:15px}
+.now .pill{flex:none}
+.avail{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.fig{margin:0;border:1px solid var(--hair);border-radius:14px;background:color-mix(in srgb,var(--pine) 60%,transparent);padding:20px 20px 14px}
+.fig svg{display:block;width:100%;height:auto;max-height:470px}
+.fig .scr{overflow-x:auto}
+.swipe{display:none;font:500 12px "JetBrains Mono",monospace;color:var(--sage);margin:0 0 6px}
+.fig text{font-family:"Inter Tight",sans-serif;font-size:12.5px;fill:var(--bone);text-anchor:middle;paint-order:stroke;stroke:var(--pine);stroke-width:4px}
+.fig .rowl{font:500 11px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:start;stroke:none}
+.fig .rowl tspan{fill:var(--orange)}
+.fig .rule{stroke:var(--hair)}
+.fig .e{fill:none;stroke:var(--sage);stroke-opacity:.35;stroke-width:1;transition:stroke .3s,stroke-opacity .3s}
+.fig .e.lit{stroke:var(--orange);stroke-opacity:1;stroke-width:1.5}
+.fig .n{cursor:pointer;outline:none}
+.fig .n .m{fill:var(--forest);stroke:var(--sage);transition:fill .3s,stroke .3s}
+.fig .n.lit .m{fill:var(--orange);stroke:var(--orange)}
+.fig .n.sel .m{fill:var(--bone);stroke:var(--orange);stroke-width:2}
+.fig .n:focus-visible .m{stroke:var(--bone);stroke-width:2}
+.fig .n.cert .m{stroke:var(--orange)}
+.fig .hit{fill:transparent}
+.fig figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px solid var(--hair);padding-top:12px;margin-top:6px}
+.fig figcaption .k{font:500 12px "JetBrains Mono",monospace;color:var(--orange);white-space:nowrap}
+.fig figcaption .v{color:var(--bone);font-size:15px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,3vw,40px);border-top:1px solid var(--hair)}
+.proof a{display:block;text-decoration:none;padding:18px 24px 0 0}
+.proof a+a{padding-left:24px;border-left:1px solid var(--hair)}
+.proof b{display:block;font-weight:500;font-size:clamp(36px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05;white-space:nowrap;margin:10px 0 4px}
+.proof a:first-child b{color:var(--orange)}
+.proof small{display:block;color:var(--sage);font-size:15px}
+
+/* layers: compact strip inside Work */
+.explain{margin-top:56px;display:grid;grid-template-columns:1fr;gap:20px}
+.explain>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 48px;align-items:end}
+.explain>div:first-child .tier{grid-column:1/-1;margin:0!important}
+.explain h3{font-size:22px}
+.explain p.note{margin:0;color:var(--sage-d);font-size:15px}
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair-d)}
+.layer{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-content:start;padding:18px 18px 4px 0;position:relative}
+.layer+.layer{padding-left:18px;border-left:1px solid var(--hair-d)}
+.layer svg{width:40px;height:40px;grid-row:1/4}
+.layer .ix{font:500 12px "JetBrains Mono",monospace;color:var(--orange-d)}
+.layer b{font-weight:500;font-size:17px;line-height:1.2}
+.layer p{margin:0;color:var(--sage-d);font-size:14.5px;line-height:1.45}
+.layer.mine::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--orange-d)}
+
+/* work */
+.case{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px 48px;align-items:start;padding:28px 0;border-top:1px solid var(--hair-d)}
+.chip{position:relative;border:1px solid var(--hair);border-radius:8px;padding:12px 14px;background:var(--pine)}
+.chip .mono{color:var(--sage);font-size:12px}
+.chip b{display:block;font-weight:500;color:var(--orange);margin:4px 0 2px}
+.chip::after{content:"";position:absolute;left:100%;top:50%;width:48px;height:1px;background:var(--orange-d)}
+.case h3{margin-bottom:8px}
+.case p{margin:0;color:var(--sage-d);max-width:62em}
+.case .acts{justify-content:flex-start;margin-top:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.fine{margin:0;color:var(--sage-d);font-size:15px;border-top:1px solid var(--hair-d);padding-top:20px}
+
+/* projects */
+.tier{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin:0 0 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj{color:var(--ink);background:var(--paper);border:1px solid var(--hair-d);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.proj .art{aspect-ratio:16/9;background:var(--forest);display:block;padding:6px}
+.proj .art svg{width:100%;height:100%;display:block}
+.dg text{font:11px "Inter Tight",sans-serif;fill:var(--bone);text-anchor:middle}
+.dg .bx{fill:none;stroke:var(--sage);stroke-opacity:.7}
+.dg .ac{fill:var(--orange);stroke:var(--orange)}
+.dg .on{fill:var(--forest);font-weight:600}
+.dg .ds{stroke-dasharray:3 3}
+.dg .ln{fill:none;stroke:var(--orange);stroke-width:1.3}
+.dg .sm{font-size:9.5px;fill:var(--sage)}
+.proj .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:22px}
+.proj p{margin:0;color:var(--sage-d);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:auto;padding-top:8px}
+.row a{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--orange-d)}
+.builds{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair-d)}
+.builds li{padding:22px 0 0;display:flex;flex-direction:column;gap:8px}
+.builds h4{font-size:22px;letter-spacing:-.02em}
+.builds p{margin:0;color:var(--sage-d);font-size:16px}
+
+.dark .tier,.dark .builds p,.dark .builds .mono{color:var(--sage)}
+.dark .builds{border-color:var(--hair)}
+.builds .tier{font-size:12px}
+.proj .pill{border-color:var(--hair-d);color:var(--sage-d);background:none}
+.proj .pill.on{color:var(--orange-d);border-color:color-mix(in srgb,var(--orange-d) 40%,transparent)}
+.proj .pill.on::before{background:var(--orange-d)}
+.dark .builds .row a{border-color:var(--orange)}
+/* about */
+.about-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:start;margin-bottom:56px}
+.about-top h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+.about-top .lede{margin-top:28px}
+.geo{width:100%;max-width:240px;justify-self:center;align-self:center}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair);margin-bottom:48px}
+.pr{padding-top:22px}
+.pr .n{font:500 12px "JetBrains Mono",monospace;color:var(--orange)}
+.pr h3{margin:12px 0 8px;font-size:22px}
+.pr p{margin:0;color:var(--sage);font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
+.cols h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--hair)}
+.tl li{position:relative;padding-bottom:18px}
+.tl li::before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border:1px solid var(--sage);background:var(--forest)}
+.tl li.on::before{background:var(--orange);border-color:var(--orange)}
+.tl .y{font:500 13px "JetBrains Mono",monospace;color:var(--orange);white-space:nowrap}
+.tl b{display:block;font-weight:500}
+.tl small{color:var(--sage);font-size:14px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
+.list li span:last-child{color:var(--sage);font-size:15px;text-align:right}
+.list a{text-decoration:none}
+.list a:hover{color:var(--orange)}
+
+/* cricket */
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.field svg{width:100%;height:auto;display:block}
+.cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.cstat{background:var(--paper);border:1px solid var(--hair-d);border-radius:12px;padding:20px}
+.cstat b{display:block;font-weight:500;font-size:40px;letter-spacing:-.04em;line-height:1.1}
+.cstat b.o{color:var(--orange-d)}
+.cstat small{color:var(--sage-d);font-size:14px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.cream .btn.solid{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.cream .btn.ghost{color:var(--ink);border-color:var(--hair-d)}
+.endrail{position:absolute;left:max(14px,env(safe-area-inset-left,0px));top:0;bottom:50%;width:12px;display:none}
+@media(min-width:1100px){.endrail{display:block}}
+.endrail::before{content:"";position:absolute;left:5px;top:0;bottom:10px;width:1px;background:var(--orange-d)}
+.endrail::after{content:"";position:absolute;left:0;bottom:0;width:11px;height:11px;background:var(--orange-d)}
+
+footer{padding:28px max(5vw,16px);padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--hair);color:var(--sage);font-size:14px;background:var(--forest)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+
+
+@media(max-width:960px){
+ .head,.about-top,.explain,.explain>div:first-child{grid-template-columns:1fr}
+ .hero .wrap{display:flex;flex-direction:column;gap:32px}.hero-grid{display:contents}.hero-copy{order:1}.proof{order:2;margin-top:0}.fig{order:3}
+ .grid3,.builds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .layers{grid-template-columns:1fr;border-top:0}
+ .layer,.layer+.layer{padding:12px 0 12px 16px;border-left:2px solid var(--hair-d)}
+ .layer.mine{border-left-color:var(--orange-d)}.layer.mine::after{display:none}
+ .case{grid-template-columns:170px minmax(0,1fr)}
+ .cols{grid-template-columns:1fr 1fr}.geo{display:none}
+ .field{grid-template-columns:1fr}
+ .contact{grid-template-columns:1fr}
+}
+@media(max-width:720px){.links{display:none}}
+@media(max-width:600px){
+ .grid3,.principles,.cols,.layers,.builds,.proof{grid-template-columns:1fr}
+ .layer+.layer{border-left:0;padding-left:0;border-top:1px solid var(--hair-d)}
+ .proof a+a{border-left:0;padding-left:0;border-top:1px solid var(--hair);margin-top:20px}
+ .case{grid-template-columns:1fr}.chip{justify-self:start}.chip::after{display:none}
+ .swipe{display:block}.fig .scr svg{width:460px;max-width:none;max-height:none}
+ .fig{padding:12px 8px 12px}
+ .now{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig .e,.fig .m{transition:none}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#work">Skip to work</a>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="var(--pine)" stroke="var(--sage)" stroke-opacity=".4"/><text x="13" y="45" fill="var(--bone)" font-size="40" font-family="Inter Tight,sans-serif" font-weight="600">s</text><rect x="43" y="40" width="9" height="9" fill="var(--orange)"/></svg>Sanjeev K Paul</a>
+  <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#beyond">Beyond work</a></div>
+  <a class="btn solid" href="#contact">Get in touch</a>
+ </div>
+</nav>
+<div class="rail" aria-hidden="true"><i></i></div>
 
-  <header class="topbar" id="top">
-    <a class="brand" href="#top">Sanjeev K Paul</a>
-    <nav class="nav" aria-label="Primary"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#beyond">Beyond work</a><a href="#contact">Contact</a></nav>
-    <a class="nav-resume" href="cv.pdf" target="_blank" rel="noopener noreferrer" data-track="resume-nav">Résumé PDF</a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Primary, mobile" hidden><a href="#work"><span>01</span>Work</a><a href="#projects"><span>02</span>Projects</a><a href="#about"><span>03</span>About</a><a href="#beyond"><span>04</span>Beyond work</a><a href="#contact"><span>05</span>Contact</a><a href="cv.pdf" target="_blank" rel="noopener noreferrer" data-track="resume-nav"><span>PDF</span>Résumé</a></nav>
-  </header>
+<header class="band dark hero" id="top">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div class="hero-copy">
+    <p class="keys mono">FIPS 140-3 · CMVP · ACVP · Common Criteria (NDcPP) · TLS · SSH · X.509</p>
+    <h1>I help security products <span class="px">prove</span> what they claim.</h1>
+    <p class="lede">I turn security standards into questions engineers can answer, and their answers into evidence a lab can certify.</p>
+    <div class="cta"><a class="btn solid" href="#work">Selected work ↓</a><a class="btn ghost" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé PDF</a></div>
+    <div class="avail"><span class="pill on">Eligible for security clearance</span><span class="pill">Ottawa or US-remote roles</span></div>
+   </div>
+   <figure class="fig" aria-labelledby="figcap">
+    <p class="swipe">Swipe to see the whole graph →</p><div class="scr"><svg viewBox="-6 0 472 572" id="net" role="group" aria-label="Traceability graph. Use arrow keys to move between nodes; each one traces its chain."></svg></div>
+    <figcaption id="figcap"><span class="k">Fig. 1 · Trace</span><span class="v" id="tracev" aria-live="polite">Algorithms → AES-GCM → ACVP → Test report → CMVP certificate</span></figcaption>
+   </figure>
+  </div>
+  <div class="proof">
+   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493"><span class="pill on">Validated</span><b>#5493</b><small>NIST CMVP certificate, FortiClient Crypto Module v1.0</small></a>
+   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931"><span class="pill">CMVP #4931</span><b>1st</b><small>Fortinet FIPS 140-3 VPN certification, FortiClient 7.0.2</small></a>
+   <a href="#about"><span class="pill">Since 2022</span><b>4+</b><small>Years in FIPS 140-3 and Common Criteria, Fortinet, Ottawa</small></a>
+  </div>
+ </div>
+</header>
 
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <p class="hero-title" data-enter>
-          <span class="hero-role-name">Cybersecurity &amp; compliance, cryptographic validation</span>
-          <span class="hero-role-area">Fortinet · Ottawa, Canada</span>
-          <span class="hero-keys"><span class="sr-only">Areas: </span><span class="nw">FIPS 140-3</span> · CMVP · ACVP · Common Criteria (NDcPP) · TLS · SSH · X.509</span>
-        </p>
-        <h1 class="headline" id="hero-title">
-          <span class="line"><span>I help security</span></span>
-          <span class="line"><span>products <em class="proven">prove</em></span></span>
-          <span class="line"><span>what they claim.</span></span>
-        </h1>
-        <div class="hero-intro" data-enter>
-          <p class="hero-lead">I turn security standards into questions engineers can answer, and their answers into evidence a lab can certify.</p>
-          <p class="hero-cta"><a class="btn" href="#work" data-track="hero-cta-work">Selected work <span aria-hidden="true">↓</span></a><a class="btn btn-quiet" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf" data-track="hero-cta-resume">Résumé <span class="btn-meta">PDF</span> <span aria-hidden="true">↓</span></a></p>
-          <aside class="hero-now" aria-label="Currently">
-            <p class="eyebrow">Currently</p>
-            <p>Coordinating two FortiProxy modules, firmware and VM, through NIST CMVP review.</p>
-          </aside>
-        </div>
-        <figure class="hero-net" aria-labelledby="net-caption" data-enter>
-          <div class="net-frame"><svg class="net-svg" viewBox="0 0 460 560" width="460" height="560" role="group" aria-label="Traceability graph. Use arrow keys to move between nodes; each one traces its chain."><g class="net-row" aria-hidden="true" style="--r:0"><line class="net-rule" x1="0" y1="40" x2="460" y2="40"/><text class="net-rowlabel" x="0" y="32"><tspan class="net-rownum">01</tspan> Requirement</text></g><g class="net-row" aria-hidden="true" style="--r:1"><line class="net-rule" x1="0" y1="160" x2="460" y2="160"/><text class="net-rowlabel" x="0" y="152"><tspan class="net-rownum">02</tspan> Algorithm</text></g><g class="net-row" aria-hidden="true" style="--r:2"><line class="net-rule" x1="0" y1="280" x2="460" y2="280"/><text class="net-rowlabel" x="0" y="272"><tspan class="net-rownum">03</tspan> Test</text></g><g class="net-row" aria-hidden="true" style="--r:3"><line class="net-rule" x1="0" y1="400" x2="460" y2="400"/><text class="net-rowlabel" x="0" y="392"><tspan class="net-rownum">04</tspan> Evidence</text></g><g class="net-row" aria-hidden="true" style="--r:4"><line class="net-rule" x1="0" y1="520" x2="460" y2="520"/><text class="net-rowlabel" x="0" y="512"><tspan class="net-rownum">05</tspan> Validation</text></g><path aria-hidden="true" class="net-edge" data-from="req-alg" data-to="aes" pathLength="1" style="--r:0" d="M235 64 C235 108 120 108 120 152"/><path aria-hidden="true" class="net-edge" data-from="req-alg" data-to="sha" pathLength="1" style="--r:0" d="M235 64 C235 108 174 108 174 152"/><path aria-hidden="true" class="net-edge" data-from="req-alg" data-to="hmac" pathLength="1" style="--r:0" d="M235 64 C235 108 228 108 228 152"/><path aria-hidden="true" class="net-edge" data-from="req-alg" data-to="rsa" pathLength="1" style="--r:0" d="M235 64 C235 108 282 108 282 152"/><path aria-hidden="true" class="net-edge" data-from="req-alg" data-to="ecdsa" pathLength="1" style="--r:0" d="M235 64 C235 108 336 108 336 152"/><path aria-hidden="true" class="net-edge" data-from="req-alg" data-to="drbg" pathLength="1" style="--r:0" d="M235 64 C235 108 390 108 390 152"/><path aria-hidden="true" class="net-edge" data-from="req-self" data-to="aes" pathLength="1" style="--r:0" d="M140 64 C140 108 120 108 120 152"/><path aria-hidden="true" class="net-edge" data-from="req-self" data-to="sha" pathLength="1" style="--r:0" d="M140 64 C140 108 174 108 174 152"/><path aria-hidden="true" class="net-edge" data-from="req-self" data-to="hmac" pathLength="1" style="--r:0" d="M140 64 C140 108 228 108 228 152"/><path aria-hidden="true" class="net-edge" data-from="req-key" data-to="rsa" pathLength="1" style="--r:0" d="M330 64 C330 108 282 108 282 152"/><path aria-hidden="true" class="net-edge" data-from="req-key" data-to="ecdsa" pathLength="1" style="--r:0" d="M330 64 C330 108 336 108 336 152"/><path aria-hidden="true" class="net-edge" data-from="req-key" data-to="drbg" pathLength="1" style="--r:0" d="M330 64 C330 108 390 108 390 152"/><path aria-hidden="true" class="net-edge" data-from="req-roles" data-to="optest" pathLength="1" style="--r:0" d="M430 64 V272"/><path aria-hidden="true" class="net-edge" data-from="aes" data-to="acvp" pathLength="1" style="--r:1" d="M120 184 C120 228 140 228 140 272"/><path aria-hidden="true" class="net-edge" data-from="aes" data-to="kat" pathLength="1" style="--r:1" d="M120 184 C120 228 215 228 215 272"/><path aria-hidden="true" class="net-edge" data-from="aes" data-to="cast" pathLength="1" style="--r:1" d="M120 184 C120 228 285 228 285 272"/><path aria-hidden="true" class="net-edge" data-from="sha" data-to="acvp" pathLength="1" style="--r:1" d="M174 184 C174 228 140 228 140 272"/><path aria-hidden="true" class="net-edge" data-from="sha" data-to="kat" pathLength="1" style="--r:1" d="M174 184 C174 228 215 228 215 272"/><path aria-hidden="true" class="net-edge" data-from="sha" data-to="cast" pathLength="1" style="--r:1" d="M174 184 C174 228 285 228 285 272"/><path aria-hidden="true" class="net-edge" data-from="hmac" data-to="acvp" pathLength="1" style="--r:1" d="M228 184 C228 228 140 228 140 272"/><path aria-hidden="true" class="net-edge" data-from="hmac" data-to="kat" pathLength="1" style="--r:1" d="M228 184 C228 228 215 228 215 272"/><path aria-hidden="true" class="net-edge" data-from="rsa" data-to="acvp" pathLength="1" style="--r:1" d="M282 184 C282 228 140 228 140 272"/><path aria-hidden="true" class="net-edge" data-from="rsa" data-to="pct" pathLength="1" style="--r:1" d="M282 184 C282 228 355 228 355 272"/><path aria-hidden="true" class="net-edge" data-from="ecdsa" data-to="acvp" pathLength="1" style="--r:1" d="M336 184 C336 228 140 228 140 272"/><path aria-hidden="true" class="net-edge" data-from="ecdsa" data-to="pct" pathLength="1" style="--r:1" d="M336 184 C336 228 355 228 355 272"/><path aria-hidden="true" class="net-edge" data-from="drbg" data-to="acvp" pathLength="1" style="--r:1" d="M390 184 C390 228 140 228 140 272"/><path aria-hidden="true" class="net-edge" data-from="drbg" data-to="cast" pathLength="1" style="--r:1" d="M390 184 C390 228 285 228 285 272"/><path aria-hidden="true" class="net-edge" data-from="acvp" data-to="report" pathLength="1" style="--r:2" d="M140 304 C140 348 220 348 220 392"/><path aria-hidden="true" class="net-edge" data-from="kat" data-to="report" pathLength="1" style="--r:2" d="M215 304 C215 348 220 348 220 392"/><path aria-hidden="true" class="net-edge" data-from="cast" data-to="report" pathLength="1" style="--r:2" d="M285 304 C285 348 220 348 220 392"/><path aria-hidden="true" class="net-edge" data-from="pct" data-to="report" pathLength="1" style="--r:2" d="M355 304 C355 348 220 348 220 392"/><path aria-hidden="true" class="net-edge" data-from="optest" data-to="report" pathLength="1" style="--r:2" d="M430 304 C430 348 220 348 220 392"/><path aria-hidden="true" class="net-edge" data-from="optest" data-to="policy" pathLength="1" style="--r:2" d="M430 304 C430 348 380 348 380 392"/><path aria-hidden="true" class="net-edge" data-from="report" data-to="cert" pathLength="1" style="--r:3" d="M220 424 C220 468 300 468 300 512"/><path aria-hidden="true" class="net-edge" data-from="policy" data-to="cert" pathLength="1" style="--r:3" d="M380 424 C380 468 300 468 300 512"/><g class="net-node" data-node="req-self" data-label="Self-tests" data-row="0" role="button" tabindex="-1" aria-label="Trace Self-tests" style="--r:0" transform="translate(140 40)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">Self-tests</text></g><g class="net-node" data-node="req-alg" data-label="Algorithms" data-row="0" role="button" tabindex="-1" aria-label="Trace Algorithms" style="--r:0" transform="translate(235 40)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">Algorithms</text></g><g class="net-node" data-node="req-key" data-label="Key mgmt" data-row="0" role="button" tabindex="-1" aria-label="Trace Key mgmt" style="--r:0" transform="translate(330 40)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">Key mgmt</text></g><g class="net-node" data-node="req-roles" data-label="Roles" data-row="0" role="button" tabindex="-1" aria-label="Trace Roles" style="--r:0" transform="translate(430 40)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">Roles</text></g><g class="net-node" data-node="aes" data-label="AES-GCM" data-row="1" role="button" tabindex="-1" aria-label="Trace AES-GCM" style="--r:1" transform="translate(120 160)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">AES-GCM</text></g><g class="net-node" data-node="sha" data-label="SHA-256" data-row="1" role="button" tabindex="-1" aria-label="Trace SHA-256" style="--r:1" transform="translate(174 160)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">SHA-256</text></g><g class="net-node" data-node="hmac" data-label="HMAC" data-row="1" role="button" tabindex="-1" aria-label="Trace HMAC" style="--r:1" transform="translate(228 160)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">HMAC</text></g><g class="net-node" data-node="rsa" data-label="RSA" data-row="1" role="button" tabindex="-1" aria-label="Trace RSA" style="--r:1" transform="translate(282 160)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">RSA</text></g><g class="net-node" data-node="ecdsa" data-label="ECDSA" data-row="1" role="button" tabindex="-1" aria-label="Trace ECDSA" style="--r:1" transform="translate(336 160)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">ECDSA</text></g><g class="net-node" data-node="drbg" data-label="DRBG" data-row="1" role="button" tabindex="-1" aria-label="Trace DRBG" style="--r:1" transform="translate(390 160)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">DRBG</text></g><g class="net-node" data-node="acvp" data-label="ACVP" data-row="2" role="button" tabindex="-1" aria-label="Trace ACVP" style="--r:2" transform="translate(140 280)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">ACVP</text></g><g class="net-node" data-node="kat" data-label="KAT" data-row="2" role="button" tabindex="-1" aria-label="Trace KAT" style="--r:2" transform="translate(215 280)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">KAT</text></g><g class="net-node" data-node="cast" data-label="CAST" data-row="2" role="button" tabindex="-1" aria-label="Trace CAST" style="--r:2" transform="translate(285 280)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">CAST</text></g><g class="net-node" data-node="pct" data-label="PCT" data-row="2" role="button" tabindex="-1" aria-label="Trace PCT" style="--r:2" transform="translate(355 280)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">PCT</text></g><g class="net-node" data-node="optest" data-label="Op. tests" data-row="2" role="button" tabindex="-1" aria-label="Trace Op. tests" style="--r:2" transform="translate(430 280)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">Op. tests</text></g><g class="net-node" data-node="report" data-label="Test report" data-row="3" role="button" tabindex="-1" aria-label="Trace Test report" style="--r:3" transform="translate(220 400)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">Test report</text></g><g class="net-node" data-node="policy" data-label="Security Policy" data-row="3" role="button" tabindex="-1" aria-label="Trace Security Policy" style="--r:3" transform="translate(380 400)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">Security Policy</text></g><g class="net-node net-node--cert" data-node="cert" data-label="CMVP certificate" data-row="4" role="button" tabindex="-1" aria-label="Trace CMVP certificate" style="--r:4" transform="translate(300 520)"><rect class="net-hit" x="-34" y="-12" width="68" height="40"/><rect class="net-mark" x="-4" y="-4" width="8" height="8"/><text y="18" aria-hidden="true">CMVP certificate</text></g></svg></div>
-          <figcaption id="net-caption"><span class="sr-only">Figure 1. One validation, traced: requirement areas from the standard map to algorithms, algorithms to ACVP vectors and self-tests, tests to the test report and Security Policy, and those to the CMVP certificate. </span><span class="net-trace" aria-live="polite"><span class="fig-k">Fig. 1 · Trace</span><span class="net-trace-v">Algorithms → AES-GCM → ACVP → Test report → CMVP certificate</span></span></figcaption>
-        </figure>
-        <ul class="proof-strip" aria-label="Track record">
-          <li data-enter>
-            <a href="#work-forticlient-crypto-module" data-track="proof-5493">
-              <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Validated</span>
-              <span class="proof-figure">#5493</span>
-              <span class="proof-label">NIST CMVP certificate</span>
-              <span class="proof-note">FortiClient Crypto Module v1.0</span>
-            </a>
-          </li>
-          <li data-enter>
-            <a href="#work-forticlient-7-0-2" data-track="proof-first-vpn">
-              <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Workstream I led</span>
-              <span class="proof-figure">1<sup>st</sup></span>
-              <span class="proof-label">Fortinet <span class="nw">FIPS 140-3</span> VPN certification</span>
-              <span class="proof-note">FortiClient 7.0.2</span>
-            </a>
-          </li>
-          <li data-enter>
-            <a href="#about" data-track="proof-years">
-              <span class="badge badge-quiet">Since 2022</span>
-              <span class="proof-figure">4+</span>
-              <span class="proof-label">Years in <span class="nw">FIPS 140-3</span> &amp; Common Criteria</span>
-              <span class="proof-note">Fortinet, Ottawa</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
+<section class="band cream" id="work">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow">Selected work at Fortinet</p><h2>Four programmes. My <span class="px">part</span> in each.</h2></div>
+   <p class="lede">I own the documentation for every current Fortinet FIPS 140-3 project: the Security Policy, the finite state model and all required evidence. Public records are linked.</p>
+  </div>
+  <div id="cases"></div>
+  <div class="explain">
+   <div><p class="tier" style="margin-bottom:10px">What a validation proves</p><h3>That a module does what FIPS 140-3 requires.</h3><p class="note">An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it. The marked layers are where my work sits. Common Criteria judges a whole product against a protection profile instead.</p></div>
+   <div class="layers" id="layers"></div>
+  </div>
+  <p class="fine" style="margin-top:40px">Certificates are issued to modules and products, not people. Each entry says what my part was.</p>
+ </div>
+</section>
 
-    <section class="section has-geo" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div data-reveal>
-            <p class="eyebrow">01 · Selected work at Fortinet</p>
-            <h2 class="section-title" id="work-title">Three <span class="nw">FIPS 140-3</span> programmes, and my part in each.</h2>
-            <div class="geo geo--work" data-geo="cube" data-speed=".06" data-phase=".6" aria-hidden="true"></div>
-          </div>
-          <div class="explainer" data-reveal>
-            <h3 class="explainer-title">What a <span class="nw">FIPS 140-3</span> validation proves</h3>
-              <p>That a cryptographic module does what the standard requires. An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it.</p>
-              <ol class="layers">
-                <li><b>Cryptography</b><span>The algorithms: AES, SHA-2, RSA, ECDSA</span></li>
-                <li class="is-mine"><b>Implementation</b><span>The module and its boundary</span></li>
-                <li class="is-mine"><b>Validation</b><span>ACVP, self-tests, the lab’s review</span></li>
-                <li class="is-mine"><b>Certification</b><span>The public CMVP record</span></li>
-              </ol>
-              <p class="explainer-note">I work across the last three. Common Criteria is a different path: a whole product, judged against a protection profile.</p>
-          </div>
-        </div>
+<section class="band dark" id="about">
+ <div class="wrap">
+  <div class="about-top">
+   <div><p class="eyebrow">About and approach</p><h2>Standards are detailed. People are <span class="px">complicated</span>.</h2>
+    <p class="lede">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p></div>
+   <div><h4>Experience</h4>
+    <ul class="tl">
+     <li class="on"><span class="y">2025</span><b>Project Management Compliance Analyst</b><small>Fortinet, Ottawa</small></li>
+     <li><span class="y">2023</span><b>Junior Project Management Compliance Analyst</b><small>Fortinet</small></li>
+     <li><span class="y">2022</span><b>Junior Compliance Analyst</b><small>Fortinet</small></li>
+     <li><span class="y">2020–22</span><b>Master’s, Information Systems Security</b><small>Concordia University</small></li>
+    </ul></div>
+  </div>
+  <div class="principles">
+   <div class="pr"><span class="n">01</span><h3>Define the boundary.</h3><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div>
+   <div class="pr"><span class="n">02</span><h3>Ask what we can actually demonstrate.</h3><p>Turn each requirement into a concrete question an engineer can answer.</p></div>
+   <div class="pr"><span class="n">03</span><h3>Leave evidence someone else can follow.</h3><p>Turn each answer into evidence a lab can examine without me in the room.</p></div>
+  </div>
+  <div class="cols">
+   <div><h4>Certifications</h4><ul class="list"><li><span>CySA+</span><span>CompTIA</span></li><li><span>Security+</span><span>CompTIA</span></li><li><span>eJPT</span><span>INE Security</span></li></ul></div>
+   <div><h4>Writing</h4><ul class="list"><li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? ↗</a><span>IJAR · 2022</span></li><li><a href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium ↗</a><span>Security and tech</span></li></ul></div>
+   <svg class="geo" viewBox="0 0 400 300" aria-hidden="true">
+    <rect x="40" y="40" width="190" height="190" fill="none" stroke="var(--sage)" stroke-opacity=".7"/>
+    <circle cx="250" cy="150" r="110" fill="none" stroke="var(--bone)" stroke-opacity=".7"/>
+    <path d="M230 41.8 A110 110 0 0 0 174.5 230 L230 230 Z" fill="var(--orange)"/>
+    <path d="M30 40h-14M40 30v-14M240 40h14M230 30v-14M30 230h-14M40 240v14M240 230h14M230 240v14" stroke="var(--sage)"/>
+   </svg>
+  </div>
+ </div>
+</section>
 
-        <div class="cases">
-          <article class="case case--proven" id="work-forticlient-crypto-module" aria-labelledby="case-1" data-reveal>
-            <div class="case-head">
-              <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Validated · CMVP #5493</span>
-              <h3 id="case-1" style="view-transition-name: t-crypto">FortiClient Crypto Module v1.0</h3>
-              <p class="case-summary">Scoped the module boundary and built the evidence NIST validated.</p>
-            </div>
-            <p class="links"><a class="link" href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493" target="_blank" rel="noopener noreferrer" data-track="nist-5493">NIST record <span aria-hidden="true">↗</span></a><a class="link" href="project-forticlient-crypto-module.html">Case study <span aria-hidden="true">→</span></a></p>
-          </article>
+<section class="band cream" id="beyond">
+ <div class="wrap field">
+  <div>
+   <p class="eyebrow">Beyond work</p>
+   <h2>On the <span class="px">field</span>.</h2>
+   <p class="lede" style="margin-top:24px">Cricket has been a constant, and the part I enjoy most looks a lot like my job: getting a group of people to the same result, on the same day.</p>
+   <div class="cstats">
+    <div class="cstat"><b class="o">1,000+</b><small>runs in the 2025 season, average 42</small></div>
+    <div class="cstat"><b>2</b><small>finals with Canterbury Cricket Club, as captain and vice-captain</small></div>
+    <div class="cstat" style="grid-column:1/-1"><b style="font-size:26px;letter-spacing:-.02em">OVCC T20 MVP and Best Batter</b><small>2025 season · <a href="https://canterburycricketclub.com">club website ↗</a></small></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 520 460" aria-hidden="true" id="pitch"></svg>
+ </div>
+</section>
 
-          <article class="case case--proven" id="work-forticlient-7-0-2" aria-labelledby="case-2" data-reveal>
-            <div class="case-head">
-              <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Validated · Fortinet first</span>
-              <h3 id="case-2" style="view-transition-name: t-fc702">FortiClient 7.0.2</h3>
-              <p class="case-summary">Led the workstream behind Fortinet’s first <span class="nw">FIPS 140-3</span> VPN certification.</p>
-            </div>
-            <p class="links"><a class="link" href="project-forticlient-7-0-2.html">Case study <span aria-hidden="true">→</span></a></p>
-          </article>
+<section class="band dark" id="projects">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="eyebrow">Independent projects</p><h2>Tools I built for problems I kept <span class="px">running</span> into.</h2></div>
+   <p class="lede">Built on my own time. Each diagram shows what the tool actually does.</p>
+  </div>
+  <p class="tier">Flagship tools</p>
+  <div class="grid3" id="projs"></div>
+  <ul class="builds" id="builds"></ul>
+ </div>
+</section>
 
-          <article class="case case--review" id="work-fortiproxy" aria-labelledby="case-3" data-reveal>
-            <div class="case-head">
-              <span class="badge badge-review"><span class="badge-dot" aria-hidden="true"></span>In CMVP review</span>
-              <h3 id="case-3" style="view-transition-name: t-fproxy">FortiProxy firmware &amp; VM</h3>
-              <p class="case-summary">Coordinating two Level 1 validations, firmware and VM, through CMVP review.</p>
-            </div>
-            <p class="links"><a class="link" href="project-fortiproxy.html">Case study <span aria-hidden="true">→</span></a></p>
-          </article>
-        </div>
-        <p class="footnote" data-reveal>Certificates are issued to modules, not people. Each entry says what my part was.</p>
-      </div>
-    </section>
+<section class="band cream" id="contact">
+ <span class="endrail" aria-hidden="true"></span>
+ <div class="wrap contact">
+  <div><p class="eyebrow">Contact</p><h2>Let’s <span class="px">talk</span>.</h2><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Open to Ottawa and US-remote roles, and eligible for security clearance.</p></div>
+  <div><div class="cta"><a class="btn solid" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn ↗</a><a class="btn ghost" href="https://github.com/snj3vpaul/">GitHub ↗</a><a class="btn ghost" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé ↓</a></div><p class="mono" style="color:var(--sage-d);margin:14px 0 0;overflow-wrap:anywhere">sanjeevkumarpaul25@gmail.com</p></div>
+ </div>
+</section>
 
-    <section class="section section--steel has-geo" id="projects" aria-labelledby="projects-title">
-      <div class="geo geo--projects" data-geo="octa" data-speed=".05" data-tilt=".3" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="section-head section-head--single" data-reveal>
-          <p class="eyebrow">02 · Independent projects</p>
-          <h2 class="section-title" id="projects-title">Tools I built for problems I kept running into.</h2>
-        </div>
+<footer><div class="wrap"><span>Sanjeev K Paul · Ottawa · © 2026</span><span class="mono">FIPS 140-3 · CMVP · Common Criteria</span></div></footer>
 
-        <h3 class="tier-title" data-reveal>Flagship tools</h3>
-        <div class="flagships">
-          <article class="tool" id="forkcast" aria-labelledby="tool-forkcast" data-reveal>
-            <figure class="tool-frame" aria-hidden="true">
-              <svg viewBox="0 0 320 180"><g class="dg">
-                <rect class="dg-box" x="14" y="66" width="76" height="48"/><text x="52" y="86">Decision</text><text x="52" y="100">text</text>
-                <path class="dg-line" d="M90 90h34"/><path class="dg-head" d="M120 86l5 4-5 4"/>
-                <rect class="dg-box" x="128" y="70" width="58" height="40" transform="rotate(45 157 90)"/><text x="157" y="94">Parse</text>
-                <path class="dg-line" d="M186 90c18 0 18-46 40-46M186 90h40M186 90c18 0 18 46 40 46"/>
-                <rect class="dg-box dg-accent" x="228" y="30" width="80" height="28"/><text class="dg-on" x="268" y="48">Flowchart</text>
-                <rect class="dg-box" x="228" y="76" width="80" height="28"/><text x="268" y="94">Assumptions</text>
-                <rect class="dg-box dg-dash" x="226" y="122" width="88" height="28"/><text x="270" y="140">Open question</text>
-              </g></svg>
-            </figure>
-            <div class="tool-body">
-              <p class="eyebrow">Web app · Live</p>
-              <h4 id="tool-forkcast" style="view-transition-name: t-forkcast">ForkCast</h4>
-              <p class="tool-desc">Paste a written decision, get a flowchart back, with unstated paths, assumptions and the open question flagged.</p>
-              <p class="meta">Next.js 15 · TypeScript · SVG</p>
-              <p class="links"><a class="link" href="https://forkcast-rose.vercel.app" target="_blank" rel="noopener noreferrer" data-track="open-forkcast">Try it <span aria-hidden="true">↗</span></a><a class="link" href="https://github.com/snj3vpaul/ForkCast" target="_blank" rel="noopener noreferrer" data-track="forkcast-github">Code <span aria-hidden="true">↗</span></a><a class="link" href="project-forkcast.html">Case study <span aria-hidden="true">→</span></a></p>
-            </div>
-          </article>
+<script>
+{
+const F='var(--forest)',B='var(--bone)',O='var(--orange)',S='var(--sage)';
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-          <article class="tool" id="crypto-lab-chip" aria-labelledby="tool-chip" data-reveal>
-            <figure class="tool-frame" aria-hidden="true">
-              <svg viewBox="0 0 320 180"><g class="dg">
-                <rect class="dg-box dg-accent" x="120" y="70" width="80" height="40"/><text class="dg-on" x="160" y="88">Actix Web</text><text class="dg-on dg-small" x="160" y="101">Rust</text>
-                <path class="dg-line" d="M120 80H96V36H74M120 90H74M120 100H96v44H74"/>
-                <rect class="dg-box" x="10" y="22" width="64" height="28"/><text x="42" y="40">Excel→PDF</text>
-                <rect class="dg-box" x="10" y="76" width="64" height="28"/><text x="42" y="94">Firmware</text>
-                <rect class="dg-box" x="10" y="130" width="64" height="28"/><text x="42" y="148">TLS · SSH</text>
-                <path class="dg-line" d="M200 90h34"/><path class="dg-head" d="M230 86l5 4-5 4"/>
-                <rect class="dg-box dg-dash" x="238" y="70" width="72" height="40"/><text x="274" y="88">Evidence,</text><text x="274" y="101">checked</text>
-              </g></svg>
-            </figure>
-            <div class="tool-body">
-              <p class="eyebrow">Private tool · No public demo</p>
-              <h4 id="tool-chip">Crypto Lab Chip</h4>
-              <p class="tool-desc">One toolkit for certification chores: Excel to PDF with links intact, firmware teardown, TLS and SSH scans.</p>
-              <p class="meta">Rust · Actix Web</p>
-            </div>
-          </article>
+/* ---- Fig. 1: the traceability graph, kept from the current site ---- */
+const ROWS=['Requirement','Algorithm','Test','Evidence','Validation'];
+const ry=r=>40+r*120;
+const N=[['req-self','Self-tests',0,140],['req-alg','Algorithms',0,235],['req-key','Key mgmt',0,330],['req-roles','Roles',0,430],
+ ['aes','AES-GCM',1,120],['sha','SHA-256',1,174],['hmac','HMAC',1,228],['rsa','RSA',1,282],['ecdsa','ECDSA',1,336],['drbg','DRBG',1,390],
+ ['acvp','ACVP',2,140],['kat','KAT',2,215],['cast','CAST',2,285],['pct','PCT',2,355],['optest','Op. tests',2,430],
+ ['report','Test report',3,220],['policy','Security Policy',3,380],['cert','CMVP certificate',4,300]];
+const E='req-alg>aes req-alg>sha req-alg>hmac req-alg>rsa req-alg>ecdsa req-alg>drbg req-self>aes req-self>sha req-self>hmac req-key>rsa req-key>ecdsa req-key>drbg req-roles>optest aes>acvp aes>kat aes>cast sha>acvp sha>kat sha>cast hmac>acvp hmac>kat rsa>acvp rsa>pct ecdsa>acvp ecdsa>pct drbg>acvp drbg>cast acvp>report kat>report cast>report pct>report optest>report optest>policy report>cert policy>cert'.split(' ').map(s=>s.split('>'));
+const byId=Object.fromEntries(N.map(n=>[n[0],{id:n[0],label:n[1],row:n[2],x:n[3]}]));
+const net=document.getElementById('net');
+let h=ROWS.map((r,i)=>`<line class="rule" x1="0" y1="${ry(i)}" x2="460" y2="${ry(i)}"/><text class="rowl" x="0" y="${ry(i)-10}"><tspan>0${i+1}</tspan> ${r}</text>`).join('');
+h+=E.map(([a,b])=>{const p=byId[a],q=byId[b],y1=ry(p.row)+24,y2=ry(q.row)-8,m=(y1+y2)/2;const d=a==='req-roles'?`M${p.x} ${y1}V${y2}`:`M${p.x} ${y1}C${p.x} ${m} ${q.x} ${m} ${q.x} ${y2}`;return `<path class="e" data-a="${a}" data-b="${b}" d="${d}"/>`}).join('');
+h+=N.map(([id,l,r,x],i)=>`<g class="n${id==='cert'?' cert':''}" data-id="${id}" role="button" tabindex="-1" aria-label="Trace ${l}" transform="translate(${x} ${ry(r)})"><rect class="hit" x="-26" y="-14" width="52" height="56"/><rect class="m" x="-4.5" y="-4.5" width="9" height="9"/><text y="${r===1&&i%2?37:21}" aria-hidden="true">${l}</text></g>`).join('');
+net.innerHTML=h;
+const nodes=[...net.querySelectorAll('.n')],edges=[...net.querySelectorAll('.e')];
+const kids=id=>E.filter(e=>e[0]===id).map(e=>e[1]),pars=id=>E.filter(e=>e[1]===id).map(e=>e[0]);
+const walk=(id,f,set=new Set())=>{f(id).forEach(k=>{if(!set.has(k)){set.add(k);walk(k,f,set)}});return set};
+const trace=id=>{
+ const up=walk(id,pars),dn=walk(id,kids),on=new Set([id,...up,...dn]);
+ nodes.forEach(n=>{n.classList.toggle('lit',on.has(n.dataset.id));n.classList.toggle('sel',n.dataset.id===id)});
+ edges.forEach(e=>{const a=e.dataset.a,b=e.dataset.b;e.classList.toggle('lit',(on.has(a)&&on.has(b))&&((dn.has(b)&&(a===id||dn.has(a)))||(up.has(a)&&(b===id||up.has(b)))))});
+ let chain=[id],c=id;while(pars(c).length){c=pars(c).includes('req-alg')?'req-alg':pars(c)[0];chain.unshift(c)}c=id;while(kids(c).length){c=kids(c)[0];chain.push(c)}
+ document.getElementById('tracev').textContent=chain.map(k=>byId[k].label).join(' → ');
+};
+let idle=true;
+nodes.forEach(n=>{
+ n.addEventListener('pointerenter',()=>{idle=false;trace(n.dataset.id)});
+ n.addEventListener('click',()=>{idle=false;trace(n.dataset.id);n.focus()});
+ n.addEventListener('focus',()=>{idle=false;trace(n.dataset.id)});
+});
+nodes[0].tabIndex=0;
+net.addEventListener('keydown',ev=>{
+ const cur=document.activeElement.closest?.('.n');if(!cur)return;const me=byId[cur.dataset.id];
+ const same=N.filter(n=>n[2]===me.row),i=same.findIndex(n=>n[0]===me.id);let t=null;
+ if(ev.key==='ArrowRight')t=same[(i+1)%same.length][0];
+ if(ev.key==='ArrowLeft')t=same[(i-1+same.length)%same.length][0];
+ if(ev.key==='ArrowDown')t=kids(me.id)[0];
+ if(ev.key==='ArrowUp')t=pars(me.id)[0];
+ if(ev.key==='Enter'||ev.key===' '){trace(me.id);ev.preventDefault();return}
+ if(t){ev.preventDefault();nodes.forEach(n=>n.tabIndex=-1);const el=net.querySelector(`[data-id="${t}"]`);el.tabIndex=0;el.focus()}
+});
+trace('aes');
+if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0;const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}k=(k+1)%algs.length;trace(algs[k])},2600)}
 
-          <article class="tool" id="what-the-fabric" aria-labelledby="tool-fabric" data-reveal>
-            <figure class="tool-frame" aria-hidden="true">
-              <svg viewBox="0 0 320 180"><g class="dg">
-                <rect class="dg-box" x="14" y="62" width="84" height="56"/><text x="56" y="84">Care label</text><text class="dg-small" x="56" y="100">60% cotton</text>
-                <path class="dg-line" d="M98 90h30"/><path class="dg-head" d="M124 86l5 4-5 4"/>
-                <rect class="dg-box" x="132" y="70" width="64" height="40"/><text x="164" y="94">Decode</text>
-                <path class="dg-line" d="M196 90c16 0 16-46 34-46M196 90h34M196 90c16 0 16 46 34 46"/>
-                <rect class="dg-box dg-accent" x="232" y="30" width="80" height="28"/><text class="dg-on" x="272" y="48">Fabric name</text>
-                <rect class="dg-box dg-accent" x="232" y="76" width="80" height="28"/><text class="dg-on" x="272" y="94">Composition</text>
-                <rect class="dg-box dg-accent" x="232" y="122" width="80" height="28"/><text class="dg-on" x="272" y="140">Care advice</text>
-              </g></svg>
-            </figure>
-            <div class="tool-body">
-              <p class="eyebrow">Web app · Live · Solo</p>
-              <h4 id="tool-fabric" style="view-transition-name: t-fabric">What-The-Fabric</h4>
-              <p class="tool-desc">Explains fabric names, blends and care labels in plain words.</p>
-              <p class="links"><a class="link" href="https://what-the-fabric.vercel.app" target="_blank" rel="noopener noreferrer" data-track="open-fabric">Try it <span aria-hidden="true">↗</span></a><a class="link" href="project-what-the-fabric.html">Case study <span aria-hidden="true">→</span></a></p>
-            </div>
-          </article>
-        </div>
+/* ---- What a validation proves ---- */
+const layers=[
+ {t:'Cryptography',d:'The algorithms: AES, SHA-2, RSA, ECDSA.',g:`<circle cx="36" cy="36" r="30" fill="none" stroke="${F}" stroke-opacity=".3"/><circle cx="36" cy="36" r="18" fill="none" stroke="${F}" stroke-opacity=".5"/><circle cx="36" cy="36" r="6" fill="${F}"/>`},
+ {t:'Implementation',d:'The module and its boundary.',g:`<rect x="8" y="8" width="56" height="56" fill="none" stroke="${F}" stroke-dasharray="4 4"/><rect x="24" y="24" width="24" height="24" fill="${O}"/>`},
+ {t:'Validation',d:'ACVP, self-tests, the lab’s review.',g:`<path d="M36 6 L66 60 H6 Z" fill="none" stroke="${F}"/>${[0,1,2,3].map(r=>[...Array(r+1)].map((_,c)=>`<rect x="${33-r*5+c*10}" y="${24+r*9}" width="4" height="4" fill="${F}" fill-opacity="${(r+c)%2?.35:1}"/>`).join('')).join('')}`},
+ {t:'Certification',d:'The public CMVP record.',g:`<circle cx="36" cy="36" r="28" fill="${F}"/><path d="M24 37 L32 45 L49 27" fill="none" stroke="${O}" stroke-width="3"/>`}
+];
+document.getElementById('layers').innerHTML=layers.map((l,i)=>`<div class="layer${i?' mine':''}"><svg viewBox="0 0 72 72" aria-hidden="true">${l.g}</svg><span class="ix">0${i+1}</span><b>${l.t}</b><p>${l.d}</p></div>`).join('');
 
-        <h3 class="tier-title" data-reveal>Community and ongoing builds</h3>
-        <ul class="builds">
-          <li data-reveal id="rsfc-league">
-            <h4>RSFC League</h4>
-            <p>RSFC’s in-house soccer league: a verifiable seeded draw picks the teams, and members play Pick 7, an FPL-style game.</p>
-            <p class="meta">Live, weekly · Next.js · Upstash Redis</p>
-            <p class="links"><a class="link" href="https://s3v-xi.vercel.app" target="_blank" rel="noopener noreferrer" data-track="open-rsfc">Open <span aria-hidden="true">↗</span></a><a class="link" href="https://github.com/snj3vpaul/s3v-xi" target="_blank" rel="noopener noreferrer" data-track="rsfc-github">Code <span aria-hidden="true">↗</span></a></p>
-          </li>
-          <li data-reveal id="canterbury-site">
-            <h4 style="view-transition-name: t-canterbury">Canterbury Cricket Club</h4>
-            <p>The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.</p>
-            <p class="meta">Live, maintained · React · Vercel</p>
-            <p class="links"><a class="link" href="https://canterburycricketclub.com" target="_blank" rel="noopener noreferrer" data-track="open-canterbury">Visit <span aria-hidden="true">↗</span></a><a class="link" href="project-canterbury-cricket-club.html">Case study <span aria-hidden="true">→</span></a></p>
-          </li>
-          <li data-reveal id="the-journey">
-            <h4>The Journey</h4>
-            <p>A 3D globe that tells a life as a story of places, joined by animated routes.</p>
-            <p class="meta">Ongoing</p>
-          </li>
-        </ul>
-      </div>
-    </section>
+/* ---- Work ---- */
+const cases=[
+ {c:'FIPS 140-3',k:'Validated',m:'Security Level 1 · 17 Aug 2026',t:'FortiClient Crypto Module v1.0',p:'Scoped the module boundary, then wrote the Security Policy, the finite state model and the evidence NIST validated.',a:[['NIST record ↗','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493',1],['Case study →','project-forticlient-crypto-module.html']]},
+ {c:'FIPS 140-3',k:'Validated',m:'Level 1 · 20 Dec 2024 · Leidos AT&E lab',t:'FortiClient Crypto Library 7.0.2',p:'Fortinet’s first FIPS 140-3 VPN certification. I led the workstream and wrote the Security Policy, finite state model and supporting evidence.',a:[['NIST record ↗','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931',1],['Case study →','project-forticlient-7-0-2.html']]},
+ {c:'FIPS 140-3 · 2 modules',k:'In CMVP review',m:'Firmware and VM · Level 1',t:'FortiProxy firmware and VM',p:'Coordinating two Level 1 validations through NIST CMVP review, and writing the Security Policy, finite state model and evidence for both.',a:[['Case study →','project-fortiproxy.html']]},
+ {c:'Common Criteria',k:'Under way',m:'Australian scheme (AISEP)',t:'FortiProxy 7.4',p:'Common Criteria evaluation of FortiProxy 7.4, Fortinet’s secure web gateway, through the Australian Information Security Evaluation Program.',a:[['AISEP listing ↗','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74',1]]}
+];
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="chip"><span class="mono">${c.c}</span><b>${c.k}</b><span class="mono">${c.m}</span></div><div><h3>${c.t}</h3><p>${c.p}</p><div class="acts">${c.a.map(([l,h,on])=>`<a class="pill${on?' on':''}" href='${h}'>${l}</a>`).join('')}</div></div></article>`).join('');
 
-    <section class="section section--tone has-geo" id="about" aria-labelledby="about-title">
-      <svg class="geo geo--about" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><rect x="40" y="40" width="190" height="190"/><circle cx="250" cy="150" r="110"/><path class="geo-overlap" d="M230 41.8 A110 110 0 0 0 174.5 230 L230 230 Z"/><g class="geo-ticks"><path d="M30 40h-14M40 30v-14M240 40h14M230 30v-14M30 230h-14M40 240v14M240 230h14M230 240v14"/></g></svg>
-      <div class="wrap about">
-        <div class="about-main" data-reveal>
-          <p class="eyebrow">03 · About and approach</p>
-          <h2 class="section-title" id="about-title">Standards are detailed. People are complicated.</h2>
-          <div class="prose">
-            <p>I came to Canada for defensive security. A role in certification changed the direction, and how I think about what makes systems trustworthy.</p>
-            <p>The value is in the translation. I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p>
-          </div>
-          <ol class="approach" aria-label="How I work">
-            <li><span class="approach-num">01</span><div><h3>Define the boundary.</h3><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div></li>
-            <li><span class="approach-num">02</span><div><h3>Ask what we can actually demonstrate.</h3><p>Turn each requirement into a concrete question an engineer can answer.</p></div></li>
-            <li><span class="approach-num">03</span><div><h3>Leave evidence someone else can follow.</h3><p>Turn each answer into evidence a lab can examine without me in the room.</p></div></li>
-          </ol>
-        </div>
-        <div class="about-side" data-reveal>
-          <div class="panel">
-            <h3 class="eyebrow">Experience</h3>
-            <ol class="timeline">
-              <li class="timeline-org"><span>2022 — now</span><b>Fortinet</b><i>Three roles in four years</i>
-                <ol class="timeline-steps">
-                  <li><span>2025</span>Project Management Compliance Analyst</li>
-                  <li><span>2023</span>Junior Project Management Compliance Analyst</li>
-                  <li><span>2022</span>Junior Compliance Analyst</li>
-                </ol>
-              </li>
-              <li><span>2020 — 2022</span><b>Master’s, Information Systems Security</b><i>Concordia University</i></li>
-            </ol>
-          </div>
-          <div class="panel">
-            <h3 class="eyebrow">Certifications</h3>
-            <ul class="creds"><li><b>CySA+</b> CompTIA</li><li><b>Security+</b> CompTIA</li><li><b>eJPT</b> INE Security</li></ul>
-          </div>
-          <div class="panel">
-            <h3 class="eyebrow">Writing</h3>
-            <ul class="writing">
-              <li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf" target="_blank" rel="noopener noreferrer" data-track="writing-sok">SoK: Is iPhone Actually Secure? <span aria-hidden="true">↗</span></a><span>Graduate survey paper · IJAR · 2022</span></li>
-              <li><a href="https://medium.com/@sanjeevkumarpaul25" target="_blank" rel="noopener noreferrer" data-track="writing-medium">Notes on Medium <span aria-hidden="true">↗</span></a><span>Security, technology, and what I’m learning</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+/* ---- Projects: the site's own tool diagrams, restyled ---- */
+const dg={
+ fork:`<rect class="bx" x="14" y="66" width="76" height="48"/><text x="52" y="87">Decision</text><text x="52" y="101">text</text><path class="ln" d="M90 90h34"/><rect class="bx" x="135" y="77" width="44" height="26" transform="rotate(45 157 90)"/><text x="157" y="94">Parse</text><path class="ln" d="M186 90c18 0 18-46 40-46M186 90h40M186 90c18 0 18 46 40 46"/><rect class="ac" x="228" y="30" width="80" height="28" rx="3"/><text class="on" x="268" y="48">Flowchart</text><rect class="bx" x="228" y="76" width="80" height="28" rx="3"/><text x="268" y="94">Assumptions</text><rect class="bx ds" x="226" y="122" width="88" height="28" rx="3"/><text x="270" y="140">Open question</text>`,
+ chip:`<rect class="ac" x="120" y="70" width="80" height="40" rx="3"/><text class="on" x="160" y="88">Actix Web</text><text class="on" x="160" y="101" style="font-size:9.5px">Rust</text><path class="ln" d="M120 80H96V36H74M120 90H74M120 100H96v44H74"/><rect class="bx" x="10" y="22" width="64" height="28" rx="3"/><text x="42" y="40">Excel→PDF</text><rect class="bx" x="10" y="76" width="64" height="28" rx="3"/><text x="42" y="94">Firmware</text><rect class="bx" x="10" y="130" width="64" height="28" rx="3"/><text x="42" y="148">TLS · SSH</text><path class="ln" d="M200 90h34"/><rect class="bx ds" x="238" y="70" width="72" height="40" rx="3"/><text x="274" y="88">Evidence,</text><text x="274" y="101">checked</text>`,
+ fabric:`<rect class="bx" x="14" y="62" width="84" height="56" rx="3"/><text x="56" y="85">Care label</text><text class="sm" x="56" y="101">60% cotton</text><path class="ln" d="M98 90h30"/><rect class="bx" x="132" y="70" width="64" height="40" rx="3"/><text x="164" y="94">Decode</text><path class="ln" d="M196 90c16 0 16-46 34-46M196 90h34M196 90c16 0 16 46 34 46"/><rect class="ac" x="232" y="30" width="80" height="28" rx="3"/><text class="on" x="272" y="48">Fabric name</text><rect class="ac" x="232" y="76" width="80" height="28" rx="3"/><text class="on" x="272" y="94">Composition</text><rect class="ac" x="232" y="122" width="80" height="28" rx="3"/><text class="on" x="272" y="140">Care advice</text>`
+};
+const projs=[
+ {a:'fork',t:'ForkCast',tag:'Web app · Live',d:'Paste a written decision, get a flowchart back, with unstated paths, assumptions and the open question flagged.',s:'Next.js 15 · TypeScript · SVG',l:[['Try it ↗','https://forkcast-rose.vercel.app'],['Code ↗','https://github.com/snj3vpaul/ForkCast'],['Case study →','project-forkcast.html']]},
+ {a:'chip',t:'Crypto Lab Chip',tag:'Private tool · No public demo',d:'One toolkit for certification chores: Excel to PDF with links intact, firmware teardown, TLS and SSH scans.',s:'Rust · Actix Web',l:[]},
+ {a:'fabric',t:'What-The-Fabric',tag:'Web app · Live · Solo',d:'Explains fabric names, blends and care labels in plain words.',s:'',l:[['Try it ↗','https://what-the-fabric.vercel.app'],['Case study →','project-what-the-fabric.html']]}
+];
+document.getElementById('projs').innerHTML=projs.map(p=>`<article class="proj"><span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[p.a]}</g></svg></span><div class="bd"><span class="pill${p.tag.includes('Live')?' on':''}" style="align-self:flex-start">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p>${p.s?`<span class="mono" style="color:var(--sage-d)">${p.s}</span>`:''}<div class="row">${p.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></div></article>`).join('');
+const builds=[
+ {t:'RSFC League',d:'RSFC’s in-house soccer league: a verifiable seeded draw picks the teams, and members play Pick 7, an FPL-style game.',m:'Live, weekly · Next.js · Upstash Redis',l:[['Open ↗','https://s3v-xi.vercel.app'],['Code ↗','https://github.com/snj3vpaul/s3v-xi']]},
+ {t:'Canterbury Cricket Club',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',m:'Live, maintained · React · Vercel',l:[['Visit ↗','https://canterburycricketclub.com'],['Case study →','project-canterbury-cricket-club.html']]},
+ {t:'The Journey',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',m:'Ongoing',l:[]}
+];
+document.getElementById('builds').innerHTML=`<li style="grid-column:1/-1;padding-top:18px"><p class="tier" style="margin:0">Community and ongoing builds</p></li>`+builds.map(b=>`<li><h4>${b.t}</h4><p>${b.d}</p><span class="mono">${b.m}</span><div class="row" style="margin-top:4px;padding-top:0">${b.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></li>`).join('');
 
-    <section class="section has-geo" id="beyond" aria-labelledby="beyond-title">
-      <div class="geo geo--beyond" data-geo="sphere" data-speed=".08" data-tilt=".35" aria-hidden="true"></div>
-      <div class="wrap beyond">
-        <div class="beyond-copy" data-reveal>
-          <p class="eyebrow">04 · Beyond work</p>
-          <h2 class="section-title" id="beyond-title">On the field.</h2>
-          <div class="prose">
-            <p>Cricket has been a constant, and the part I enjoy most looks a lot like my job: getting a group of people to the same result, on the same day. In 2025: OVCC T20 MVP and Best Batter.</p>
-          </div>
-          <p class="links"><a class="link" href="https://cricheroes.com/player-profile/21592804/Sanjeev-K-Paul/matches#STATS" target="_blank" rel="noopener noreferrer" data-track="cricheroes">Full match record <span aria-hidden="true">↗</span></a><a class="link" href="https://canterburycricketclub.com" target="_blank" rel="noopener noreferrer" data-track="beyond-club-site">Club website <span aria-hidden="true">↗</span></a></p>
-        </div>
-        <ul class="highlights">
-          <li data-reveal><span class="hl-figure">1,000+</span><b>Runs in the 2025 season</b><span>Average 42</span></li>
-          <li data-reveal><span class="hl-figure">2</span><b>Finals with Canterbury Cricket Club</b><span>As captain and vice-captain</span></li>
-        </ul>
-      </div>
-    </section>
+/* ---- Cricket: a flat field composition replaces the wireframe sphere ---- */
+document.getElementById('pitch').innerHTML=`
+ <circle cx="260" cy="230" r="220" fill="${F}"/>
+ <circle cx="260" cy="230" r="220" fill="none" stroke="${O}" stroke-width="1.5" stroke-dasharray="2 6"/>
+ <circle cx="260" cy="230" r="120" fill="none" stroke="${S}" stroke-opacity=".5"/>
+ <rect x="236" y="150" width="48" height="160" fill="${B}" fill-opacity=".92"/>
+ <g fill="${F}"><rect x="250" y="160" width="4" height="14"/><rect x="258" y="160" width="4" height="14"/><rect x="266" y="160" width="4" height="14"/><rect x="250" y="286" width="4" height="14"/><rect x="258" y="286" width="4" height="14"/><rect x="266" y="286" width="4" height="14"/></g>
+ <path d="M236 182 h48 M236 278 h48" stroke="${F}"/>
+ <path d="M260 290 Q380 250 420 120" fill="none" stroke="${O}" stroke-width="1.5"/>
+ <circle cx="420" cy="120" r="14" fill="${O}"/>
+ <path d="M409 113 q11 6 22 0 M409 127 q11 -6 22 0" stroke="${F}" fill="none"/>
+ ${[...Array(9)].map((_,i)=>{const a=i/9*Math.PI*2+.3,r=i%2?170:95;return `<rect x="${(260+Math.cos(a)*r-4)|0}" y="${(230+Math.sin(a)*r-4)|0}" width="8" height="8" fill="${i===2?O:B}" fill-opacity="${i===2?1:.7}"/>`}).join('')}`;
 
-    <section class="contact has-geo" id="contact" aria-labelledby="contact-title">
-      <svg class="geo geo--contact" viewBox="0 0 40 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><path d="M20 0V360"/><rect x="15" y="364" width="10" height="10"/></svg>
-      <div class="wrap contact-grid">
-        <div data-reveal>
-          <p class="eyebrow">05 · Contact</p>
-          <h2 class="section-title" id="contact-title">Let’s talk.</h2>
-          <p class="contact-lead">A role, a tricky validation question, a project you’re building, or cricket.</p>
-        </div>
-        <div class="contact-actions" data-reveal>
-          <p class="contact-email" id="contact-email" data-k="bW9jLmxpYW1nQDUybHVhcHJhbXVrdmVlam5hcw=="><span class="contact-email-text" aria-label="Email address, hidden">sanj<span aria-hidden="true">••••••••</span>@gmail.com</span> <button type="button" class="reveal" id="reveal-email" data-track="contact-reveal">Show</button></p>
-          <noscript><p class="contact-lead">The address appears with JavaScript on. LinkedIn works too.</p></noscript>
-          <p class="contact-buttons"><button type="button" class="btn btn-light" id="mail-email" data-track="contact-mailto">Email me</button><button type="button" class="btn btn-ghost" id="copy-email" data-track="contact-copy">Copy email</button></p>
-          <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
-          <p class="contact-links"><a class="link" href="https://www.linkedin.com/in/sanjeev-kumar-paul/" target="_blank" rel="noopener noreferrer" data-track="linkedin-contact">LinkedIn <span aria-hidden="true">↗</span></a><a class="link" href="https://github.com/snj3vpaul/" target="_blank" rel="noopener noreferrer" data-track="github-contact">GitHub <span aria-hidden="true">↗</span></a><a class="link" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf" data-track="resume-contact">Résumé PDF <span aria-hidden="true">↓</span></a></p>
-        </div>
-      </div>
-    </section>
-  </main>
+/* ---- Eyebrows decode out of hex once, the first time they are seen (kept from the current site) ---- */
+const HEX='0123456789ABCDEF';
+const decode=el=>{const fin=el.textContent,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/700),f=Math.floor(k*fin.length);el.textContent=[...fin].map((c,i)=>i<f||/\s/.test(c)?c:HEX[Math.random()*16|0]).join('');if(k<1)requestAnimationFrame(st);else el.textContent=fin};requestAnimationFrame(st)};
+if(!reduce&&'IntersectionObserver' in window){const eio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){eio.unobserve(e.target);decode(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.eyebrow').forEach(el=>eio.observe(el))}
 
-  <footer class="footer">
-    <p class="footer-mark" aria-hidden="true">Sanjeev K Paul</p>
-    <span>Sanjeev K Paul · Ottawa</span>
-    <span>© <span id="current-year">2026</span></span>
-  </footer>
+/* ---- Page rail ---- */
+const ids=['top','work','about','beyond','projects','contact'];
+const rail=document.querySelector('.rail'),bar=rail.querySelector('i');
+rail.insertAdjacentHTML('beforeend',ids.map(id=>`<a href="#${id}" aria-label="${id}"></a>`).join(''));
+const dots=[...rail.querySelectorAll('a')],navl=[...document.querySelectorAll('.links a')];
+const span=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+const place=()=>ids.forEach((id,i)=>{const el=document.getElementById(id);dots[i].style.top=Math.min(100,(el?el.offsetTop:0)/span()*100)+'%'});
+const onScroll=()=>{const f=Math.min(1,scrollY/span()),y=scrollY+innerHeight*.4;let cur=0;ids.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i});dots.forEach(d=>d.classList.toggle('on',parseFloat(d.style.top)<=f*100+.5));bar.style.setProperty('--p',f*100+'%');navl.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+ids[cur]))};
+addEventListener('resize',()=>{place();onScroll()});place();
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+
+
+}
+</script>
+
 </body>
 </html>
