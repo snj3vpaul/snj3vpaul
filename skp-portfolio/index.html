@@ -191,6 +191,44 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .proj .pill.on{color:var(--orange-d);border-color:color-mix(in srgb,var(--orange-d) 40%,transparent)}
 .proj .pill.on::before{background:var(--orange-d)}
 .dark .builds .row a{border-color:var(--orange)}
+
+/* evidence-package loop */
+.loop{margin-top:56px;background:var(--forest);color:var(--bone);border-radius:16px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.loop .tier{color:var(--sage);margin:0 0 8px}
+.loop h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
+.loop-fig svg{display:block;width:100%;height:auto}
+.loop-fig text{font-family:"Inter Tight",sans-serif;font-size:13px;fill:var(--bone)}
+.loop-fig .lbl{fill:var(--sage);transition:fill .3s}
+.loop-fig .lbl.on{fill:var(--bone);font-weight:600}
+.loop-fig .ring{fill:none;stroke:var(--sage);stroke-opacity:.3;stroke-width:1.5}
+.loop-fig .seg{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-opacity:0;transition:stroke-opacity .4s}
+.loop-fig .seg.on{stroke-opacity:1}
+.loop-fig .st{cursor:pointer;outline:none}
+.loop-fig .st rect{fill:var(--pine);stroke:var(--sage);stroke-opacity:.6;transition:fill .3s,stroke .3s}
+.loop-fig .st text{font:500 12px "JetBrains Mono",monospace;fill:var(--bone);text-anchor:middle}
+.loop-fig .st.on rect{fill:var(--orange);stroke:var(--orange)}
+.loop-fig .st.on text{fill:var(--ink)}
+.loop-fig .st:focus-visible rect{stroke:var(--bone);stroke-width:2}
+.loop-fig .spoke{fill:none;stroke:var(--sage);stroke-opacity:.6;stroke-dasharray:3 4}
+.loop-fig .tok{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.loop-fig .mid{font:500 11px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:middle;letter-spacing:.08em}
+.loop-fig .midb{font-size:17px;font-weight:500;text-anchor:middle}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 20px;padding:0;list-style:none}
+.steps button{font:500 12px "JetBrains Mono",monospace;color:var(--sage);background:none;border:1px solid var(--hair);border-radius:999px;padding:0 12px;height:34px;cursor:pointer}
+.steps button[aria-pressed=true]{color:var(--ink);background:var(--orange);border-color:var(--orange)}
+.detail .k{font:500 12px "JetBrains Mono",monospace;color:var(--orange)}
+.detail h4{font-size:24px;letter-spacing:-.02em;margin:8px 0 10px}
+.detail p{margin:0;color:var(--sage);font-size:16px}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--hair);font-size:15px}
+.detail dt{font:500 12px "JetBrains Mono",monospace;color:var(--sage);padding-top:3px;white-space:nowrap}
+.detail dd{margin:0}
+.loop-ctl{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.loop-ctl button{font:500 14px "Inter Tight",sans-serif;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--hair);background:none;color:var(--bone);cursor:pointer}
+.loop-ctl .mono{color:var(--sage);font-size:12px}
+.hands{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--hair);color:var(--bone);font-size:15px;line-height:1.7}
+.hands span{display:block;font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+@media(max-width:960px){.loop{grid-template-columns:1fr}.loop-fig{max-width:520px;margin:0 auto;width:100%}}
+@media(max-width:600px){.loop-fig .lbl,.loop-fig .spl{display:none}}
 /* about */
 .about-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:start;margin-bottom:56px}
 .about-top h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
@@ -305,6 +343,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <p class="lede">I own the documentation for every current Fortinet FIPS 140-3 project: the Security Policy, the finite state model and all required evidence. Public records are linked.</p>
   </div>
   <div id="cases"></div>
+  <div class="loop" id="loop">
+   <div class="loop-fig"><svg viewBox="0 0 560 460" id="loopsvg" role="group" aria-label="Evidence package loop. Seven steps in a cycle; select a step to read what it involves."></svg></div>
+   <div>
+    <p class="tier">How I build the evidence package</p>
+    <h3>Every assertion answered, then round again until the lab agrees.</h3>
+    <ol class="steps" id="steps"></ol>
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="loop-ctl"><button type="button" id="loopplay">Pause</button><span class="mono">Select any step, or use the arrow keys.</span></div>
+    <p class="hands"><span>Hands-on with</span>Security Policy · Finite state model · Vendor Evidence document · ISO/IEC 24759 assertions · SP 800-90B entropy assessment · Memory latency data collection · Lab comment resolution</p>
+   </div>
+  </div>
   <div class="explain">
    <div><p class="tier" style="margin-bottom:10px">What a validation proves</p><h3>That a module does what FIPS 140-3 requires.</h3><p class="note">An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it. The marked layers are where my work sits. Common Criteria judges a whole product against a protection profile instead.</p></div>
    <div class="layers" id="layers"></div>
@@ -450,6 +499,49 @@ const cases=[
  {c:'Common Criteria',k:'Under way',m:'Australian scheme (AISEP)',t:'FortiProxy 7.4',p:'Common Criteria evaluation of FortiProxy 7.4, Fortinet’s secure web gateway, through the Australian Information Security Evaluation Program.',a:[['AISEP listing ↗','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74',1]]}
 ];
 document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="chip"><span class="mono">${c.c}</span><b>${c.k}</b><span class="mono">${c.m}</span></div><div><h3>${c.t}</h3><p>${c.p}</p><div class="acts">${c.a.map(([l,h,on])=>`<a class="pill${on?' on':''}" href='${h}'>${l}</a>`).join('')}</div></div></article>`).join('');
+
+
+/* ---- Evidence package loop ---- */
+const LOOP=[
+ {s:'Assertions',t:'Map every assertion',p:'Start from ISO/IEC 24759: every assertion (AS) that applies to this module, with its vendor evidence (VE) requirements, plus the NIST SP 800-140 series supplements.',out:'An assertion map: each AS tied to a source, an owner and a document section.',ref:'ISO/IEC 24759 · SP 800-140'},
+ {s:'FSM',t:'Finite state model',p:'Every state the module can be in, from power-on and self-tests through approved and non-approved services to the error state, and every transition between them, checked against the code.',out:'The FSM diagram with its state and transition tables.',ref:'ISO/IEC 19790 · ISO/IEC 24759'},
+ {s:'Entropy',t:'Entropy assessment',p:'Collect raw data from the noise source, including memory latency measurements, run the SP 800-90B statistical and restart tests, and write up the entropy justification for the module.',out:'The SP 800-90B entropy assessment and its supporting data.',ref:'NIST SP 800-90B'},
+ {s:'VE document',t:'Vendor Evidence document',p:'Answers each VE requirement with evidence: design detail, source references, self-test behaviour and the FSM, so the lab can verify every assertion without me in the room.',out:'The Vendor Evidence document, covering all applicable assertions.',ref:'ISO/IEC 24759 VE requirements'},
+ {s:'Security Policy',t:'Security Policy',p:'The public document NIST posts with the certificate: the boundary, services, roles, keys and self-tests, written to the required structure.',out:'The Security Policy.',ref:'NIST SP 800-140B'},
+ {s:'Lab review',t:'Accredited lab review',p:'The lab checks the package against its tester evidence (TE) requirements and comes back with comments, assertion by assertion.',out:'Answers to every lab comment.',ref:'ISO/IEC 24759 TE requirements'},
+ {s:'Revise',t:'Revise and go again',p:'Each comment traces back to an assertion. I fix the map, the FSM, the VE document or the Security Policy, and the package goes round again.',out:'An updated package for the next round.',ref:'Back to the assertion map'}
+];
+const LS=document.getElementById('loopsvg'),LCX=280,LCY=230,LR=150,LN=LOOP.length;
+const ang=i=>(-90+i*360/LN)*Math.PI/180,px=i=>LCX+LR*Math.cos(ang(i)),py=i=>LCY+LR*Math.sin(ang(i));
+const arc=(i,j)=>`M${px(i).toFixed(1)} ${py(i).toFixed(1)}A${LR} ${LR} 0 0 1 ${px(j).toFixed(1)} ${py(j).toFixed(1)}`;
+const lab=i=>{const a=ang(i),x=LCX+(LR+34)*Math.cos(a),y=LCY+(LR+34)*Math.sin(a)+4,c=Math.cos(a);return `<text class="lbl" data-i="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${Math.abs(c)<.2?'middle':c>0?'start':'end'}">${LOOP[i].s}</text>`};
+LS.innerHTML=`<circle class="ring" cx="${LCX}" cy="${LCY}" r="${LR}"/>`+
+ LOOP.map((_,i)=>`<path class="seg" data-i="${i}" d="${arc((i-1+LN)%LN,i)}"/>`).join('')+
+ `<path class="spoke" d="M34 40 C150 40 ${px(0)-90} ${py(0)} ${px(0)-22} ${py(0)}"/><text class="spl" x="34" y="30" style="fill:var(--sage);font-size:12.5px">Module boundary agreed</text>`+
+ `<path class="spoke" d="M${px(5)-20} ${py(5)+16} C${px(5)-60} ${py(5)+80} 120 430 60 430"/><text class="spl" x="34" y="452" style="fill:var(--orange);font-size:12.5px">To CMVP: #5493, #4931</text>`+
+ `<text class="mid" x="${LCX}" y="${LCY-16}">EVIDENCE PACKAGE</text><text class="midb" x="${LCX}" y="${LCY+10}">ISO/IEC 24759</text><text class="mid" x="${LCX}" y="${LCY+32}">ROUND BY ROUND</text>`+
+ `<g class="tok" id="looptok" style="transform-origin:${LCX}px ${LCY}px"><circle cx="${LCX}" cy="${LCY-LR}" r="5" fill="var(--bone)"/></g>`+
+ LOOP.map((l,i)=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${l.t}" transform="translate(${px(i).toFixed(1)} ${py(i).toFixed(1)})"><rect x="-19" y="-19" width="38" height="38" rx="9"/><text y="4">0${i+1}</text></g>`).join('')+
+ LOOP.map((_,i)=>lab(i)).join('');
+document.getElementById('steps').innerHTML=LOOP.map((l,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false">0${i+1} ${l.s}</button></li>`).join('');
+const det=document.getElementById('detail'),tok=document.getElementById('looptok'),playB=document.getElementById('loopplay');
+let li=0,turns=0,playing=!reduce,lt=null;
+const show=(i,user)=>{const prev=li;if(i!==prev){let d=(i-prev+LN)%LN;turns+=d}li=i;
+ tok.style.transform=`rotate(${turns*360/LN}deg)`;
+ LS.querySelectorAll('.st').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.tabIndex=on?0:-1});
+ LS.querySelectorAll('.seg').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+ LS.querySelectorAll('.lbl').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+ document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+ const l=LOOP[i];det.innerHTML=`<span class="k">Step 0${i+1} of 0${LN}</span><h4>${l.t}</h4><p>${l.p}</p><dl><dt>I produce</dt><dd>${l.out}</dd><dt>Against</dt><dd>${l.ref}</dd></dl>`;
+ if(user)stop()};
+const stop=()=>{playing=false;clearInterval(lt);playB.textContent='Play'};
+const start=()=>{playing=true;playB.textContent='Pause';clearInterval(lt);lt=setInterval(()=>show((li+1)%LN),3400)};
+LS.addEventListener('click',e=>{const g=e.target.closest('.st');if(g)show(+g.dataset.i,true)});
+document.getElementById('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+LS.addEventListener('keydown',e=>{if(!e.target.closest('.st'))return;let t=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')t=(li+1)%LN;if(e.key==='ArrowLeft'||e.key==='ArrowUp')t=(li-1+LN)%LN;if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li,true);return}if(t!==null){e.preventDefault();show(t,true);LS.querySelector(`.st[data-i="${t}"]`).focus()}});
+playB.addEventListener('click',()=>playing?stop():start());
+show(0);
+if(playing&&'IntersectionObserver' in window){const lio=new IntersectionObserver(([e])=>{if(!playing)return;if(e.isIntersecting)start();else clearInterval(lt)});lio.observe(document.getElementById('loop'))}else if(!playing){playB.textContent='Play'}
 
 /* ---- Projects: the site's own tool diagrams, restyled ---- */
 const dg={
