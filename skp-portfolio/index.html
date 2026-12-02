@@ -193,26 +193,29 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .dark .builds .row a{border-color:var(--orange)}
 
 /* evidence-package loop */
-.loop{margin-top:56px;background:var(--forest);color:var(--bone);border-radius:16px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.loop{margin-top:56px;background:var(--forest);color:var(--bone);border-radius:16px;padding:clamp(20px,3vw,40px)}
 .loop .tier{color:var(--sage);margin:0 0 8px}
-.loop h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
-.loop-fig svg{display:block;width:100%;height:auto}
-.loop-fig text{font-family:"Inter Tight",sans-serif;font-size:13px;fill:var(--bone)}
-.loop-fig .lbl{fill:var(--sage);transition:fill .3s}
+.loop h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;max-width:34ch}
+.loop-fig{margin:26px 0 6px}
+.loop-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.loop-fig text{font-family:"Inter Tight",sans-serif;font-size:15px;fill:var(--bone)}
+.loop-fig .lbl{fill:var(--sage);text-anchor:middle;transition:fill .3s}
 .loop-fig .lbl.on{fill:var(--bone);font-weight:600}
-.loop-fig .ring{fill:none;stroke:var(--sage);stroke-opacity:.3;stroke-width:1.5}
-.loop-fig .seg{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-opacity:0;transition:stroke-opacity .4s}
-.loop-fig .seg.on{stroke-opacity:1}
+.loop-fig .seg{fill:none;stroke:var(--sage);stroke-opacity:.45;stroke-width:1.5;transition:stroke .3s,stroke-opacity .3s}
+.loop-fig .seg.on{stroke:var(--orange);stroke-opacity:1;stroke-width:2.5}
+.loop-fig .ret{stroke-dasharray:5 5}
+.loop-fig .rlab{font:500 12px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:middle;letter-spacing:.08em}
+.loop-fig .rlab.on{fill:var(--orange)}
 .loop-fig .st{cursor:pointer;outline:none}
 .loop-fig .st rect{fill:var(--pine);stroke:var(--sage);stroke-opacity:.6;transition:fill .3s,stroke .3s}
-.loop-fig .st text{font:500 12px "JetBrains Mono",monospace;fill:var(--bone);text-anchor:middle}
+.loop-fig .st text{font:500 14px "JetBrains Mono",monospace;fill:var(--bone);text-anchor:middle}
 .loop-fig .st.on rect{fill:var(--orange);stroke:var(--orange)}
 .loop-fig .st.on text{fill:var(--ink)}
 .loop-fig .st:focus-visible rect{stroke:var(--bone);stroke-width:2}
 .loop-fig .spoke{fill:none;stroke:var(--sage);stroke-opacity:.6;stroke-dasharray:3 4}
-.loop-fig .tok{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.loop-fig .mid{font:500 11px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:middle;letter-spacing:.08em}
-.loop-fig .midb{font-size:17px;font-weight:500;text-anchor:middle}
+.loop-fig .spl{font-size:13px}
+.loop-bd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:start;border-top:1px solid var(--hair);padding-top:24px}
+.loop .steps{display:none}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 20px;padding:0;list-style:none}
 .steps button{font:500 12px "JetBrains Mono",monospace;color:var(--sage);background:none;border:1px solid var(--hair);border-radius:999px;padding:0 12px;height:34px;cursor:pointer}
 .steps button[aria-pressed=true]{color:var(--ink);background:var(--orange);border-color:var(--orange)}
@@ -225,10 +228,10 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .loop-ctl{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .loop-ctl button{font:500 14px "Inter Tight",sans-serif;height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--hair);background:none;color:var(--bone);cursor:pointer}
 .loop-ctl .mono{color:var(--sage);font-size:12px}
-.hands{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--hair);color:var(--bone);font-size:15px;line-height:1.7}
+.hands{margin:0;color:var(--bone);font-size:15px;line-height:1.7}
 .hands span{display:block;font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
-@media(max-width:960px){.loop{grid-template-columns:1fr}.loop-fig{max-width:520px;margin:0 auto;width:100%}}
-@media(max-width:600px){.loop-fig .lbl,.loop-fig .spl{display:none}}
+@media(max-width:960px){.loop-bd{grid-template-columns:1fr}}
+@media(max-width:880px){.loop-fig{display:none}.loop .steps{display:flex;flex-direction:column;gap:6px;margin:20px 0}.loop .steps button{width:100%;text-align:left}.loop .steps li.back{font:500 12px "JetBrains Mono",monospace;color:var(--sage);padding:4px 2px}.loop-bd{border-top:0;padding-top:0}}
 /* about */
 .about-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:start;margin-bottom:56px}
 .about-top h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
@@ -344,13 +347,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
   <div id="cases"></div>
   <div class="loop" id="loop">
-   <div class="loop-fig"><svg viewBox="0 0 560 460" id="loopsvg" role="group" aria-label="Evidence package loop. Seven steps in a cycle; select a step to read what it involves."></svg></div>
-   <div>
-    <p class="tier">How I build the evidence package</p>
-    <h3>Every assertion answered, then round again until the lab agrees.</h3>
-    <ol class="steps" id="steps"></ol>
-    <div class="detail" id="detail" aria-live="polite"></div>
-    <div class="loop-ctl"><button type="button" id="loopplay">Pause</button><span class="mono">Select any step, or use the arrow keys.</span></div>
+   <div class="loop-hd"><p class="tier">How I build the evidence package</p><h3>Every assertion answered, then round again until the lab agrees.</h3></div>
+   <div class="loop-fig"><svg viewBox="0 0 1120 214" id="loopsvg" role="group" aria-label="Evidence package loop. Seven steps left to right, then back to the start for the next lab round; select a step to read what it involves."></svg></div>
+   <ol class="steps" id="steps"></ol>
+   <div class="loop-bd">
+    <div><div class="detail" id="detail" aria-live="polite"></div>
+    <div class="loop-ctl"><button type="button" id="loopplay">Pause</button><span class="mono">Select any step, or use the arrow keys.</span></div></div>
     <p class="hands"><span>Hands-on with</span>Security Policy · Finite state model · Vendor Evidence document · ISO/IEC 24759 assertions · SP 800-90B entropy assessment · Memory latency data collection · Lab comment resolution</p>
    </div>
   </div>
@@ -511,26 +513,22 @@ const LOOP=[
  {s:'Lab review',t:'Accredited lab review',p:'The lab checks the package against its tester evidence (TE) requirements and comes back with comments, assertion by assertion.',out:'Answers to every lab comment.',ref:'ISO/IEC 24759 TE requirements'},
  {s:'Revise',t:'Revise and go again',p:'Each comment traces back to an assertion. I fix the map, the FSM, the VE document or the Security Policy, and the package goes round again.',out:'An updated package for the next round.',ref:'Back to the assertion map'}
 ];
-const LS=document.getElementById('loopsvg'),LCX=280,LCY=230,LR=150,LN=LOOP.length;
-const ang=i=>(-90+i*360/LN)*Math.PI/180,px=i=>LCX+LR*Math.cos(ang(i)),py=i=>LCY+LR*Math.sin(ang(i));
-const arc=(i,j)=>`M${px(i).toFixed(1)} ${py(i).toFixed(1)}A${LR} ${LR} 0 0 1 ${px(j).toFixed(1)} ${py(j).toFixed(1)}`;
-const lab=i=>{const a=ang(i),x=LCX+(LR+34)*Math.cos(a),y=LCY+(LR+34)*Math.sin(a)+4,c=Math.cos(a);return `<text class="lbl" data-i="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${Math.abs(c)<.2?'middle':c>0?'start':'end'}">${LOOP[i].s}</text>`};
-LS.innerHTML=`<circle class="ring" cx="${LCX}" cy="${LCY}" r="${LR}"/>`+
- LOOP.map((_,i)=>`<path class="seg" data-i="${i}" d="${arc((i-1+LN)%LN,i)}"/>`).join('')+
- `<path class="spoke" d="M34 40 C150 40 ${px(0)-90} ${py(0)} ${px(0)-22} ${py(0)}"/><text class="spl" x="34" y="30" style="fill:var(--sage);font-size:12.5px">Module boundary agreed</text>`+
- `<path class="spoke" d="M${px(5)-20} ${py(5)+16} C${px(5)-60} ${py(5)+80} 120 430 60 430"/><text class="spl" x="34" y="452" style="fill:var(--orange);font-size:12.5px">To CMVP: #5493, #4931</text>`+
- `<text class="mid" x="${LCX}" y="${LCY-16}">EVIDENCE PACKAGE</text><text class="midb" x="${LCX}" y="${LCY+10}">ISO/IEC 24759</text><text class="mid" x="${LCX}" y="${LCY+32}">ROUND BY ROUND</text>`+
- `<g class="tok" id="looptok" style="transform-origin:${LCX}px ${LCY}px"><circle cx="${LCX}" cy="${LCY-LR}" r="5" fill="var(--bone)"/></g>`+
- LOOP.map((l,i)=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${l.t}" transform="translate(${px(i).toFixed(1)} ${py(i).toFixed(1)})"><rect x="-19" y="-19" width="38" height="38" rx="9"/><text y="4">0${i+1}</text></g>`).join('')+
- LOOP.map((_,i)=>lab(i)).join('');
-document.getElementById('steps').innerHTML=LOOP.map((l,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false">0${i+1} ${l.s}</button></li>`).join('');
-const det=document.getElementById('detail'),tok=document.getElementById('looptok'),playB=document.getElementById('loopplay');
-let li=0,turns=0,playing=!reduce,lt=null;
-const show=(i,user)=>{const prev=li;if(i!==prev){let d=(i-prev+LN)%LN;turns+=d}li=i;
- tok.style.transform=`rotate(${turns*360/LN}deg)`;
+const LS=document.getElementById('loopsvg'),LN=LOOP.length,LY=96,lpx=i=>70+i*163;
+LS.innerHTML=`<defs><marker id="lah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`+
+ LOOP.map((_,i)=>i?`<path class="seg" data-i="${i}" marker-end="url(#lah)" d="M${lpx(i-1)+26} ${LY}H${lpx(i)-27}"/>`:'').join('')+
+ `<path class="seg ret" data-i="0" marker-end="url(#lah)" d="M${lpx(LN-1)} ${LY+60}V176Q${lpx(LN-1)} 190 ${lpx(LN-1)-14} 190H${lpx(0)+14}Q${lpx(0)} 190 ${lpx(0)} 176V${LY+62}"/>`+
+ `<rect x="${(lpx(0)+lpx(LN-1))/2-92}" y="180" width="184" height="20" fill="var(--forest)"/><text class="rlab" data-i="0" x="${(lpx(0)+lpx(LN-1))/2}" y="194">NEXT LAB ROUND ↺</text>`+
+ `<path class="spoke" d="M${lpx(0)} 34V${LY-28}"/><text class="spl" x="${lpx(0)-30}" y="24" style="fill:var(--sage)">Module boundary agreed</text>`+
+ `<path class="spoke" d="M${lpx(5)} ${LY-28}V34"/><text class="spl" x="${lpx(5)}" y="24" text-anchor="middle" style="fill:var(--orange)">To CMVP: #5493, #4931 ↗</text>`+
+ LOOP.map((l,i)=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${l.t}" transform="translate(${lpx(i)} ${LY})"><rect x="-24" y="-24" width="48" height="48" rx="10"/><text y="5">0${i+1}</text></g>`+
+ `<text class="lbl" data-i="${i}" x="${lpx(i)}" y="${LY+50}">${l.s}</text>`).join('');
+document.getElementById('steps').innerHTML=LOOP.map((l,i)=>`<li><button type="button" data-i="${i}" aria-pressed="false">0${i+1} ${l.s}</button></li>`).join('')+'<li class="back" aria-hidden="true">↺ back to 01 for the next lab round</li>';
+const det=document.getElementById('detail'),playB=document.getElementById('loopplay');
+let li=0,playing=!reduce,lt=null;
+const show=(i,user)=>{li=i;
  LS.querySelectorAll('.st').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.tabIndex=on?0:-1});
  LS.querySelectorAll('.seg').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
- LS.querySelectorAll('.lbl').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
+ LS.querySelectorAll('.lbl,.rlab').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
  document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
  const l=LOOP[i];det.innerHTML=`<span class="k">Step 0${i+1} of 0${LN}</span><h4>${l.t}</h4><p>${l.p}</p><dl><dt>I produce</dt><dd>${l.out}</dd><dt>Against</dt><dd>${l.ref}</dd></dl>`;
  if(user)stop()};
