@@ -17,7 +17,7 @@
   <title>Sanjeev K Paul — FIPS 140-3 &amp; Common Criteria · Fortinet, Ottawa</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
    IDEA one validation, traced: Sanjeev's own Fig. 1 graph from requirement to CMVP certificate
    PICTURE the existing traceability graph, restyled: hover, tap or arrow-key a node and its chain lights orange
    COLOUR Charcoal & Ice: charcoal #1C1C1E, panel #2A2A2D, muted #A1A1A8, light #F2F2F0, ice blue #9DC3E6
-   TYPE Inter Tight display and text, VT323 for the one accent word, JetBrains Mono labels
+   TYPE IBM Plex Sans display and text, VT323 for the one accent word, JetBrains Mono labels
    LAYOUT hero (headline left, Fig. 1 right, proof below), then Work, About, Beyond work, Projects, Contact; phone: headline, proof, figure */
 :root{color-scheme:light;--forest:#1C1C1E;--pine:#2A2A2D;--bone:#F2F2F0;--paper:#FAFAF8;--ink:#18181A;--sage:#A1A1A8;--sage-d:#5E5E66;--orange:#9DC3E6;--orange-d:#36678F;--hair:color-mix(in srgb,var(--sage) 24%,transparent);--hair-d:color-mix(in srgb,var(--ink) 15%,transparent)}
 *{box-sizing:border-box;min-width:0}
@@ -49,7 +49,7 @@ img{max-width:100%}
 .skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--bone);color:var(--ink);padding:8px 12px;border-radius:6px}
 .skip:focus{left:16px}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--forest);color:var(--bone);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--forest);color:var(--bone);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{position:relative;padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -70,11 +70,11 @@ h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
 .cream .lede{color:var(--sage-d)}
 .head{display:grid;gap:24px 64px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
 .mono{font-family:"JetBrains Mono",monospace;font-size:13px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:8px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--hair)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:4px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--hair)}
 .btn.solid{background:var(--bone);color:var(--forest);border-color:var(--bone)}
 .btn.ghost{color:var(--bone)}
 .btn:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 "JetBrains Mono",monospace;padding:6px 10px;border-radius:999px;border:1px solid var(--hair);color:var(--sage);white-space:nowrap;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 "JetBrains Mono",monospace;padding:6px 9px;border-radius:3px;border:1px solid var(--hair);color:var(--sage);white-space:nowrap;text-decoration:none}
 .pill.on{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 50%,transparent);background:color-mix(in srgb,var(--orange) 8%,transparent)}
 .pill.on::before{content:"";width:6px;height:6px;background:var(--orange)}
 .cream .pill{border-color:var(--hair-d);color:var(--sage-d)}
@@ -107,11 +107,11 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .now{display:flex;gap:12px;align-items:baseline;margin-top:32px;padding-top:20px;border-top:1px solid var(--hair);color:var(--sage);font-size:15px}
 .now .pill{flex:none}
 .avail{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.fig{margin:0;border:1px solid var(--hair);border-radius:14px;background:color-mix(in srgb,var(--pine) 60%,transparent);padding:20px 20px 14px}
+.fig{margin:0;border:1px solid var(--hair);border-radius:6px;background:color-mix(in srgb,var(--pine) 60%,transparent);padding:20px 20px 14px}
 .fig svg{display:block;width:100%;height:auto;max-height:470px}
 .fig .scr{overflow-x:auto}
 .swipe{display:none;font:500 12px "JetBrains Mono",monospace;color:var(--sage);margin:0 0 6px}
-.fig text{font-family:"Inter Tight",sans-serif;font-size:12.5px;fill:var(--bone);text-anchor:middle;paint-order:stroke;stroke:var(--pine);stroke-width:4px}
+.fig text{font-family:"IBM Plex Sans",sans-serif;font-size:12.5px;fill:var(--bone);text-anchor:middle;paint-order:stroke;stroke:var(--pine);stroke-width:4px}
 .fig .rowl{font:500 11px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:start;stroke:none}
 .fig .rowl tspan{fill:var(--orange)}
 .fig .rule{stroke:var(--hair)}
@@ -151,7 +151,7 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 
 /* work */
 .case{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px 48px;align-items:start;padding:28px 0;border-top:1px solid var(--hair-d)}
-.chip{position:relative;border:1px solid var(--hair);border-radius:8px;padding:12px 14px;background:var(--pine)}
+.chip{position:relative;border:1px solid var(--hair);border-radius:4px;padding:12px 14px;background:var(--pine)}
 .chip .mono{color:var(--sage);font-size:12px}
 .chip b{display:block;font-weight:500;color:var(--orange);margin:4px 0 2px}
 .chip::after{content:"";position:absolute;left:100%;top:50%;width:48px;height:1px;background:var(--orange-d)}
@@ -164,10 +164,10 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 /* projects */
 .tier{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin:0 0 16px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.proj{color:var(--ink);background:var(--paper);border:1px solid var(--hair-d);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.proj{color:var(--ink);background:var(--paper);border:1px solid var(--hair-d);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .proj .art{aspect-ratio:16/9;background:var(--forest);display:block;padding:6px}
 .proj .art svg{width:100%;height:100%;display:block}
-.dg text{font:11px "Inter Tight",sans-serif;fill:var(--bone);text-anchor:middle}
+.dg text{font:11px "IBM Plex Sans",sans-serif;fill:var(--bone);text-anchor:middle}
 .dg .bx{fill:none;stroke:var(--sage);stroke-opacity:.7}
 .dg .ac{fill:var(--orange);stroke:var(--orange)}
 .dg .on{fill:var(--forest);font-weight:600}
@@ -193,12 +193,12 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .dark .builds .row a{border-color:var(--orange)}
 
 /* evidence-package loop */
-.loop{margin-top:56px;background:var(--forest);color:var(--bone);border-radius:16px;padding:clamp(20px,3vw,40px)}
+.loop{margin-top:56px;background:var(--forest);color:var(--bone);border-radius:6px;padding:clamp(20px,3vw,40px)}
 .loop .tier{color:var(--sage);margin:0 0 8px}
 .loop h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;max-width:34ch}
 .loop-fig{margin:30px 0 10px}
 .loop :is(.loop-fig,.loop-figv) svg{display:block;width:100%;height:auto;overflow:visible}
-.loop :is(.loop-fig,.loop-figv) text{font-family:"Inter Tight",sans-serif;font-size:15px;fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) text{font-family:"IBM Plex Sans",sans-serif;font-size:15px;fill:var(--bone)}
 .loop :is(.loop-fig,.loop-figv) .lbl{fill:var(--sage);text-anchor:middle;transition:fill .3s}
 .loop :is(.loop-fig,.loop-figv) .lbl.on{fill:var(--bone);font-weight:600}
 .loop :is(.loop-fig,.loop-figv) .seg{fill:none;stroke:var(--sage);stroke-opacity:.45;stroke-width:1.5;transition:stroke .3s,stroke-opacity .3s}
@@ -273,7 +273,7 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
 .field svg{width:100%;height:auto;display:block}
 .cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
-.cstat{background:var(--paper);border:1px solid var(--hair-d);border-radius:12px;padding:20px}
+.cstat{background:var(--paper);border:1px solid var(--hair-d);border-radius:6px;padding:20px}
 .cstat b{display:block;font-weight:500;font-size:40px;letter-spacing:-.04em;line-height:1.1}
 .cstat b.o{color:var(--orange-d)}
 .cstat small{color:var(--sage-d);font-size:14px}
@@ -315,6 +315,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  .now{flex-direction:column;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig .e,.fig .m{transition:none}}
+/* de-template: rows instead of three-up grids, smaller radii */
+.principles{grid-template-columns:1fr;gap:0}
+.pr{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
+.pr h3{margin:0}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.grid3{grid-template-columns:1fr;gap:16px}
+.proj{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+.proj .art{aspect-ratio:auto;min-height:200px}
+.proj .bd{justify-content:center;padding:24px 28px}
+.builds{grid-template-columns:1fr;gap:0}
+.builds li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,240px);gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.builds li:first-child{display:block;border-bottom:0;padding-bottom:0}
+.builds li h4{grid-column:1;grid-row:1/3}
+.builds li p{grid-column:2;grid-row:1/3}
+.builds li .mono{grid-column:3;grid-row:1}
+.builds li .row{grid-column:3;grid-row:2;margin-top:0!important}
+@media(max-width:960px){.grid3,.builds{grid-template-columns:1fr}.proj{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+@media(max-width:720px){.proj{grid-template-columns:1fr}.proj .art{aspect-ratio:16/9}.pr{grid-template-columns:40px minmax(0,1fr)}.pr p{grid-column:2}.builds li{grid-template-columns:1fr}.builds li>*{grid-column:1!important;grid-row:auto!important}.cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -397,12 +415,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="cols">
    <div><h4>Certifications</h4><ul class="list"><li><span>CySA+</span><span>CompTIA</span></li><li><span>Security+</span><span>CompTIA</span></li><li><span>eJPT</span><span>INE Security</span></li></ul></div>
    <div><h4>Writing</h4><ul class="list"><li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? ↗</a><span>IJAR · 2022</span></li><li><a href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium ↗</a><span>Security and tech</span></li></ul></div>
-   <svg class="geo" viewBox="0 0 400 300" aria-hidden="true">
-    <rect x="40" y="40" width="190" height="190" fill="none" stroke="var(--sage)" stroke-opacity=".7"/>
-    <circle cx="250" cy="150" r="110" fill="none" stroke="var(--bone)" stroke-opacity=".7"/>
-    <path d="M230 41.8 A110 110 0 0 0 174.5 230 L230 230 Z" fill="var(--orange)"/>
-    <path d="M30 40h-14M40 30v-14M240 40h14M230 30v-14M30 230h-14M40 240v14M240 230h14M230 240v14" stroke="var(--sage)"/>
-   </svg>
   </div>
  </div>
 </section>
@@ -544,11 +556,11 @@ const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents',
  `<path class="main" marker-end="url(#lah)" d="M${J} ${TY}H${tx(0)-36}"/>`+
  [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lah)" d="M${tx(i-1)+32} ${TY}H${tx(i)-36}"/>`).join('')+
  `<path class="main" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}C1150 ${TY} 1150 ${TY} 1150 ${60+34}"/>`+
- `<g class="end" transform="translate(1150 60)"><rect class="b" x="-28" y="-28" width="56" height="56" rx="12"/>${ico(SEAL,4)}</g><text class="inh" x="1108" y="56" text-anchor="end" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="1108" y="76" style="text-anchor:end">#5493 · #4931</text>`+
+ `<g class="end" transform="translate(1150 60)"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="1108" y="56" text-anchor="end" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="1108" y="76" style="text-anchor:end">#5493 · #4931</text>`+
  `<path class="seg ret" data-i="6" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}H1168Q1190 ${TY} 1190 ${TY+22}V396Q1190 410 1176 410H112Q98 410 98 396V${iy(5)+22}"/>`+
  `<rect x="${(1190+98)/2-170}" y="398" width="340" height="24" fill="var(--forest)"/><text class="rlab" data-i="6" x="${(1190+98)/2}" y="414" style="cursor:pointer">07 · LAB COMMENTS FEED THE NEXT ROUND ↺</text>`+
  `<path class="spoke" d="M${tx(0)} 66V${TY-38}"/><text class="spl" x="${tx(0)}" y="56" text-anchor="middle" style="fill:var(--sage)">Module boundary agreed</text>`+
- [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${tx(i)} ${TY})"><rect x="-32" y="-32" width="64" height="64" rx="12"/>${ico(GLY[i],4)}</g>`+
+ [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${tx(i)} ${TY})"><rect x="-32" y="-32" width="64" height="64" rx="6"/>${ico(GLY[i],4)}</g>`+
  `<text class="num" x="${tx(i)}" y="${TY+64}">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${tx(i)}" y="${TY+94}">${LOOP[i].s}</text>`+
  DSC[i].split('|').map((d,k)=>`<text class="dsc" x="${tx(i)}" y="${TY+120+k*19}">${d}</text>`).join('')).join('');}
 /* phones */
@@ -556,10 +568,10 @@ const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents',
  LV.innerHTML=marker('lahv')+`<text class="inh" x="0" y="18">What I start from</text><text class="dsc" x="0" y="40" style="text-anchor:start">ISO/IEC 24759 · SP 800-140 · source code</text><text class="dsc" x="0" y="60" style="text-anchor:start">design docs · noise-source data · self-tests</text><path class="main" marker-end="url(#lahv)" d="M${VX} 70V${vy(0)-36}"/>`+
  [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lahv)" d="M${VX} ${vy(i-1)+30}V${vy(i)-34}"/>`).join('')+
  `<path class="main" marker-end="url(#lahv)" d="M${VX} ${vy(5)+30}V${vy(5)+90}"/>`+
- `<g class="end" transform="translate(${VX} ${vy(5)+122})"><rect class="b" x="-28" y="-28" width="56" height="56" rx="12"/>${ico(SEAL,4)}</g><text class="inh" x="${VX+44}" y="${vy(5)+118}" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="${VX+44}" y="${vy(5)+138}" style="text-anchor:start">#5493 · #4931</text>`+
+ `<g class="end" transform="translate(${VX} ${vy(5)+122})"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="${VX+44}" y="${vy(5)+118}" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="${VX+44}" y="${vy(5)+138}" style="text-anchor:start">#5493 · #4931</text>`+
  `<path class="seg ret" data-i="6" marker-end="url(#lahv)" d="M${VX-30} ${vy(5)}H30Q18 ${vy(5)} 18 ${vy(5)-12}V${vy(0)+12}Q18 ${vy(0)} 30 ${vy(0)}H${VX-34}"/>`+
  `<rect x="10" y="${(vy(0)+vy(5))/2-110}" width="16" height="220" fill="var(--forest)"/><text class="rlab" data-i="6" transform="translate(22 ${(vy(0)+vy(5))/2}) rotate(-90)">07 · COMMENTS: NEXT ROUND ↺</text>`+
- [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${VX} ${vy(i)})"><rect x="-28" y="-28" width="56" height="56" rx="11"/>${ico(GLY[i],3.5)}</g>`+
+ [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${VX} ${vy(i)})"><rect x="-28" y="-28" width="56" height="56" rx="6"/>${ico(GLY[i],3.5)}</g>`+
  `<text class="num" x="${VX+46}" y="${vy(i)-14}" style="text-anchor:start">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${VX+46}" y="${vy(i)+8}" style="text-anchor:start;font-size:19px">${LOOP[i].s}</text><text class="dsc" x="${VX+46}" y="${vy(i)+28}" style="text-anchor:start">${DSC[i].replace('|',' ')}</text>`).join('');}
 const FIG=[LS,LV];
 const det=document.getElementById('detail'),playB=document.getElementById('loopplay');
@@ -608,11 +620,6 @@ document.getElementById('pitch').innerHTML=`
  <circle cx="420" cy="120" r="14" fill="${O}"/>
  <path d="M409 113 q11 6 22 0 M409 127 q11 -6 22 0" stroke="${F}" fill="none"/>
  ${[...Array(9)].map((_,i)=>{const a=i/9*Math.PI*2+.3,r=i%2?170:95;return `<rect x="${(260+Math.cos(a)*r-4)|0}" y="${(230+Math.sin(a)*r-4)|0}" width="8" height="8" fill="${i===2?O:B}" fill-opacity="${i===2?1:.7}"/>`}).join('')}`;
-
-/* ---- Eyebrows decode out of hex once, the first time they are seen (kept from the current site) ---- */
-const HEX='0123456789ABCDEF';
-const decode=el=>{const fin=el.textContent,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/700),f=Math.floor(k*fin.length);el.textContent=[...fin].map((c,i)=>i<f||/\s/.test(c)?c:HEX[Math.random()*16|0]).join('');if(k<1)requestAnimationFrame(st);else el.textContent=fin};requestAnimationFrame(st)};
-if(!reduce&&'IntersectionObserver' in window){const eio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){eio.unobserve(e.target);decode(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('.eyebrow').forEach(el=>eio.observe(el))}
 
 /* ---- Page rail ---- */
 const ids=['top','work','about','beyond','projects','contact'];
