@@ -28,3 +28,14 @@ Edit words and links in `index.html`, tokens and styles in `styles.css`, and onl
 ## Editorial approach
 
 No generic cybersecurity stock photos, fictitious dashboards, artificial counters, or unnecessary animations. The site uses real certification records, typographic asymmetry, a code-drawn cricket illustration, and a restrained cryptography motif only where it communicates something.
+
+## Analytics
+
+Vercel Web Analytics is loaded on every page (`index.html` and each `project-*.html`) with the plain-HTML snippet, the static-site equivalent of the `<Analytics/>` component:
+
+```html
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+```
+
+Vercel serves `/_vercel/insights/script.js` only on deployments built after Analytics is enabled for the project, so redeploy after turning it on. `build-static.mjs` skips `/_vercel/` paths on purpose. Any new page needs the same two lines in its `<head>`.
