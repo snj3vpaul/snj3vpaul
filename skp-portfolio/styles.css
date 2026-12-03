@@ -619,3 +619,42 @@ sup { font-size: .45em; vertical-align: .9em; margin-left: .04em; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 .tool-desc { margin-top: var(--s3); font-size: 15px; line-height: 1.55; color: var(--slate); max-width: 46ch; }
 .tool-body .meta { margin-top: var(--s3); font: 500 11px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+
+/* ======================= Charcoal & Ice (matches the home page) ======================= */
+/* Same tokens as index.html; type in three jobs: Chakra Petch display, Newsreader subtitles, JetBrains Mono labels.
+   Contrast on #1C1C1E: bone 15.6:1, slate 11.2:1, quiet 7.2:1, ice 9.6:1. */
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/chakra-petch-latin-300-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Chakra Petch'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/chakra-petch-latin-400-normal.woff2) format('woff2'); }
+:root {
+  color-scheme: dark;
+  --canvas: #1C1C1E; --surface: #2A2A2D; --surface-hover: #303034; --tone: #232326; --frame: #232326;
+  --steel: #232326; --steel-frame: #2A2A2D;
+  --ink: #F2F2F0; --slate: #CFCFCC; --quiet: #A1A1A8;
+  --line: rgba(161, 161, 168, .16); --rule: rgba(161, 161, 168, .24); --rule-strong: rgba(161, 161, 168, .5);
+  --accent: #9DC3E6; --accent-hover: #B5D3EE; --on-accent: #18181A;
+  --proof: #9DC3E6; --proof-tint: rgba(157, 195, 230, .12);
+  --review: #A1A1A8; --review-text: #CFCFCC; --review-tint: rgba(161, 161, 168, .14);
+  --night: #2A2A2D; --night-text: #F2F2F0; --night-quiet: #A1A1A8; --night-accent: #9DC3E6;
+  --display: 'Chakra Petch', 'IBM Plex Sans', system-ui, sans-serif;
+  --radius: 0;
+}
+body::before { display: none; }
+::selection { background: var(--accent); color: var(--on-accent); }
+.topbar { background: rgba(28, 28, 30, .94); }
+@supports (backdrop-filter: blur(1px)) { .topbar { background: rgba(28, 28, 30, .86); } }
+.nav a, .nav-resume { font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.nav a::after { left: 50%; right: auto; width: 4px; height: 4px; margin-left: -2px; bottom: -2px; border-radius: 50%; }
+.btn { font: 500 12.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.badge-quiet { background: rgba(161, 161, 168, .12); }
+.cs-h1, .pp h1, .section-title, .cs-next-title, .headline, .footer-mark, .intro-name { font-family: var(--display); font-weight: 300; text-transform: uppercase; letter-spacing: .005em; }
+.cs-h1 { font-size: clamp(44px, 7.4vw, 108px); line-height: .98; }
+.cs-title { font-size: clamp(30px, 3.2vw, 46px); line-height: 1; }
+.cs-next-title { font-size: clamp(40px, 7vw, 104px); line-height: .98; }
+.cs-lead { font-family: var(--serif); color: var(--accent); }
+.cs-fig-frame { background-image: none; }
+.cs-track .trk-node rect { fill: var(--canvas); }
+.cs-track .trk-name { fill: var(--ink); }
+.case h3, .tool h4, .builds h4, .approach h3, .explainer-title { color: var(--accent); }
+.case-status.is-live { background: rgba(161, 161, 168, .12); }
+.footer-mark { font-size: clamp(30px, 10.5vw, 168px); line-height: .98; }
+.cs-kicker { margin-top: var(--s4); }
