@@ -17,7 +17,7 @@
   <title>Sanjeev K Paul — FIPS 140-3 &amp; Common Criteria · Fortinet, Ottawa</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
    IDEA one validation, traced: Sanjeev's own Fig. 1 graph from requirement to CMVP certificate
    PICTURE the existing traceability graph, restyled: hover, tap or arrow-key a node and its chain lights orange
    COLOUR Charcoal & Ice: charcoal #1C1C1E, panel #2A2A2D, muted #A1A1A8, light #F2F2F0, ice blue #9DC3E6
-   TYPE IBM Plex Sans display and text, VT323 for the one accent word, JetBrains Mono labels
+   TYPE IBM Plex Sans display and text (accent word in italic), JetBrains Mono labels
    LAYOUT hero (headline left, Fig. 1 right, proof below), then Work, About, Beyond work, Projects, Contact; phone: headline, proof, figure */
 :root{color-scheme:light;--forest:#1C1C1E;--pine:#2A2A2D;--bone:#F2F2F0;--paper:#FAFAF8;--ink:#18181A;--sage:#A1A1A8;--sage-d:#5E5E66;--orange:#9DC3E6;--orange-d:#36678F;--hair:color-mix(in srgb,var(--sage) 24%,transparent);--hair-d:color-mix(in srgb,var(--ink) 15%,transparent)}
 *{box-sizing:border-box;min-width:0}
@@ -52,19 +52,15 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--forest);color:var(--bone);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
-.band{position:relative;padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{position:relative;padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .dark{background:var(--forest);color:var(--bone)}
-.dark::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--sage) 15%,transparent) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 75%)}
 .cream{background:var(--bone);color:var(--ink)}
-.cream::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
 .band>*{position:relative}
-.eyebrow{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 20px}
-.cream .eyebrow{color:var(--orange-d)}
 h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0}
 h1{font-size:clamp(42px,5.2vw,76px)}
 h2{font-size:clamp(36px,4.6vw,64px)}
 h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
-.px{font-family:"VT323",monospace;font-weight:400;color:var(--orange);font-size:1.2em;letter-spacing:-.01em;line-height:.8}
+.px{font-style:italic;color:var(--orange)}
 .cream .px{color:var(--orange-d)}
 .lede{color:var(--sage);font-size:18px;max-width:34em;margin:0}
 .cream .lede{color:var(--sage-d)}
@@ -89,6 +85,16 @@ nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
 .links a{text-decoration:none;color:var(--sage)}
 .links a:hover,.links a.cur{color:var(--bone)}
 nav .btn{height:36px;font-size:14px;padding:0 14px}
+.case,.proj,.builds li{scroll-margin-top:84px}
+.mtog{display:none;position:relative;flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--bone);cursor:pointer}
+.mtog span{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .25s}
+.mtog span:first-child{top:18px}.mtog span:last-child{top:25px}
+.mtog[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.mtog[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.mnav{position:absolute;top:100%;left:0;right:0;background:var(--forest);border-bottom:1px solid var(--hair);padding:4px max(5vw,16px) 20px;box-shadow:0 24px 40px -24px #000}
+.mnav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--hair);font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--bone)}
+@media(min-width:721px){.mnav{display:none!important}}
+@media(max-width:720px){nav .wrap{gap:10px}nav .btn.solid{margin-left:auto}.mtog{display:block}.navcv{display:none}}
 
 /* page rail */
 .rail{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:96px;bottom:32px;width:12px;z-index:15;display:none}
@@ -174,6 +180,7 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .dg .ds{stroke-dasharray:3 3}
 .dg .ln{fill:none;stroke:var(--orange);stroke-width:1.3}
 .dg .sm{font-size:9.5px;fill:var(--sage)}
+.dg .xs{font-size:9.5px}
 .proj .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .proj h3{font-size:22px}
 .proj p{margin:0;color:var(--sage-d);font-size:16px}
@@ -181,7 +188,7 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .row a{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--orange-d)}
 .builds{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair-d)}
 .builds li{padding:22px 0 0;display:flex;flex-direction:column;gap:8px}
-.builds h4{font-size:22px;letter-spacing:-.02em}
+.builds h3{font-size:22px;letter-spacing:-.02em}
 .builds p{margin:0;color:var(--sage-d);font-size:16px}
 
 .dark .tier,.dark .builds p,.dark .builds .mono{color:var(--sage)}
@@ -237,7 +244,10 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .detail dt{font:500 12px "JetBrains Mono",monospace;color:var(--sage);padding-top:3px;white-space:nowrap}
 .detail dd{margin:0}
 .loop-ctl{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
-.loop-ctl button{font:500 12px "JetBrains Mono",monospace;padding:0;border:0;background:none;color:var(--orange);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.loop-ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 14px "IBM Plex Sans",sans-serif;border:1px solid color-mix(in srgb,var(--orange) 55%,transparent);border-radius:4px;background:none;color:var(--bone);cursor:pointer}
+.loop-ctl button::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--orange)}
+.loop-ctl button[aria-pressed="true"]::before{width:8px;height:10px;border:0;border-left:3px solid var(--orange);border-right:3px solid var(--orange)}
+.loop-ctl button:hover{border-color:var(--orange)}
 .loop-ctl .mono{color:var(--sage);font-size:12px}
 .hands{margin:0;color:var(--bone);font-size:15px;line-height:1.7}
 .hands span{display:block;font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
@@ -246,16 +256,15 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 @media(max-width:880px){.loop-fig{display:none}.loop-figv{display:block;max-width:420px;margin:22px 0 8px}.loop-figv svg{display:block;width:100%;height:auto}}
 /* about */
 .about-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:start;margin-bottom:56px}
-.about-top h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+.about-top h3.label{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
 .about-top .lede{margin-top:28px}
 .geo{width:100%;max-width:240px;justify-self:center;align-self:center}
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair);margin-bottom:48px}
 .pr{padding-top:22px}
-.pr .n{font:500 12px "JetBrains Mono",monospace;color:var(--orange)}
-.pr h3{margin:12px 0 8px;font-size:22px}
+.pr h3{margin:0 0 8px;font-size:22px}
 .pr p{margin:0;color:var(--sage);font-size:16px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
-.cols h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+.cols h3.label{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
 .tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--hair)}
 .tl li{position:relative;padding-bottom:18px}
 .tl li::before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border:1px solid var(--sage);background:var(--forest)}
@@ -317,7 +326,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig .e,.fig .m{transition:none}}
 /* de-template: rows instead of three-up grids, smaller radii */
 .principles{grid-template-columns:1fr;gap:0}
-.pr{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
 .pr h3{margin:0}
 .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
 .grid3{grid-template-columns:1fr;gap:16px}
@@ -332,7 +341,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .builds li .mono{grid-column:3;grid-row:1}
 .builds li .row{grid-column:3;grid-row:2;margin-top:0!important}
 @media(max-width:960px){.grid3,.builds{grid-template-columns:1fr}.proj{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
-@media(max-width:720px){.proj{grid-template-columns:1fr}.proj .art{aspect-ratio:16/9}.pr{grid-template-columns:40px minmax(0,1fr)}.pr p{grid-column:2}.builds li{grid-template-columns:1fr}.builds li>*{grid-column:1!important;grid-row:auto!important}.cols{grid-template-columns:1fr}}
+@media(max-width:720px){.proj{grid-template-columns:1fr}.proj .art{aspect-ratio:16/9}.pr{grid-template-columns:minmax(0,1fr)}.builds li{grid-template-columns:1fr}.builds li>*{grid-column:1!important;grid-row:auto!important}.cols{grid-template-columns:1fr}}
+/* phone: SVG labels render at 12px or more */
+@media(max-width:600px){#loopsvgv .dsc,#loopsvgv .inh,#loopsvgv .num,#loopsvgv .rlab{font-size:15.5px}.fig .rowl{font-size:12.5px}.dg text,.dg .sm,.dg .xs{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -341,8 +352,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <div class="wrap">
   <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="var(--pine)" stroke="var(--sage)" stroke-opacity=".4"/><text x="13" y="45" fill="var(--bone)" font-size="40" font-family="IBM Plex Sans,sans-serif" font-weight="600">s</text><rect x="43" y="40" width="9" height="9" fill="var(--orange)"/></svg>Sanjeev K Paul</a>
   <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#beyond">Beyond work</a></div>
+  <a class="btn ghost navcv" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé</a>
   <a class="btn solid" href="#contact">Get in touch</a>
+  <button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open navigation"><span></span><span></span></button>
  </div>
+ <div class="mnav" id="mnav" hidden><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#beyond">Beyond work</a><a href="#contact">Contact</a><a href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé PDF</a></div>
 </nav>
 <div class="rail" aria-hidden="true"><i></i></div>
 
@@ -372,22 +386,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band cream" id="work">
  <div class="wrap">
   <div class="head">
-   <div><p class="eyebrow">Selected work at Fortinet</p><h2>Certifications. My <span class="px">part</span> in each.</h2></div>
+   <div><h2>Certifications at Fortinet. My <span class="px">part</span> in each.</h2></div>
    <p class="lede">I own the documentation for every current Fortinet FIPS 140-3 project: the Security Policy, the finite state model and all required evidence. Public records are linked.</p>
   </div>
   <div id="cases"></div>
   <div class="loop" id="loop">
-   <div class="loop-hd"><p class="tier">How I build the evidence package</p><h3>Every assertion answered, then round again until the lab agrees.</h3></div>
+   <div class="loop-hd"><h3>How I build the evidence: every assertion answered, then round again until the lab agrees.</h3></div>
    <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Inputs feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-figv"><svg viewBox="0 0 400 700" id="loopsvgv" role="group" aria-label="Evidence package loop. Six steps top to bottom; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-bd">
     <div><div class="detail" id="detail" aria-live="polite"></div>
-    <div class="loop-ctl"><button type="button" id="loopplay">Pause</button><span class="mono">Select any step, or use the arrow keys.</span></div></div>
+    <div class="loop-ctl"><button type="button" id="loopplay" aria-pressed="false">Play the loop</button><span class="mono">Or select any step, or use the arrow keys.</span></div></div>
     <p class="hands"><span>Hands-on with</span>Security Policy · Finite state model · Vendor Evidence document · ISO/IEC 24759 assertions · SP 800-90B entropy assessment · Memory latency data collection · Lab comment resolution</p>
    </div>
   </div>
   <div class="explain">
-   <div><p class="tier" style="margin-bottom:10px">What a validation proves</p><h3>That a module does what FIPS 140-3 requires.</h3><p class="note">An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it. The marked layers are where my work sits. Common Criteria judges a whole product against a protection profile instead.</p></div>
+   <div><h3>A validation proves that a module does what FIPS 140-3 requires.</h3><p class="note">An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it. The marked layers are where my work sits. Common Criteria judges a whole product against a protection profile instead.</p></div>
    <div class="layers" id="layers"></div>
   </div>
   <p class="fine" style="margin-top:40px">Certificates are issued to modules and products, not people. Each entry says what my part was.</p>
@@ -397,9 +411,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band dark" id="about">
  <div class="wrap">
   <div class="about-top">
-   <div><p class="eyebrow">About and approach</p><h2>Standards are detailed. People are <span class="px">complicated</span>.</h2>
+   <div><h2>Standards are detailed. People are <span class="px">complicated</span>.</h2>
     <p class="lede">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p></div>
-   <div><h4>Experience</h4>
+   <div><h3 class="label">Experience</h3>
     <ul class="tl">
      <li class="on"><span class="y">2025</span><b>Project Management Compliance Analyst</b><small>Fortinet, Ottawa</small></li>
      <li><span class="y">2023</span><b>Junior Project Management Compliance Analyst</b><small>Fortinet</small></li>
@@ -408,13 +422,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </ul></div>
   </div>
   <div class="principles">
-   <div class="pr"><span class="n">01</span><h3>Define the boundary.</h3><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div>
-   <div class="pr"><span class="n">02</span><h3>Ask what we can actually demonstrate.</h3><p>Turn each requirement into a concrete question an engineer can answer.</p></div>
-   <div class="pr"><span class="n">03</span><h3>Leave evidence someone else can follow.</h3><p>Turn each answer into evidence a lab can examine without me in the room.</p></div>
+   <div class="pr"><h3>Define the boundary.</h3><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div>
+   <div class="pr"><h3>Ask what we can actually demonstrate.</h3><p>Turn each requirement into a concrete question an engineer can answer.</p></div>
+   <div class="pr"><h3>Leave evidence someone else can follow.</h3><p>Turn each answer into evidence a lab can examine without me in the room.</p></div>
   </div>
   <div class="cols">
-   <div><h4>Certifications</h4><ul class="list"><li><span>CySA+</span><span>CompTIA</span></li><li><span>Security+</span><span>CompTIA</span></li><li><span>eJPT</span><span>INE Security</span></li></ul></div>
-   <div><h4>Writing</h4><ul class="list"><li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? ↗</a><span>IJAR · 2022</span></li><li><a href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium ↗</a><span>Security and tech</span></li></ul></div>
+   <div><h3 class="label">Certifications</h3><ul class="list"><li><span>CySA+</span><span>CompTIA</span></li><li><span>Security+</span><span>CompTIA</span></li><li><span>eJPT</span><span>INE Security</span></li></ul></div>
+   <div><h3 class="label">Writing</h3><ul class="list"><li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? ↗</a><span>IJAR · 2022</span></li><li><a href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium ↗</a><span>Security and tech</span></li></ul></div>
   </div>
  </div>
 </section>
@@ -422,8 +436,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band cream" id="beyond">
  <div class="wrap field">
   <div>
-   <p class="eyebrow">Beyond work</p>
-   <h2>On the <span class="px">field</span>.</h2>
+   <h2>Beyond work, on the <span class="px">field</span>.</h2>
    <p class="lede" style="margin-top:24px">Cricket has been a constant, and the part I enjoy most looks a lot like my job: getting a group of people to the same result, on the same day.</p>
    <div class="cstats">
     <div class="cstat"><b class="o">1,000+</b><small>runs in the 2025 season, average 42</small></div>
@@ -438,7 +451,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band dark" id="projects">
  <div class="wrap">
   <div class="head">
-   <div><p class="eyebrow">Independent projects</p><h2>Tools I built for problems I kept <span class="px">running</span> into.</h2></div>
+   <div><h2>Tools I built for problems I kept <span class="px">running</span> into.</h2></div>
    <p class="lede">Built on my own time. Each diagram shows what the tool actually does.</p>
   </div>
   <p class="tier">Flagship tools</p>
@@ -450,7 +463,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band cream" id="contact">
  <span class="endrail" aria-hidden="true"></span>
  <div class="wrap contact">
-  <div><p class="eyebrow">Contact</p><h2>Let’s <span class="px">talk</span>.</h2><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Open to Ottawa and US-remote roles, and eligible for security clearance.</p></div>
+  <div><h2>Let’s <span class="px">talk</span>.</h2><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Open to Ottawa and US-remote roles, and eligible for security clearance.</p></div>
   <div><div class="cta"><a class="btn solid" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn ↗</a><a class="btn ghost" href="https://github.com/snj3vpaul/">GitHub ↗</a><a class="btn ghost" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé ↓</a></div><p class="mono" style="color:var(--sage-d);margin:14px 0 0;overflow-wrap:anywhere">sanjeevkumarpaul25@gmail.com</p></div>
  </div>
 </section>
@@ -458,6 +471,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer><div class="wrap"><span>Sanjeev K Paul · Ottawa · © 2026</span><span class="mono">FIPS 140-3 · CMVP · Common Criteria</span></div></footer>
 
 <script>
+{const mt=document.querySelector('.mtog'),mn=document.getElementById('mnav');
+const setM=o=>{mt.setAttribute('aria-expanded',String(o));mt.setAttribute('aria-label',o?'Close navigation':'Open navigation');mn.hidden=!o};
+mt.addEventListener('click',()=>{const o=mt.getAttribute('aria-expanded')!=='true';setM(o);if(o)mn.querySelector('a').focus()});
+mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mt.getAttribute('aria-expanded')==='true'){setM(false);mt.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))setM(false)});}
 {
 const F='var(--forest)',B='var(--bone)',O='var(--orange)',S='var(--sage)';
 const NS='http://www.w3.org/2000/svg';
@@ -481,18 +500,19 @@ net.innerHTML=h;
 const nodes=[...net.querySelectorAll('.n')],edges=[...net.querySelectorAll('.e')];
 const kids=id=>E.filter(e=>e[0]===id).map(e=>e[1]),pars=id=>E.filter(e=>e[1]===id).map(e=>e[0]);
 const walk=(id,f,set=new Set())=>{f(id).forEach(k=>{if(!set.has(k)){set.add(k);walk(k,f,set)}});return set};
-const trace=id=>{
+const tv=document.getElementById('tracev');
+const trace=(id,user)=>{
  const up=walk(id,pars),dn=walk(id,kids),on=new Set([id,...up,...dn]);
  nodes.forEach(n=>{n.classList.toggle('lit',on.has(n.dataset.id));n.classList.toggle('sel',n.dataset.id===id)});
  edges.forEach(e=>{const a=e.dataset.a,b=e.dataset.b;e.classList.toggle('lit',(on.has(a)&&on.has(b))&&((dn.has(b)&&(a===id||dn.has(a)))||(up.has(a)&&(b===id||up.has(b)))))});
  let chain=[id],c=id;while(pars(c).length){c=pars(c).includes('req-alg')?'req-alg':pars(c)[0];chain.unshift(c)}c=id;while(kids(c).length){c=kids(c)[0];chain.push(c)}
- document.getElementById('tracev').textContent=chain.map(k=>byId[k].label).join(' → ');
+ tv.setAttribute('aria-live',user?'polite':'off');tv.textContent=chain.map(k=>byId[k].label).join(' → ');
 };
 let idle=true;
 nodes.forEach(n=>{
- n.addEventListener('pointerenter',()=>{idle=false;trace(n.dataset.id)});
- n.addEventListener('click',()=>{idle=false;trace(n.dataset.id);n.focus()});
- n.addEventListener('focus',()=>{idle=false;trace(n.dataset.id)});
+ n.addEventListener('pointerenter',()=>{idle=false;trace(n.dataset.id,true)});
+ n.addEventListener('click',()=>{idle=false;trace(n.dataset.id,true);n.focus()});
+ n.addEventListener('focus',()=>{idle=false;trace(n.dataset.id,true)});
 });
 nodes[0].tabIndex=0;
 net.addEventListener('keydown',ev=>{
@@ -502,11 +522,11 @@ net.addEventListener('keydown',ev=>{
  if(ev.key==='ArrowLeft')t=same[(i-1+same.length)%same.length][0];
  if(ev.key==='ArrowDown')t=kids(me.id)[0];
  if(ev.key==='ArrowUp')t=pars(me.id)[0];
- if(ev.key==='Enter'||ev.key===' '){trace(me.id);ev.preventDefault();return}
+ if(ev.key==='Enter'||ev.key===' '){trace(me.id,true);ev.preventDefault();return}
  if(t){ev.preventDefault();nodes.forEach(n=>n.tabIndex=-1);const el=net.querySelector(`[data-id="${t}"]`);el.tabIndex=0;el.focus()}
 });
 trace('aes');
-if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0;const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}k=(k+1)%algs.length;trace(algs[k])},2600)}
+if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},2600)}
 
 /* ---- What a validation proves ---- */
 const layers=[
@@ -524,7 +544,11 @@ const cases=[
  {c:'FIPS 140-3 · 2 modules',k:'In CMVP review',m:'Firmware and VM · Level 1',t:'FortiProxy firmware and VM',p:'Coordinating two Level 1 validations through NIST CMVP review, and writing the Security Policy, finite state model and evidence for both.',a:[['Case study →','project-fortiproxy.html']]},
  {c:'Common Criteria',k:'Under way',m:'Australian scheme (AISEP)',t:'FortiProxy 7.4',p:'Common Criteria evaluation of FortiProxy 7.4, Fortinet’s secure web gateway, through the Australian Information Security Evaluation Program.',a:[['AISEP listing ↗','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74',1]]}
 ];
-document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="chip"><span class="mono">${c.c}</span><b>${c.k}</b><span class="mono">${c.m}</span></div><div><h3>${c.t}</h3><p>${c.p}</p><div class="acts">${c.a.map(([l,h,on])=>`<a class="pill${on?' on':''}" href='${h}'>${l}</a>`).join('')}</div></div></article>`).join('');
+/* arriving from a case page's Back link: land on the item, below the sticky bar (items are rendered by script, after the browser's own jump) */
+if(location.hash)addEventListener('load',()=>requestAnimationFrame(()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;const h=document.documentElement,sb=h.style.scrollBehavior;h.style.scrollBehavior='auto';t.scrollIntoView({block:'start'});h.style.scrollBehavior=sb}));
+const AID={'FortiClient Crypto Module v1.0':'work-forticlient-crypto-module','FortiClient Crypto Library 7.0.2':'work-forticlient-7-0-2','FortiProxy firmware and VM':'work-fortiproxy','FortiProxy 7.4':'work-fortiproxy-cc','ForkCast':'forkcast','Crypto Lab Chip':'crypto-lab-chip','What-The-Fabric':'what-the-fabric','RSFC League':'rsfc-league','Canterbury Cricket Club':'canterbury-site','The Journey':'the-journey'};
+const aid=t=>AID[t]?` id="${AID[t]}"`:'';
+document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"${aid(c.t)}><div class="chip"><span class="mono">${c.c}</span><b>${c.k}</b><span class="mono">${c.m}</span></div><div><h3>${c.t}</h3><p>${c.p}</p><div class="acts">${c.a.map(([l,h,on])=>`<a class="pill${on?' on':''}" href='${h}'>${l}</a>`).join('')}</div></div></article>`).join('');
 
 
 /* ---- Evidence package loop ---- */
@@ -572,27 +596,27 @@ const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents',
  `<path class="seg ret" data-i="6" marker-end="url(#lahv)" d="M${VX-30} ${vy(5)}H30Q18 ${vy(5)} 18 ${vy(5)-12}V${vy(0)+12}Q18 ${vy(0)} 30 ${vy(0)}H${VX-34}"/>`+
  `<rect x="10" y="${(vy(0)+vy(5))/2-110}" width="16" height="220" fill="var(--forest)"/><text class="rlab" data-i="6" transform="translate(22 ${(vy(0)+vy(5))/2}) rotate(-90)">07 · COMMENTS: NEXT ROUND ↺</text>`+
  [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${VX} ${vy(i)})"><rect x="-28" y="-28" width="56" height="56" rx="6"/>${ico(GLY[i],3.5)}</g>`+
- `<text class="num" x="${VX+46}" y="${vy(i)-14}" style="text-anchor:start">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${VX+46}" y="${vy(i)+8}" style="text-anchor:start;font-size:19px">${LOOP[i].s}</text><text class="dsc" x="${VX+46}" y="${vy(i)+28}" style="text-anchor:start">${DSC[i].replace('|',' ')}</text>`).join('');}
+ `<text class="num" x="${VX+46}" y="${vy(i)-14}" style="text-anchor:start">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${VX+46}" y="${vy(i)+8}" style="text-anchor:start;font-size:19px">${LOOP[i].s}</text><text class="dsc" x="${VX+46}" y="${vy(i)+28}" style="text-anchor:start">${DSC[i].split('|').map((t,j)=>`<tspan x="${VX+46}"${j?' dy="1.2em"':''}>${t}</tspan>`).join('')}</text>`).join('');}
 const FIG=[LS,LV];
 const det=document.getElementById('detail'),playB=document.getElementById('loopplay');
-let li=0,playing=!reduce,lt=null;
+let li=0,playing=false,lt=null;
 const show=(i,user)=>{li=i;
  FIG.forEach(F=>{F.querySelectorAll('.st').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.tabIndex=on?0:-1});
  F.querySelectorAll('.seg,.lbl,.rlab').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));F.querySelectorAll('.seg.main').forEach(g=>g.classList.toggle('on',+g.dataset.i<=i&&i<6))});
- const l=LOOP[i];det.innerHTML=`<span class="k">Step 0${i+1} of 0${LN}</span><h4>${l.t}</h4><p>${l.p}</p><dl><dt>I produce</dt><dd>${l.out}</dd><dt>Against</dt><dd>${l.ref}</dd></dl>`;
+ det.setAttribute('aria-live',playing&&!user?'off':'polite');const l=LOOP[i];det.innerHTML=`<span class="k">Step 0${i+1} of 0${LN}</span><h4>${l.t}</h4><p>${l.p}</p><dl><dt>I produce</dt><dd>${l.out}</dd><dt>Against</dt><dd>${l.ref}</dd></dl>`;
  if(user)stop()};
-const stop=()=>{playing=false;clearInterval(lt);playB.textContent='Play'};
-const start=()=>{playing=true;playB.textContent='Pause';clearInterval(lt);lt=setInterval(()=>show((li+1)%LN),3400)};
+const stop=()=>{playing=false;clearInterval(lt);playB.textContent='Play the loop';playB.setAttribute('aria-pressed','false')};
+const start=()=>{playing=true;playB.textContent='Pause';playB.setAttribute('aria-pressed','true');clearInterval(lt);lt=setInterval(()=>show((li+1)%LN),6000)};
 FIG.forEach(F=>{F.addEventListener('click',e=>{const g=e.target.closest('.st,.lbl,.rlab,.ret');if(g)show(+g.dataset.i,true)});
 F.addEventListener('keydown',e=>{if(!e.target.closest('.st'))return;let t=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')t=(li+1)%LN;if(e.key==='ArrowLeft'||e.key==='ArrowUp')t=(li-1+LN)%LN;if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li,true);return}if(t!==null){e.preventDefault();show(t,true);F.querySelector(`.st[data-i="${t}"]`).focus()}})});
 playB.addEventListener('click',()=>playing?stop():start());
 show(0);
-if(playing&&'IntersectionObserver' in window){const lio=new IntersectionObserver(([e])=>{if(!playing)return;if(e.isIntersecting)start();else clearInterval(lt)});lio.observe(document.getElementById('loop'))}else if(!playing){playB.textContent='Play'}
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(playing&&!e.isIntersecting)stop()}).observe(document.getElementById('loop'));
 
 /* ---- Projects: the site's own tool diagrams, restyled ---- */
 const dg={
  fork:`<rect class="bx" x="14" y="66" width="76" height="48"/><text x="52" y="87">Decision</text><text x="52" y="101">text</text><path class="ln" d="M90 90h34"/><rect class="bx" x="135" y="77" width="44" height="26" transform="rotate(45 157 90)"/><text x="157" y="94">Parse</text><path class="ln" d="M186 90c18 0 18-46 40-46M186 90h40M186 90c18 0 18 46 40 46"/><rect class="ac" x="228" y="30" width="80" height="28" rx="3"/><text class="on" x="268" y="48">Flowchart</text><rect class="bx" x="228" y="76" width="80" height="28" rx="3"/><text x="268" y="94">Assumptions</text><rect class="bx ds" x="226" y="122" width="88" height="28" rx="3"/><text x="270" y="140">Open question</text>`,
- chip:`<rect class="ac" x="120" y="70" width="80" height="40" rx="3"/><text class="on" x="160" y="88">Actix Web</text><text class="on" x="160" y="101" style="font-size:9.5px">Rust</text><path class="ln" d="M120 80H96V36H74M120 90H74M120 100H96v44H74"/><rect class="bx" x="10" y="22" width="64" height="28" rx="3"/><text x="42" y="40">Excel→PDF</text><rect class="bx" x="10" y="76" width="64" height="28" rx="3"/><text x="42" y="94">Firmware</text><rect class="bx" x="10" y="130" width="64" height="28" rx="3"/><text x="42" y="148">TLS · SSH</text><path class="ln" d="M200 90h34"/><rect class="bx ds" x="238" y="70" width="72" height="40" rx="3"/><text x="274" y="88">Evidence,</text><text x="274" y="101">checked</text>`,
+ chip:`<rect class="ac" x="120" y="70" width="80" height="40" rx="3"/><text class="on" x="160" y="88">Actix Web</text><text class="on xs" x="160" y="101">Rust</text><path class="ln" d="M120 80H96V36H74M120 90H74M120 100H96v44H74"/><rect class="bx" x="10" y="22" width="64" height="28" rx="3"/><text x="42" y="40">Excel→PDF</text><rect class="bx" x="10" y="76" width="64" height="28" rx="3"/><text x="42" y="94">Firmware</text><rect class="bx" x="10" y="130" width="64" height="28" rx="3"/><text x="42" y="148">TLS · SSH</text><path class="ln" d="M200 90h34"/><rect class="bx ds" x="238" y="70" width="72" height="40" rx="3"/><text x="274" y="88">Evidence,</text><text x="274" y="101">checked</text>`,
  fabric:`<rect class="bx" x="14" y="62" width="84" height="56" rx="3"/><text x="56" y="85">Care label</text><text class="sm" x="56" y="101">60% cotton</text><path class="ln" d="M98 90h30"/><rect class="bx" x="132" y="70" width="64" height="40" rx="3"/><text x="164" y="94">Decode</text><path class="ln" d="M196 90c16 0 16-46 34-46M196 90h34M196 90c16 0 16 46 34 46"/><rect class="ac" x="232" y="30" width="80" height="28" rx="3"/><text class="on" x="272" y="48">Fabric name</text><rect class="ac" x="232" y="76" width="80" height="28" rx="3"/><text class="on" x="272" y="94">Composition</text><rect class="ac" x="232" y="122" width="80" height="28" rx="3"/><text class="on" x="272" y="140">Care advice</text>`
 };
 const projs=[
@@ -600,13 +624,13 @@ const projs=[
  {a:'chip',t:'Crypto Lab Chip',tag:'Private tool · No public demo',d:'One toolkit for certification chores: Excel to PDF with links intact, firmware teardown, TLS and SSH scans.',s:'Rust · Actix Web',l:[]},
  {a:'fabric',t:'What-The-Fabric',tag:'Web app · Live · Solo',d:'Explains fabric names, blends and care labels in plain words.',s:'',l:[['Try it ↗','https://what-the-fabric.vercel.app'],['Case study →','project-what-the-fabric.html']]}
 ];
-document.getElementById('projs').innerHTML=projs.map(p=>`<article class="proj"><span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[p.a]}</g></svg></span><div class="bd"><span class="pill${p.tag.includes('Live')?' on':''}" style="align-self:flex-start">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p>${p.s?`<span class="mono" style="color:var(--sage-d)">${p.s}</span>`:''}<div class="row">${p.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></div></article>`).join('');
+document.getElementById('projs').innerHTML=projs.map(p=>`<article class="proj"${aid(p.t)}><span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[p.a]}</g></svg></span><div class="bd"><span class="pill${p.tag.includes('Live')?' on':''}" style="align-self:flex-start">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p>${p.s?`<span class="mono" style="color:var(--sage-d)">${p.s}</span>`:''}<div class="row">${p.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></div></article>`).join('');
 const builds=[
  {t:'RSFC League',d:'RSFC’s in-house soccer league: a verifiable seeded draw picks the teams, and members play Pick 7, an FPL-style game.',m:'Live, weekly · Next.js · Upstash Redis',l:[['Open ↗','https://s3v-xi.vercel.app'],['Code ↗','https://github.com/snj3vpaul/s3v-xi']]},
  {t:'Canterbury Cricket Club',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',m:'Live, maintained · React · Vercel',l:[['Visit ↗','https://canterburycricketclub.com'],['Case study →','project-canterbury-cricket-club.html']]},
  {t:'The Journey',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',m:'Ongoing',l:[]}
 ];
-document.getElementById('builds').innerHTML=`<li style="grid-column:1/-1;padding-top:18px"><p class="tier" style="margin:0">Community and ongoing builds</p></li>`+builds.map(b=>`<li><h4>${b.t}</h4><p>${b.d}</p><span class="mono">${b.m}</span><div class="row" style="margin-top:4px;padding-top:0">${b.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></li>`).join('');
+document.getElementById('builds').innerHTML=`<li style="grid-column:1/-1;padding-top:18px"><p class="tier" style="margin:0">Community and ongoing builds</p></li>`+builds.map(b=>`<li${aid(b.t)}><h3>${b.t}</h3><p>${b.d}</p><span class="mono">${b.m}</span><div class="row" style="margin-top:4px;padding-top:0">${b.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></li>`).join('');
 
 /* ---- Cricket: a flat field composition replaces the wireframe sphere ---- */
 document.getElementById('pitch').innerHTML=`
@@ -629,7 +653,7 @@ if(!reduce&&'IntersectionObserver' in window){const eio=new IntersectionObserver
 /* ---- Page rail ---- */
 const ids=['top','work','about','beyond','projects','contact'];
 const rail=document.querySelector('.rail'),bar=rail.querySelector('i');
-rail.insertAdjacentHTML('beforeend',ids.map(id=>`<a href="#${id}" aria-label="${id}"></a>`).join(''));
+rail.insertAdjacentHTML('beforeend',ids.map(id=>`<a href="#${id}" tabindex="-1" aria-label="${id}"></a>`).join(''));
 const dots=[...rail.querySelectorAll('a')],navl=[...document.querySelectorAll('.links a')];
 const span=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
 const place=()=>ids.forEach((id,i)=>{const el=document.getElementById(id);dots[i].style.top=Math.min(100,(el?el.offsetTop:0)/span()*100)+'%'});
