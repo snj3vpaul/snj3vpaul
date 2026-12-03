@@ -17,7 +17,7 @@
   <title>Sanjeev K Paul — FIPS 140-3 &amp; Common Criteria · Fortinet, Ottawa</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,7 +39,7 @@
    IDEA one validation, traced: Sanjeev's own Fig. 1 graph from requirement to CMVP certificate
    PICTURE the existing traceability graph, restyled: hover, tap or arrow-key a node and its chain lights orange
    COLOUR Charcoal & Ice: charcoal #1C1C1E, panel #2A2A2D, muted #A1A1A8, light #F2F2F0, ice blue #9DC3E6
-   TYPE IBM Plex Sans display and text, VT323 for the one accent word, JetBrains Mono labels
+   TYPE IBM Plex Sans display and text (accent word in italic), JetBrains Mono labels
    LAYOUT hero (headline left, Fig. 1 right, proof below), then Work, About, Beyond work, Projects, Contact; phone: headline, proof, figure */
 :root{color-scheme:light;--forest:#1C1C1E;--pine:#2A2A2D;--bone:#F2F2F0;--paper:#FAFAF8;--ink:#18181A;--sage:#A1A1A8;--sage-d:#5E5E66;--orange:#9DC3E6;--orange-d:#36678F;--hair:color-mix(in srgb,var(--sage) 24%,transparent);--hair-d:color-mix(in srgb,var(--ink) 15%,transparent)}
 *{box-sizing:border-box;min-width:0}
@@ -52,19 +52,15 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--forest);color:var(--bone);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
-.band{position:relative;padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{position:relative;padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .dark{background:var(--forest);color:var(--bone)}
-.dark::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--sage) 15%,transparent) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 75%)}
 .cream{background:var(--bone);color:var(--ink)}
-.cream::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
 .band>*{position:relative}
-.eyebrow{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 20px}
-.cream .eyebrow{color:var(--orange-d)}
 h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0}
 h1{font-size:clamp(42px,5.2vw,76px)}
 h2{font-size:clamp(36px,4.6vw,64px)}
 h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
-.px{font-family:"VT323",monospace;font-weight:400;color:var(--orange);font-size:1.2em;letter-spacing:-.01em;line-height:.8}
+.px{font-style:italic;color:var(--orange)}
 .cream .px{color:var(--orange-d)}
 .lede{color:var(--sage);font-size:18px;max-width:34em;margin:0}
 .cream .lede{color:var(--sage-d)}
@@ -181,7 +177,7 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .row a{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--orange-d)}
 .builds{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair-d)}
 .builds li{padding:22px 0 0;display:flex;flex-direction:column;gap:8px}
-.builds h4{font-size:22px;letter-spacing:-.02em}
+.builds h3{font-size:22px;letter-spacing:-.02em}
 .builds p{margin:0;color:var(--sage-d);font-size:16px}
 
 .dark .tier,.dark .builds p,.dark .builds .mono{color:var(--sage)}
@@ -246,16 +242,15 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 @media(max-width:880px){.loop-fig{display:none}.loop-figv{display:block;max-width:420px;margin:22px 0 8px}.loop-figv svg{display:block;width:100%;height:auto}}
 /* about */
 .about-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:start;margin-bottom:56px}
-.about-top h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+.about-top h3.label{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
 .about-top .lede{margin-top:28px}
 .geo{width:100%;max-width:240px;justify-self:center;align-self:center}
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair);margin-bottom:48px}
 .pr{padding-top:22px}
-.pr .n{font:500 12px "JetBrains Mono",monospace;color:var(--orange)}
-.pr h3{margin:12px 0 8px;font-size:22px}
+.pr h3{margin:0 0 8px;font-size:22px}
 .pr p{margin:0;color:var(--sage);font-size:16px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
-.cols h4{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
+.cols h3.label{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
 .tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--hair)}
 .tl li{position:relative;padding-bottom:18px}
 .tl li::before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border:1px solid var(--sage);background:var(--forest)}
@@ -317,7 +312,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig .e,.fig .m{transition:none}}
 /* de-template: rows instead of three-up grids, smaller radii */
 .principles{grid-template-columns:1fr;gap:0}
-.pr{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
 .pr h3{margin:0}
 .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
 .grid3{grid-template-columns:1fr;gap:16px}
@@ -332,7 +327,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .builds li .mono{grid-column:3;grid-row:1}
 .builds li .row{grid-column:3;grid-row:2;margin-top:0!important}
 @media(max-width:960px){.grid3,.builds{grid-template-columns:1fr}.proj{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
-@media(max-width:720px){.proj{grid-template-columns:1fr}.proj .art{aspect-ratio:16/9}.pr{grid-template-columns:40px minmax(0,1fr)}.pr p{grid-column:2}.builds li{grid-template-columns:1fr}.builds li>*{grid-column:1!important;grid-row:auto!important}.cols{grid-template-columns:1fr}}
+@media(max-width:720px){.proj{grid-template-columns:1fr}.proj .art{aspect-ratio:16/9}.pr{grid-template-columns:minmax(0,1fr)}.builds li{grid-template-columns:1fr}.builds li>*{grid-column:1!important;grid-row:auto!important}.cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -372,12 +367,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band cream" id="work">
  <div class="wrap">
   <div class="head">
-   <div><p class="eyebrow">Selected work at Fortinet</p><h2>Certifications. My <span class="px">part</span> in each.</h2></div>
+   <div><h2>Certifications at Fortinet. My <span class="px">part</span> in each.</h2></div>
    <p class="lede">I own the documentation for every current Fortinet FIPS 140-3 project: the Security Policy, the finite state model and all required evidence. Public records are linked.</p>
   </div>
   <div id="cases"></div>
   <div class="loop" id="loop">
-   <div class="loop-hd"><p class="tier">How I build the evidence package</p><h3>Every assertion answered, then round again until the lab agrees.</h3></div>
+   <div class="loop-hd"><h3>How I build the evidence: every assertion answered, then round again until the lab agrees.</h3></div>
    <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Inputs feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-figv"><svg viewBox="0 0 400 700" id="loopsvgv" role="group" aria-label="Evidence package loop. Six steps top to bottom; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-bd">
@@ -387,7 +382,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    </div>
   </div>
   <div class="explain">
-   <div><p class="tier" style="margin-bottom:10px">What a validation proves</p><h3>That a module does what FIPS 140-3 requires.</h3><p class="note">An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it. The marked layers are where my work sits. Common Criteria judges a whole product against a protection profile instead.</p></div>
+   <div><h3>A validation proves that a module does what FIPS 140-3 requires.</h3><p class="note">An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it. The marked layers are where my work sits. Common Criteria judges a whole product against a protection profile instead.</p></div>
    <div class="layers" id="layers"></div>
   </div>
   <p class="fine" style="margin-top:40px">Certificates are issued to modules and products, not people. Each entry says what my part was.</p>
@@ -397,9 +392,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band dark" id="about">
  <div class="wrap">
   <div class="about-top">
-   <div><p class="eyebrow">About and approach</p><h2>Standards are detailed. People are <span class="px">complicated</span>.</h2>
+   <div><h2>Standards are detailed. People are <span class="px">complicated</span>.</h2>
     <p class="lede">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p></div>
-   <div><h4>Experience</h4>
+   <div><h3 class="label">Experience</h3>
     <ul class="tl">
      <li class="on"><span class="y">2025</span><b>Project Management Compliance Analyst</b><small>Fortinet, Ottawa</small></li>
      <li><span class="y">2023</span><b>Junior Project Management Compliance Analyst</b><small>Fortinet</small></li>
@@ -408,13 +403,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </ul></div>
   </div>
   <div class="principles">
-   <div class="pr"><span class="n">01</span><h3>Define the boundary.</h3><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div>
-   <div class="pr"><span class="n">02</span><h3>Ask what we can actually demonstrate.</h3><p>Turn each requirement into a concrete question an engineer can answer.</p></div>
-   <div class="pr"><span class="n">03</span><h3>Leave evidence someone else can follow.</h3><p>Turn each answer into evidence a lab can examine without me in the room.</p></div>
+   <div class="pr"><h3>Define the boundary.</h3><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div>
+   <div class="pr"><h3>Ask what we can actually demonstrate.</h3><p>Turn each requirement into a concrete question an engineer can answer.</p></div>
+   <div class="pr"><h3>Leave evidence someone else can follow.</h3><p>Turn each answer into evidence a lab can examine without me in the room.</p></div>
   </div>
   <div class="cols">
-   <div><h4>Certifications</h4><ul class="list"><li><span>CySA+</span><span>CompTIA</span></li><li><span>Security+</span><span>CompTIA</span></li><li><span>eJPT</span><span>INE Security</span></li></ul></div>
-   <div><h4>Writing</h4><ul class="list"><li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? ↗</a><span>IJAR · 2022</span></li><li><a href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium ↗</a><span>Security and tech</span></li></ul></div>
+   <div><h3 class="label">Certifications</h3><ul class="list"><li><span>CySA+</span><span>CompTIA</span></li><li><span>Security+</span><span>CompTIA</span></li><li><span>eJPT</span><span>INE Security</span></li></ul></div>
+   <div><h3 class="label">Writing</h3><ul class="list"><li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? ↗</a><span>IJAR · 2022</span></li><li><a href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium ↗</a><span>Security and tech</span></li></ul></div>
   </div>
  </div>
 </section>
@@ -422,8 +417,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band cream" id="beyond">
  <div class="wrap field">
   <div>
-   <p class="eyebrow">Beyond work</p>
-   <h2>On the <span class="px">field</span>.</h2>
+   <h2>Beyond work, on the <span class="px">field</span>.</h2>
    <p class="lede" style="margin-top:24px">Cricket has been a constant, and the part I enjoy most looks a lot like my job: getting a group of people to the same result, on the same day.</p>
    <div class="cstats">
     <div class="cstat"><b class="o">1,000+</b><small>runs in the 2025 season, average 42</small></div>
@@ -438,7 +432,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band dark" id="projects">
  <div class="wrap">
   <div class="head">
-   <div><p class="eyebrow">Independent projects</p><h2>Tools I built for problems I kept <span class="px">running</span> into.</h2></div>
+   <div><h2>Tools I built for problems I kept <span class="px">running</span> into.</h2></div>
    <p class="lede">Built on my own time. Each diagram shows what the tool actually does.</p>
   </div>
   <p class="tier">Flagship tools</p>
@@ -450,7 +444,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band cream" id="contact">
  <span class="endrail" aria-hidden="true"></span>
  <div class="wrap contact">
-  <div><p class="eyebrow">Contact</p><h2>Let’s <span class="px">talk</span>.</h2><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Open to Ottawa and US-remote roles, and eligible for security clearance.</p></div>
+  <div><h2>Let’s <span class="px">talk</span>.</h2><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Open to Ottawa and US-remote roles, and eligible for security clearance.</p></div>
   <div><div class="cta"><a class="btn solid" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn ↗</a><a class="btn ghost" href="https://github.com/snj3vpaul/">GitHub ↗</a><a class="btn ghost" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé ↓</a></div><p class="mono" style="color:var(--sage-d);margin:14px 0 0;overflow-wrap:anywhere">sanjeevkumarpaul25@gmail.com</p></div>
  </div>
 </section>
@@ -606,7 +600,7 @@ const builds=[
  {t:'Canterbury Cricket Club',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',m:'Live, maintained · React · Vercel',l:[['Visit ↗','https://canterburycricketclub.com'],['Case study →','project-canterbury-cricket-club.html']]},
  {t:'The Journey',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',m:'Ongoing',l:[]}
 ];
-document.getElementById('builds').innerHTML=`<li style="grid-column:1/-1;padding-top:18px"><p class="tier" style="margin:0">Community and ongoing builds</p></li>`+builds.map(b=>`<li><h4>${b.t}</h4><p>${b.d}</p><span class="mono">${b.m}</span><div class="row" style="margin-top:4px;padding-top:0">${b.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></li>`).join('');
+document.getElementById('builds').innerHTML=`<li style="grid-column:1/-1;padding-top:18px"><p class="tier" style="margin:0">Community and ongoing builds</p></li>`+builds.map(b=>`<li><h3>${b.t}</h3><p>${b.d}</p><span class="mono">${b.m}</span><div class="row" style="margin-top:4px;padding-top:0">${b.l.map(([l,h])=>`<a href='${h}'>${l}</a>`).join('')}</div></li>`).join('');
 
 /* ---- Cricket: a flat field composition replaces the wireframe sphere ---- */
 document.getElementById('pitch').innerHTML=`
