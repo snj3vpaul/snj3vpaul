@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1C1C1E">
   <meta name="description" content="Sanjeev K Paul, compliance analyst at Fortinet in Ottawa. Writes the Security Policy, finite state model and evidence for Fortinet's FIPS 140-3 validations: NIST CMVP #5493 and #4931. Common Criteria evaluation of FortiProxy 7.4 under way.">
-  <meta property="og:title" content="Sanjeev K Paul — FIPS 140-3 and Common Criteria, Fortinet, Ottawa">
+  <meta property="og:title" content="Sanjeev K Paul — Security Compliance Analyst · FIPS 140-3 &amp; Common Criteria">
   <meta property="og:description" content="FIPS 140-3 validation documentation at Fortinet: CMVP #5493 and #4931. Selected work, projects and contact.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://snj3vpaul.vercel.app/">
-  <meta property="og:image" content="https://snj3vpaul.vercel.app/og.png">
+  <meta property="og:image" content="https://snj3vpaul.vercel.app/og.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sanjeev K Paul, Security Compliance Analyst at Fortinet. NIST CMVP certificate #5493. Eligible for security clearance.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://snj3vpaul.vercel.app/">
   <title>Sanjeev K Paul — FIPS 140-3 &amp; Common Criteria · Fortinet, Ottawa</title>
@@ -424,6 +425,18 @@ h2{font-size:clamp(44px,5.8vw,84px)}
  nav .btn i,.anno svg{display:none}
 }
 
+
+/* ---- Recruiter pass: profile card (photo + at-a-glance facts) ---- */
+.cta{row-gap:4px}
+.profile{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px 56px;align-items:end;margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid var(--hair)}
+.portrait{display:block;width:240px;height:300px;object-fit:cover;object-position:50% 20%;border:1px solid var(--hair);background:var(--pine)}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0 0;border-top:1px solid var(--hair)}
+.glance div{padding:14px 20px 14px 0;border-bottom:1px solid var(--hair)}
+.glance dt{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+.glance dd{margin:6px 0 0;color:var(--bone);font-size:16px;line-height:1.4}
+.about-top .lede{margin-top:0}
+@media(max-width:960px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{grid-template-columns:180px minmax(0,1fr)}.portrait{width:180px;height:225px}}
+@media(max-width:600px){.profile{grid-template-columns:1fr;align-items:start}.portrait{width:160px;height:200px}.glance{grid-template-columns:1fr}.glance div{padding-right:0}}
 /* ---- Motion: one signature (the trace lights a chain in ice); everything else is a fade of 300ms or less ---- */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
@@ -458,8 +471,8 @@ h2{font-size:clamp(44px,5.8vw,84px)}
     <h1>I help security products prove what they claim.</h1>
     <p class="sub">FIPS 140-3 &amp; Common Criteria</p>
     <p class="lede">I turn security standards into questions engineers can answer, and their answers into evidence a lab can certify.</p>
-    <div class="cta"><a class="btn solid" href="#work">Selected work <i aria-hidden="true">↓</i></a><a class="go" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé PDF <i aria-hidden="true">↓</i></a></div>
-    <p class="facts"><b>Eligible for security clearance</b><br>Ottawa or US-remote roles</p>
+    <div class="cta"><a class="btn solid" href="#work">Selected work <i aria-hidden="true">↓</i></a><a class="go" href="https://www.linkedin.com/in/sanjeev-kumar-paul/" rel="me">LinkedIn <i aria-hidden="true">↗</i></a><a class="go" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email <i aria-hidden="true">→</i></a><a class="go" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé <i aria-hidden="true">↓</i></a></div>
+    <p class="facts"><b>Sanjeev K Paul · Security Compliance Analyst, Fortinet</b><br>Ottawa, Canada · Eligible for security clearance</p>
    </div>
    <figure class="fig" aria-labelledby="figcap">
     <p class="swipe">Swipe to see the whole graph →</p><div class="scr"><svg viewBox="-6 0 472 572" id="net" role="group" aria-label="Traceability graph. Use arrow keys to move between nodes; each one traces its chain."></svg></div>
@@ -518,8 +531,22 @@ h2{font-size:clamp(44px,5.8vw,84px)}
 
 <section class="band dark" id="about">
  <div class="wrap">
+  <div class="profile">
+   <img class="portrait" src="img/portrait-480.webp" srcset="img/portrait-280.webp 280w, img/portrait-480.webp 480w" sizes="(max-width:600px) 160px, 240px" width="240" height="300" loading="lazy" alt="Sanjeev K Paul">
+   <div>
+    <h2>About</h2><p class="sub">Standards are detailed. People are complicated.</p>
+    <dl class="glance">
+     <div><dt>Role</dt><dd>Security Compliance Analyst, Fortinet</dd></div>
+     <div><dt>Experience</dt><dd>4+ years · FIPS 140-3, Common Criteria</dd></div>
+     <div><dt>Location</dt><dd>Ottawa, Canada</dd></div>
+     <div><dt>Clearance</dt><dd>Eligible</dd></div>
+     <div><dt>Certifications</dt><dd>CySA+ · Security+ · eJPT</dd></div>
+     <div><dt>Education</dt><dd>Master’s, Information Systems Security · Concordia</dd></div>
+    </dl>
+   </div>
+  </div>
   <div class="about-top">
-   <div><h2>About</h2><p class="sub">Standards are detailed. People are complicated.</p>
+   <div>
     <p class="lede">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p></div>
    <div><h3 class="label">Experience</h3>
     <ul class="tl">
@@ -571,7 +598,7 @@ h2{font-size:clamp(44px,5.8vw,84px)}
 <section class="band cream" id="contact">
  <span class="endrail" aria-hidden="true"></span>
  <div class="wrap contact">
-  <div><h2>Contact</h2><p class="sub">Let’s talk.</p><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Open to Ottawa and US-remote roles, and eligible for security clearance.</p></div>
+  <div><h2>Contact</h2><p class="sub">Let’s talk.</p><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Eligible for security clearance.</p></div>
   <div><div class="cta"><a class="btn solid" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <i aria-hidden="true">→</i></a><a class="go" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn <i aria-hidden="true">↗</i></a><a class="go" href="https://github.com/snj3vpaul/">GitHub <i aria-hidden="true">↗</i></a><a class="go" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé <i aria-hidden="true">↓</i></a></div><p class="mono" style="color:var(--sage-d);margin:14px 0 0;overflow-wrap:anywhere">sanjeevkumarpaul25@gmail.com</p></div>
  </div>
 </section>
