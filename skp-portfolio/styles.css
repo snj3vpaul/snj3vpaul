@@ -658,3 +658,20 @@ body::before { display: none; }
 .case-status.is-live { background: rgba(161, 161, 168, .12); }
 .footer-mark { font-size: clamp(30px, 10.5vw, 168px); line-height: .98; }
 .cs-kicker { margin-top: var(--s4); }
+
+/* ======================= Motion: quiet ======================= */
+/* Entrances are fades of 300ms or less; the stage line draws once; nothing loops; hovers do not travel far. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
+::view-transition-group(*) { animation-duration: .45s; }
+@keyframes quiet-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .cs-hero > *, .js [data-enter] { animation: quiet-in .3s ease-out both; animation-delay: 0s; }
+  .js .cs-track .trk-done { animation-duration: .6s; animation-delay: .2s; }
+  .js .cs-track .trk-node { animation-duration: .3s; animation-delay: calc(.15s + var(--i) * .1s); }
+  .js .cs-track .trk-node.is-now rect { animation: none; }
+  .cs-next a:hover .cs-next-title span { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-property: color, background-color, border-color, opacity, fill, stroke !important; }
+  .cs-next a:hover .cs-next-title span { transform: none; }
+}
