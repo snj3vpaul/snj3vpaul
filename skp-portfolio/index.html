@@ -499,6 +499,25 @@ h2 .sn{display:inline-block;font:500 15px/1 "JetBrains Mono",monospace;letter-sp
 @keyframes mo-fill-y{to{transform:none}}
 @keyframes mo-pop{to{transform:none}}
 @media print{.mo *{animation:none!important;clip-path:none!important;transform:none!important;stroke-dashoffset:0!important}}
+
+/* Moment 1: the trace packet in Fig. 1 */
+.fig .pk{fill:var(--bone);stroke:var(--orange);stroke-width:2;pointer-events:none;transition:opacity .25s}
+.fig .n.hit .m{animation:mo-hit .5s var(--land)}
+@keyframes mo-hit{from{transform:scale(2.1)}to{transform:none}}
+.fig .n .m{transform-box:fill-box;transform-origin:center}
+.fig .ring{fill:none;stroke:var(--orange);stroke-width:1.5;transform-box:fill-box;transform-origin:center;pointer-events:none;animation:mo-ring 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mo-ring{from{transform:scale(1);opacity:1}to{transform:scale(5.5);opacity:0}}
+.proof a.ping .pill.on{animation:mo-ping 1.4s var(--snap)}
+@keyframes mo-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--orange) 70%,transparent);background:var(--orange);color:var(--ink)}100%{box-shadow:0 0 0 14px transparent}}
+/* Moment 2: scroll-driven review */
+.loop.pinned>.stage{position:sticky;background:var(--forest);z-index:1}
+.loop .track{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:square}
+.loop .pkt{fill:var(--bone);stroke:var(--orange);stroke-width:2}
+.loop .end>*{transform-box:fill-box;transform-origin:center}
+.loop .end.stamped>*{animation:mo-stamp .55s var(--land) both}
+.loop .end.stamped rect.b{fill:color-mix(in srgb,var(--orange) 18%,transparent)}
+@keyframes mo-stamp{from{transform:scale(1.5);opacity:.2}to{transform:none;opacity:1}}
+.loop:not(.pinned) .track,.loop:not(.pinned) .pkt{display:none}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity,fill,stroke,stroke-opacity!important}
@@ -699,7 +718,28 @@ const trace=(id,user)=>{
  edges.forEach(e=>{const a=e.dataset.a,b=e.dataset.b;e.classList.toggle('lit',(on.has(a)&&on.has(b))&&((dn.has(b)&&(a===id||dn.has(a)))||(up.has(a)&&(b===id||up.has(b)))))});
  let chain=[id],c=id;while(pars(c).length){c=pars(c).includes('req-alg')?'req-alg':pars(c)[0];chain.unshift(c)}c=id;while(kids(c).length){c=kids(c)[0];chain.push(c)}
  tv.setAttribute('aria-live',user?'polite':'off');tv.textContent=chain.map(k=>byId[k].label).join(' → ');
+ if(!reduce)run(chain,user);
 };
+/* The packet: a trace is a path an auditor actually follows, so it is drawn being followed.
+   It walks the chain edge by edge, each node lands as it is reached, the certificate stamps last. */
+const pk=document.createElementNS(NS,'rect');pk.setAttribute('class','pk');pk.setAttribute('width','10');pk.setAttribute('height','10');pk.setAttribute('x','-5');pk.setAttribute('y','-5');
+let runId=0,firstRun=true;
+const nodeEl=id=>net.querySelector(`.n[data-id="${id}"]`);
+const land=id=>{const n=nodeEl(id);n.classList.remove('hit');void n.getBBox();n.classList.add('hit')};
+const stamp=()=>{const c=byId.cert,r=document.createElementNS(NS,'rect');r.setAttribute('class','ring');r.setAttribute('x',c.x-6);r.setAttribute('y',ry(c.row)-6);r.setAttribute('width','12');r.setAttribute('height','12');net.appendChild(r);r.addEventListener('animationend',()=>r.remove());
+ if(firstRun){firstRun=false;const a=document.querySelector('.proof a');a&&a.classList.add('ping')}};
+function run(chain,user){
+ const me=++runId,segs=[];for(let k=0;k<chain.length-1;k++){const e=net.querySelector(`.e[data-a="${chain[k]}"][data-b="${chain[k+1]}"]`);if(e)segs.push([e,chain[k+1]])}
+ if(!segs.length)return;net.appendChild(pk);pk.style.opacity=1;land(chain[0]);
+ let k=0,t0=performance.now();const v=.55;/* px per ms: about a second for the whole chain */
+ if(!user)tv.textContent=byId[chain[0]].label;
+ const step=now=>{if(me!==runId)return;const [e,to]=segs[k],L=e.getTotalLength(),d=Math.min(1,(now-t0)*v/L);
+  const q=1-Math.pow(1-d,2.2),pt=e.getPointAtLength(q*L);pk.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  if(d>=1){land(to);if(!user)tv.textContent=chain.slice(0,k+2).map(c=>byId[c].label).join(' → ');k++;t0=now;
+   if(k>=segs.length){pk.style.opacity=0;if(to==='cert')stamp();return}}
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
 let idle=true;
 nodes.forEach(n=>{
  n.addEventListener('pointerenter',()=>{idle=false;trace(n.dataset.id,true)});
@@ -717,8 +757,8 @@ net.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'||ev.key===' '){trace(me.id,true);ev.preventDefault();return}
  if(t){ev.preventDefault();nodes.forEach(n=>n.tabIndex=-1);const el=net.querySelector(`[data-id="${t}"]`);el.tabIndex=0;el.focus()}
 });
-trace('aes');
-if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},2600)}
+if(reduce)trace('aes');else{const tvx=tv.textContent;trace('aes');runId++;pk.style.opacity=0;tv.textContent=tvx;setTimeout(()=>{if(idle)trace('aes')},1100)}
+if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},3800)}
 
 /* ---- What a validation proves ---- */
 const layers=[
@@ -807,6 +847,28 @@ F.addEventListener('keydown',e=>{if(!e.target.closest('.st'))return;let t=null;i
 playB.addEventListener('click',()=>playing?stop():start());
 show(0);
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(playing&&!e.isIntersecting)stop()}).observe(document.getElementById('loop'));
+/* Scroll is the review: while the card is pinned, scrolling carries the package from 01 to 06,
+   and the last stretch takes it up to the CMVP list. Selecting a step still works. Desktop, motion allowed. */
+if(!reduce){const loopEl=document.getElementById('loop'),wide=matchMedia('(min-width:881px)');
+ const TY=180,tx=i=>330+i*150,J=258;
+ const tr=document.createElementNS(NS,'path');tr.setAttribute('class','track');tr.setAttribute('d',`M${J} ${TY}H${tx(5)}C1150 ${TY} 1150 ${TY} 1150 ${60+30}`);
+ const pkt=document.createElementNS(NS,'rect');pkt.setAttribute('class','pkt');pkt.setAttribute('x','-6');pkt.setAttribute('y','-6');pkt.setAttribute('width','12');pkt.setAttribute('height','12');
+ const firstSt=LS.querySelector('.st');LS.insertBefore(tr,firstSt);LS.insertBefore(pkt,firstSt);
+ const endG=LS.querySelector('.end');
+ const hd=loopEl.querySelector('.loop-hd'),stage=document.createElement('div');stage.className='stage';hd.after(stage);
+ stage.append(...[...loopEl.children].filter(c=>c!==hd&&c!==stage));const sp=document.createElement('div');sp.setAttribute('aria-hidden','true');stage.after(sp);
+ const hint=loopEl.querySelector('.loop-ctl .mono'),hint0=hint.textContent;
+ let L=0,A=tx(5)-J,last=-1,top=0,on=false,extra=0;
+ const size=()=>{on=wide.matches;loopEl.classList.toggle('pinned',on);if(!on){sp.style.height='';stage.style.top='';hint.textContent=hint0;return}
+  top=Math.max(64,Math.min(84,innerHeight-stage.offsetHeight-8));stage.style.top=top+'px';extra=Math.round(innerHeight*1.3);sp.style.height=extra+'px';
+  L=tr.getTotalLength();tr.style.strokeDasharray=L;hint.textContent='Scroll to send the package through review, or select any step.';tick()};
+ const tick=()=>{if(!on)return;const y=hd.getBoundingClientRect().bottom,p=Math.min(1,Math.max(0,(top-y)/extra));
+  const ln=p<.86?(p/.86)*A:A+((p-.86)/.14)*(L-A);tr.style.strokeDashoffset=L-ln;const pt=tr.getPointAtLength(ln);pkt.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  let i=0;for(let k=0;k<6;k++)if(J+ln>=tx(k)-34)i=k;if(ln>A)i=5;
+  if(i!==last&&!playing){last=i;show(i);det.setAttribute('aria-live','off')}
+  endG.classList.toggle('stamped',p>=.995)};
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',size);wide.addEventListener('change',size);
+ if(document.fonts)document.fonts.ready.then(size);size();}
 
 /* ---- Projects: the site's own tool diagrams, restyled ---- */
 const dg={
