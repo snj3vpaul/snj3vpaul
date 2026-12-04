@@ -441,6 +441,83 @@ h2{font-size:clamp(44px,5.8vw,84px)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 .wtl li.on:has(+ li.on)::before{background:var(--orange);opacity:.7}
+
+/* Dec 4: section numbers, verified proof, tool chips, experience path */
+h2 .sn{display:inline-block;font:500 15px/1 "JetBrains Mono",monospace;letter-spacing:.02em;color:var(--orange);vertical-align:top;margin:.5em .9em 0 0}
+.cream h2 .sn{color:var(--orange-d)}
+.proof a{display:flex;flex-direction:column;align-items:flex-start}
+.proof small{flex:1}
+.proof .vf{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:500 12px/1 "JetBrains Mono",monospace;color:var(--orange);text-underline-offset:3px}
+.proof .vf.off{color:var(--sage)}
+.proof a:hover .vf,.proof a:focus-visible .vf{text-decoration:underline}
+.proofck{display:flex;align-items:center;gap:14px;margin:22px 0 0;color:var(--sage)}
+.proofck .mono:first-child{color:var(--bone)}
+.proofck .bar{display:flex;gap:3px}
+.proofck .bar i{width:18px;height:6px;background:var(--orange)}
+.hands span{margin-bottom:10px}
+.hands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hands li{font-size:14px;line-height:1;padding:9px 11px;border:1px solid var(--hair);border-radius:3px;color:var(--bone);background:color-mix(in srgb,var(--pine) 50%,transparent)}
+.cream .hands li{border-color:var(--hair-d)}
+.tl{padding-left:0;border-left:0}
+.tl li{display:grid;grid-template-columns:72px 14px minmax(0,1fr);column-gap:16px;padding-bottom:22px}
+.tl li::before{display:none}
+.tl li::after{content:"";position:absolute;left:94.5px;top:20px;bottom:-2px;width:1px;background:var(--hair)}
+.tl li:last-child::after{display:none}
+.tl .y{padding-top:3px;color:var(--sage);font-size:12px;letter-spacing:.06em}
+.tl li.on .y{color:var(--orange)}
+.tl li>i{width:11px;height:11px;margin-top:5px;border:1.5px solid var(--sage);border-radius:50%;background:var(--forest)}
+.tl li.on>i{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 18%,transparent)}
+.tl li>div{grid-column:3}
+.tl b{font-size:17px;line-height:1.3}
+@media(max-width:560px){.proofck{flex-wrap:wrap;gap:8px 12px}}
+
+/* Motion grammar, Dec 4 (adapted from after-effects-studio's Swiss / Blueprint / Dark-keynote notes):
+   two curves only: the snap for things that arrive, linear for lines being drawn.
+   Entrances are clip-reveals, never fades; related items 0.15-0.2s apart; one small overshoot, on the verdict only. */
+:root{--snap:cubic-bezier(.7,0,.2,1);--land:cubic-bezier(.2,.9,.25,1.25)}
+.mo h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mo h1 .w>span{display:inline-block;transform:translateY(105%);animation:mo-rise .9s var(--snap) forwards;animation-delay:calc(var(--i)*60ms + 120ms)}
+@keyframes mo-rise{to{transform:none}}
+.mo .mo-h{clip-path:inset(0 0 100% 0);transform:translateY(.25em)}
+.mo .mo-h.in{animation:mo-clip .8s var(--snap) forwards}
+@keyframes mo-clip{to{clip-path:inset(0 0 -10% 0);transform:none}}
+.mo .mo-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.mo .in .mo-draw,.mo .mo-draw.in{animation:mo-draw var(--d,.7s) linear forwards;animation-delay:var(--t,0s)}
+@keyframes mo-draw{to{stroke-dashoffset:0}}
+.mo .proof .vf{clip-path:inset(0 100% 0 0)}
+.mo .proof.in .vf{animation:mo-wipe .6s var(--snap) forwards;animation-delay:calc(var(--i)*180ms + 900ms)}
+.mo .proof.in .vf svg{animation:mo-land .45s var(--land) both;animation-delay:calc(var(--i)*180ms + 1250ms)}
+@keyframes mo-wipe{to{clip-path:inset(0 -4% 0 0)}}
+@keyframes mo-land{from{transform:scale(.4)}to{transform:none}}
+.mo .proofck .bar i{transform:scaleX(0);transform-origin:left}
+.mo .proofck.in .bar i{animation:mo-fill .5s linear forwards;animation-delay:calc(var(--i)*180ms + 1500ms)}
+@keyframes mo-fill{to{transform:none}}
+.mo .tl li::after{transform:scaleY(0);transform-origin:top}
+.mo .tl li>i{transform:scale(0)}
+.mo .tl.in li::after{animation:mo-fill-y .5s linear forwards;animation-delay:calc(var(--i)*180ms + 120ms)}
+.mo .tl.in li>i{animation:mo-pop .4s var(--snap) forwards;animation-delay:calc(var(--i)*180ms)}
+@keyframes mo-fill-y{to{transform:none}}
+@keyframes mo-pop{to{transform:none}}
+@media print{.mo *{animation:none!important;clip-path:none!important;transform:none!important;stroke-dashoffset:0!important}}
+
+/* Moment 1: the trace packet in Fig. 1 */
+.fig .pk{fill:var(--bone);stroke:var(--orange);stroke-width:2;pointer-events:none;transition:opacity .25s}
+.fig .n.hit .m{animation:mo-hit .5s var(--land)}
+@keyframes mo-hit{from{transform:scale(2.1)}to{transform:none}}
+.fig .n .m{transform-box:fill-box;transform-origin:center}
+.fig .ring{fill:none;stroke:var(--orange);stroke-width:1.5;transform-box:fill-box;transform-origin:center;pointer-events:none;animation:mo-ring 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mo-ring{from{transform:scale(1);opacity:1}to{transform:scale(5.5);opacity:0}}
+.proof a.ping .pill.on{animation:mo-ping 1.4s var(--snap)}
+@keyframes mo-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--orange) 70%,transparent);background:var(--orange);color:var(--ink)}100%{box-shadow:0 0 0 14px transparent}}
+/* Moment 2: scroll-driven review */
+.loop.pinned>.stage{position:sticky;background:var(--forest);z-index:1}
+.loop .track{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:square}
+.loop .pkt{fill:var(--bone);stroke:var(--orange);stroke-width:2}
+.loop .end>*{transform-box:fill-box;transform-origin:center}
+.loop .end.stamped>*{animation:mo-stamp .55s var(--land) both}
+.loop .end.stamped rect.b{fill:color-mix(in srgb,var(--orange) 18%,transparent)}
+@keyframes mo-stamp{from{transform:scale(1.5);opacity:.2}to{transform:none;opacity:1}}
+.loop:not(.pinned) .track,.loop:not(.pinned) .pkt{display:none}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity,fill,stroke,stroke-opacity!important}
@@ -453,12 +530,12 @@ h2{font-size:clamp(44px,5.8vw,84px)}
 <nav aria-label="Main">
  <div class="wrap">
   <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="var(--pine)" stroke="var(--sage)" stroke-opacity=".4"/><text x="13" y="45" fill="var(--bone)" font-size="40" font-family="IBM Plex Sans,sans-serif" font-weight="600">s</text><rect x="43" y="40" width="9" height="9" fill="var(--orange)"/></svg>Sanjeev K Paul</a>
-  <div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#beyond">Beyond work</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#beyond">Beyond work</a><a href="#projects">Projects</a></div>
   <a class="btn ghost navcv" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé</a>
   <a class="btn solid" href="#contact">Get in touch <i aria-hidden="true">→</i></a>
   <button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open navigation"><span></span><span></span></button>
  </div>
- <div class="mnav" id="mnav" hidden><a href="#work">Work</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#beyond">Beyond work</a><a href="#contact">Contact</a><a href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé PDF</a></div>
+ <div class="mnav" id="mnav" hidden><a href="#work">Work</a><a href="#about">About</a><a href="#beyond">Beyond work</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé PDF</a></div>
 </nav>
 <div class="rail" aria-hidden="true"><i></i></div>
 
@@ -479,16 +556,17 @@ h2{font-size:clamp(44px,5.8vw,84px)}
    </figure>
   </div>
   <div class="proof">
-   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493"><span class="pill on">Validated</span><b>#5493</b><small>NIST CMVP certificate, FortiClient Crypto Module v1.0</small></a>
-   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931"><span class="pill">CMVP #4931</span><b>1st</b><small>Fortinet FIPS 140-3 VPN certification, FortiClient 7.0.2</small></a>
-   <a href="#about"><span class="pill">Since 2022</span><b>4+</b><small>Years in FIPS 140-3 and Common Criteria, Fortinet, Ottawa</small></a>
+   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493"><span class="pill on">Validated</span><b>#5493</b><small>NIST CMVP certificate, FortiClient Crypto Module v1.0</small><span class="vf"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Verified · NIST record <i aria-hidden="true">↗</i></span></a>
+   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931"><span class="pill">CMVP #4931</span><b>1st</b><small>Fortinet FIPS 140-3 VPN certification, FortiClient 7.0.2</small><span class="vf"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Verified · NIST record <i aria-hidden="true">↗</i></span></a>
+   <a href="#about"><span class="pill">Since 2022</span><b>4+</b><small>Years in FIPS 140-3 and Common Criteria, Fortinet, Ottawa</small><span class="vf off">See the timeline <i aria-hidden="true">↓</i></span></a>
   </div>
+  <p class="proofck"><span class="mono">cmvp.check</span><span class="bar" aria-hidden="true"><i></i><i></i></span><span class="mono">2 of 2 certificates on the NIST CMVP list</span></p>
  </div>
 </header>
 
 <section class="wsplit" id="work">
  <div class="wl">
-  <h2>Work</h2>
+  <h2><span class="sn" aria-hidden="true">#01</span>Work</h2>
   <p class="sub">Certifications at Fortinet, and my part in each.</p>
   <p class="lede">I own the documentation for every current Fortinet FIPS 140-3 project: the Security Policy, the finite state model and all required evidence. Public records are linked.</p>
   <ol class="wtl" id="cases"></ol>
@@ -518,7 +596,7 @@ h2{font-size:clamp(44px,5.8vw,84px)}
    <div class="loop-bd">
     <div><div class="detail" id="detail" aria-live="polite"></div>
     <div class="loop-ctl"><button type="button" id="loopplay" aria-pressed="false">Play the loop</button><span class="mono">Or select any step, or use the arrow keys.</span></div></div>
-    <p class="hands"><span>Hands-on with</span>Security Policy · Finite state model · Vendor Evidence document · ISO/IEC 24759 assertions · SP 800-90B entropy assessment · Memory latency data collection · Lab comment resolution</p>
+    <div class="hands"><span>Hands-on with</span><ul><li>Security Policy</li><li>Finite state model</li><li>Vendor Evidence document</li><li>ISO/IEC 24759 assertions</li><li>SP 800-90B entropy assessment</li><li>Memory latency data collection</li><li>Lab comment resolution</li></ul></div>
    </div>
   </div>
   <div class="explain">
@@ -532,7 +610,7 @@ h2{font-size:clamp(44px,5.8vw,84px)}
  <div class="wrap">
   <div class="profile">
    <div>
-    <h2>About</h2><p class="sub">Standards are detailed. People are complicated.</p>
+    <h2><span class="sn" aria-hidden="true">#02</span>About</h2><p class="sub">Standards are detailed. People are complicated.</p>
     <dl class="glance">
      <div><dt>Role</dt><dd>Security Compliance Analyst, Fortinet</dd></div>
      <div><dt>Experience</dt><dd>4+ years · FIPS 140-3, Common Criteria</dd></div>
@@ -548,10 +626,10 @@ h2{font-size:clamp(44px,5.8vw,84px)}
     <p class="lede">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p></div>
    <div><h3 class="label">Experience</h3>
     <ul class="tl">
-     <li class="on"><span class="y">2025</span><b>Project Management Compliance Analyst</b><small>Fortinet, Ottawa</small></li>
-     <li><span class="y">2023</span><b>Junior Project Management Compliance Analyst</b><small>Fortinet</small></li>
-     <li><span class="y">2022</span><b>Junior Compliance Analyst</b><small>Fortinet</small></li>
-     <li><span class="y">2020–22</span><b>Master’s, Information Systems Security</b><small>Concordia University</small></li>
+     <li class="on"><span class="y">2025–now</span><i aria-hidden="true"></i><div><b>Project Management Compliance Analyst</b><small>Fortinet, Ottawa</small></div></li>
+     <li><span class="y">2023</span><i aria-hidden="true"></i><div><b>Junior Project Management Compliance Analyst</b><small>Fortinet</small></div></li>
+     <li><span class="y">2022</span><i aria-hidden="true"></i><div><b>Junior Compliance Analyst</b><small>Fortinet</small></div></li>
+     <li><span class="y">2020–22</span><i aria-hidden="true"></i><div><b>Master’s, Information Systems Security</b><small>Concordia University</small></div></li>
     </ul></div>
   </div>
   <div class="principles">
@@ -569,7 +647,7 @@ h2{font-size:clamp(44px,5.8vw,84px)}
 <section class="band cream" id="beyond">
  <div class="wrap field">
   <div>
-   <h2>Beyond work</h2><p class="sub">On the field.</p>
+   <h2><span class="sn" aria-hidden="true">#03</span>Beyond work</h2><p class="sub">On the field.</p>
    <p class="lede" style="margin-top:24px">Cricket has been a constant, and the part I enjoy most looks a lot like my job: getting a group of people to the same result, on the same day.</p>
    <div class="cstats">
     <div class="cstat"><b class="o">1,000+</b><small>runs in the 2025 season, average 42</small></div>
@@ -584,7 +662,7 @@ h2{font-size:clamp(44px,5.8vw,84px)}
 <section class="band dark" id="projects">
  <div class="wrap">
   <div class="head">
-   <div><h2>Projects</h2><p class="sub">Tools I built for problems I kept running into.</p></div>
+   <div><h2><span class="sn" aria-hidden="true">#04</span>Projects</h2><p class="sub">Tools I built for problems I kept running into.</p></div>
    <p class="lede">Built on my own time. Each diagram shows what the tool actually does.</p>
   </div>
   <p class="tier">Flagship tools</p>
@@ -596,7 +674,7 @@ h2{font-size:clamp(44px,5.8vw,84px)}
 <section class="band cream" id="contact">
  <span class="endrail" aria-hidden="true"></span>
  <div class="wrap contact">
-  <div><h2>Contact</h2><p class="sub">Let’s talk.</p><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Eligible for security clearance.</p></div>
+  <div><h2><span class="sn" aria-hidden="true">#05</span>Contact</h2><p class="sub">Let’s talk.</p><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Eligible for security clearance.</p></div>
   <div><div class="cta"><a class="btn solid" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <i aria-hidden="true">→</i></a><a class="go" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn <i aria-hidden="true">↗</i></a><a class="go" href="https://github.com/snj3vpaul/">GitHub <i aria-hidden="true">↗</i></a><a class="go" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé <i aria-hidden="true">↓</i></a></div><p class="mono" style="color:var(--sage-d);margin:14px 0 0;overflow-wrap:anywhere">sanjeevkumarpaul25@gmail.com</p></div>
  </div>
 </section>
@@ -640,7 +718,28 @@ const trace=(id,user)=>{
  edges.forEach(e=>{const a=e.dataset.a,b=e.dataset.b;e.classList.toggle('lit',(on.has(a)&&on.has(b))&&((dn.has(b)&&(a===id||dn.has(a)))||(up.has(a)&&(b===id||up.has(b)))))});
  let chain=[id],c=id;while(pars(c).length){c=pars(c).includes('req-alg')?'req-alg':pars(c)[0];chain.unshift(c)}c=id;while(kids(c).length){c=kids(c)[0];chain.push(c)}
  tv.setAttribute('aria-live',user?'polite':'off');tv.textContent=chain.map(k=>byId[k].label).join(' → ');
+ if(!reduce)run(chain,user);
 };
+/* The packet: a trace is a path an auditor actually follows, so it is drawn being followed.
+   It walks the chain edge by edge, each node lands as it is reached, the certificate stamps last. */
+const pk=document.createElementNS(NS,'rect');pk.setAttribute('class','pk');pk.setAttribute('width','10');pk.setAttribute('height','10');pk.setAttribute('x','-5');pk.setAttribute('y','-5');
+let runId=0,firstRun=true;
+const nodeEl=id=>net.querySelector(`.n[data-id="${id}"]`);
+const land=id=>{const n=nodeEl(id);n.classList.remove('hit');void n.getBBox();n.classList.add('hit')};
+const stamp=()=>{const c=byId.cert,r=document.createElementNS(NS,'rect');r.setAttribute('class','ring');r.setAttribute('x',c.x-6);r.setAttribute('y',ry(c.row)-6);r.setAttribute('width','12');r.setAttribute('height','12');net.appendChild(r);r.addEventListener('animationend',()=>r.remove());
+ if(firstRun){firstRun=false;const a=document.querySelector('.proof a');a&&a.classList.add('ping')}};
+function run(chain,user){
+ const me=++runId,segs=[];for(let k=0;k<chain.length-1;k++){const e=net.querySelector(`.e[data-a="${chain[k]}"][data-b="${chain[k+1]}"]`);if(e)segs.push([e,chain[k+1]])}
+ if(!segs.length)return;net.appendChild(pk);pk.style.opacity=1;land(chain[0]);
+ let k=0,t0=performance.now();const v=.55;/* px per ms: about a second for the whole chain */
+ if(!user)tv.textContent=byId[chain[0]].label;
+ const step=now=>{if(me!==runId)return;const [e,to]=segs[k],L=e.getTotalLength(),d=Math.min(1,(now-t0)*v/L);
+  const q=1-Math.pow(1-d,2.2),pt=e.getPointAtLength(q*L);pk.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  if(d>=1){land(to);if(!user)tv.textContent=chain.slice(0,k+2).map(c=>byId[c].label).join(' → ');k++;t0=now;
+   if(k>=segs.length){pk.style.opacity=0;if(to==='cert')stamp();return}}
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
 let idle=true;
 nodes.forEach(n=>{
  n.addEventListener('pointerenter',()=>{idle=false;trace(n.dataset.id,true)});
@@ -658,8 +757,8 @@ net.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'||ev.key===' '){trace(me.id,true);ev.preventDefault();return}
  if(t){ev.preventDefault();nodes.forEach(n=>n.tabIndex=-1);const el=net.querySelector(`[data-id="${t}"]`);el.tabIndex=0;el.focus()}
 });
-trace('aes');
-if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},2600)}
+if(reduce)trace('aes');else{const tvx=tv.textContent;trace('aes');runId++;pk.style.opacity=0;tv.textContent=tvx;setTimeout(()=>{if(idle)trace('aes')},1100)}
+if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},3800)}
 
 /* ---- What a validation proves ---- */
 const layers=[
@@ -748,6 +847,28 @@ F.addEventListener('keydown',e=>{if(!e.target.closest('.st'))return;let t=null;i
 playB.addEventListener('click',()=>playing?stop():start());
 show(0);
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(playing&&!e.isIntersecting)stop()}).observe(document.getElementById('loop'));
+/* Scroll is the review: while the card is pinned, scrolling carries the package from 01 to 06,
+   and the last stretch takes it up to the CMVP list. Selecting a step still works. Desktop, motion allowed. */
+if(!reduce){const loopEl=document.getElementById('loop'),wide=matchMedia('(min-width:881px)');
+ const TY=180,tx=i=>330+i*150,J=258;
+ const tr=document.createElementNS(NS,'path');tr.setAttribute('class','track');tr.setAttribute('d',`M${J} ${TY}H${tx(5)}C1150 ${TY} 1150 ${TY} 1150 ${60+30}`);
+ const pkt=document.createElementNS(NS,'rect');pkt.setAttribute('class','pkt');pkt.setAttribute('x','-6');pkt.setAttribute('y','-6');pkt.setAttribute('width','12');pkt.setAttribute('height','12');
+ const firstSt=LS.querySelector('.st');LS.insertBefore(tr,firstSt);LS.insertBefore(pkt,firstSt);
+ const endG=LS.querySelector('.end');
+ const hd=loopEl.querySelector('.loop-hd'),stage=document.createElement('div');stage.className='stage';hd.after(stage);
+ stage.append(...[...loopEl.children].filter(c=>c!==hd&&c!==stage));const sp=document.createElement('div');sp.setAttribute('aria-hidden','true');stage.after(sp);
+ const hint=loopEl.querySelector('.loop-ctl .mono'),hint0=hint.textContent;
+ let L=0,A=tx(5)-J,last=-1,top=0,on=false,extra=0;
+ const size=()=>{on=wide.matches;loopEl.classList.toggle('pinned',on);if(!on){sp.style.height='';stage.style.top='';hint.textContent=hint0;return}
+  top=Math.max(64,Math.min(84,innerHeight-stage.offsetHeight-8));stage.style.top=top+'px';extra=Math.round(innerHeight*1.3);sp.style.height=extra+'px';
+  L=tr.getTotalLength();tr.style.strokeDasharray=L;hint.textContent='Scroll to send the package through review, or select any step.';tick()};
+ const tick=()=>{if(!on)return;const y=hd.getBoundingClientRect().bottom,p=Math.min(1,Math.max(0,(top-y)/extra));
+  const ln=p<.86?(p/.86)*A:A+((p-.86)/.14)*(L-A);tr.style.strokeDashoffset=L-ln;const pt=tr.getPointAtLength(ln);pkt.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  let i=0;for(let k=0;k<6;k++)if(J+ln>=tx(k)-34)i=k;if(ln>A)i=5;
+  if(i!==last&&!playing){last=i;show(i);det.setAttribute('aria-live','off')}
+  endG.classList.toggle('stamped',p>=.995)};
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',size);wide.addEventListener('change',size);
+ if(document.fonts)document.fonts.ready.then(size);size();}
 
 /* ---- Projects: the site's own tool diagrams, restyled ---- */
 const dg={
@@ -797,5 +918,23 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
 
+<script>
+/* Motion: one authored arrival (hero), drafting-order line work, clip-reveal headings. Off for reduced motion. */
+{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+const R=document.documentElement;R.classList.add('mo');
+const h1=document.querySelector('h1');let n=0;
+h1.innerHTML=h1.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span style="--i:${n++}">${w}</span></span>`).join(' ');
+document.querySelectorAll('.proof .vf').forEach((v,i)=>v.style.setProperty('--i',i));
+document.querySelectorAll('.proofck .bar i,.tl li').forEach((v,i,a)=>v.style.setProperty('--i',[...v.parentNode.children].indexOf(v)));
+document.querySelectorAll('section h2').forEach(h=>h.classList.add('mo-h'));
+const draw=(svg,sel,base,step,dur)=>{svg&&svg.querySelectorAll(sel).forEach((p,k)=>{if(p.classList.contains('ret'))return;p.setAttribute('pathLength','1');p.classList.add('mo-draw');p.style.setProperty('--t',(base+k*step)+'s');p.style.setProperty('--d',dur+'s');
+ p.addEventListener('animationend',()=>{p.classList.remove('mo-draw');p.removeAttribute('pathLength');p.style.removeProperty('--t');p.style.removeProperty('--d')},{once:true})})};
+draw(document.getElementById('net'),'.e',.35,.04,.6);
+['loopsvg','loopsvgv'].forEach(id=>draw(document.getElementById(id),'.fan,.main',0,.09,.45));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.mo-h,.proof,.proofck,.tl,#net,.loop-fig,.loop-figv').forEach(el=>io.observe(el));
+addEventListener('beforeprint',()=>R.classList.remove('mo'));
+}}
+</script>
 </body>
 </html>
