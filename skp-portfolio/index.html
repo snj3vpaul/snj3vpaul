@@ -470,6 +470,35 @@ h2 .sn{display:inline-block;font:500 15px/1 "JetBrains Mono",monospace;letter-sp
 .tl li>div{grid-column:3}
 .tl b{font-size:17px;line-height:1.3}
 @media(max-width:560px){.proofck{flex-wrap:wrap;gap:8px 12px}}
+
+/* Motion grammar, Dec 4 (adapted from after-effects-studio's Swiss / Blueprint / Dark-keynote notes):
+   two curves only: the snap for things that arrive, linear for lines being drawn.
+   Entrances are clip-reveals, never fades; related items 0.15-0.2s apart; one small overshoot, on the verdict only. */
+:root{--snap:cubic-bezier(.7,0,.2,1);--land:cubic-bezier(.2,.9,.25,1.25)}
+.mo h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.mo h1 .w>span{display:inline-block;transform:translateY(105%);animation:mo-rise .9s var(--snap) forwards;animation-delay:calc(var(--i)*60ms + 120ms)}
+@keyframes mo-rise{to{transform:none}}
+.mo .mo-h{clip-path:inset(0 0 100% 0);transform:translateY(.25em)}
+.mo .mo-h.in{animation:mo-clip .8s var(--snap) forwards}
+@keyframes mo-clip{to{clip-path:inset(0 0 -10% 0);transform:none}}
+.mo .mo-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.mo .in .mo-draw,.mo .mo-draw.in{animation:mo-draw var(--d,.7s) linear forwards;animation-delay:var(--t,0s)}
+@keyframes mo-draw{to{stroke-dashoffset:0}}
+.mo .proof .vf{clip-path:inset(0 100% 0 0)}
+.mo .proof.in .vf{animation:mo-wipe .6s var(--snap) forwards;animation-delay:calc(var(--i)*180ms + 900ms)}
+.mo .proof.in .vf svg{animation:mo-land .45s var(--land) both;animation-delay:calc(var(--i)*180ms + 1250ms)}
+@keyframes mo-wipe{to{clip-path:inset(0 -4% 0 0)}}
+@keyframes mo-land{from{transform:scale(.4)}to{transform:none}}
+.mo .proofck .bar i{transform:scaleX(0);transform-origin:left}
+.mo .proofck.in .bar i{animation:mo-fill .5s linear forwards;animation-delay:calc(var(--i)*180ms + 1500ms)}
+@keyframes mo-fill{to{transform:none}}
+.mo .tl li::after{transform:scaleY(0);transform-origin:top}
+.mo .tl li>i{transform:scale(0)}
+.mo .tl.in li::after{animation:mo-fill-y .5s linear forwards;animation-delay:calc(var(--i)*180ms + 120ms)}
+.mo .tl.in li>i{animation:mo-pop .4s var(--snap) forwards;animation-delay:calc(var(--i)*180ms)}
+@keyframes mo-fill-y{to{transform:none}}
+@keyframes mo-pop{to{transform:none}}
+@media print{.mo *{animation:none!important;clip-path:none!important;transform:none!important;stroke-dashoffset:0!important}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity,fill,stroke,stroke-opacity!important}
@@ -827,5 +856,23 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 }
 </script>
 
+<script>
+/* Motion: one authored arrival (hero), drafting-order line work, clip-reveal headings. Off for reduced motion. */
+{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+const R=document.documentElement;R.classList.add('mo');
+const h1=document.querySelector('h1');let n=0;
+h1.innerHTML=h1.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span style="--i:${n++}">${w}</span></span>`).join(' ');
+document.querySelectorAll('.proof .vf').forEach((v,i)=>v.style.setProperty('--i',i));
+document.querySelectorAll('.proofck .bar i,.tl li').forEach((v,i,a)=>v.style.setProperty('--i',[...v.parentNode.children].indexOf(v)));
+document.querySelectorAll('section h2').forEach(h=>h.classList.add('mo-h'));
+const draw=(svg,sel,base,step,dur)=>{svg&&svg.querySelectorAll(sel).forEach((p,k)=>{if(p.classList.contains('ret'))return;p.setAttribute('pathLength','1');p.classList.add('mo-draw');p.style.setProperty('--t',(base+k*step)+'s');p.style.setProperty('--d',dur+'s');
+ p.addEventListener('animationend',()=>{p.classList.remove('mo-draw');p.removeAttribute('pathLength');p.style.removeProperty('--t');p.style.removeProperty('--d')},{once:true})})};
+draw(document.getElementById('net'),'.e',.35,.04,.6);
+['loopsvg','loopsvgv'].forEach(id=>draw(document.getElementById(id),'.fan,.main',0,.09,.45));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.mo-h,.proof,.proofck,.tl,#net,.loop-fig,.loop-figv').forEach(el=>io.observe(el));
+addEventListener('beforeprint',()=>R.classList.remove('mo'));
+}}
+</script>
 </body>
 </html>
