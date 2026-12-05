@@ -124,52 +124,7 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .loop .sh h2{max-width:24ch}
 @media (max-width:1180px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid .fig{max-width:560px}.cover h1{font-size:clamp(44px,7vw,80px)}}
 
-/* §2 boundary: the one big diagram */
-.bnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:0;align-items:center}
-.side{display:grid;gap:12px}
-.side .lbl{margin-bottom:4px}
-.ext{position:relative;padding:14px 16px;border:1px solid var(--rule2);border-radius:3px;background:var(--ink);font-size:15px;line-height:1.3}
-.ext small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
-.ext::after{content:"";position:absolute;top:50%;height:1px;width:clamp(20px,3vw,44px);background:linear-gradient(90deg,var(--ice) 50%,transparent 0) 0 0/8px 1px;transform:scaleX(0);transition:transform .5s ease}
-.in .ext::after{left:100%;transform-origin:left}
-.out .ext::after{right:100%;transform-origin:right}
-.box{position:relative;margin:0 clamp(20px,3vw,44px);padding:clamp(22px,3vw,36px);border-radius:6px}
-.box svg.edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.box svg.edge rect{fill:rgba(54,103,143,.10);stroke:var(--ice);stroke-width:1.5;stroke-dasharray:7 6;stroke-dashoffset:0}
-.box .bt{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
-.box .bt .lbl{color:var(--ice)}
-.box ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box li{padding:12px 14px;background:var(--ink2);border-radius:3px;font-size:15px;line-height:1.3;border:1px solid transparent;transition:border-color .4s,opacity .4s,transform .4s}
-.box li small{display:block;font:500 11px/1.4 var(--mono);color:var(--mute);margin-top:4px;letter-spacing:.02em}
-.box .me{margin-top:18px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
-.box .me i{width:10px;height:10px;border-radius:50%;background:var(--ice);flex:none}
-/* staged: only when JS can run the sequence */
-.js .bnd:not(.go) .ext,.js .bnd:not(.go) .box li{opacity:.25}
-.js .bnd:not(.go) svg.edge rect{stroke-dashoffset:1200}
-.js .bnd svg.edge rect{transition:stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1)}
-.js .bnd .ext,.js .bnd .box li{transition:opacity .45s ease,border-color .45s ease}
-.bnd.go .ext::after{transform:none}
-.bnd.go .box li{border-color:rgba(157,195,230,.35)}
-.iface{margin-top:clamp(44px,6vw,64px);width:100%;border-collapse:collapse;font-size:15px}
-.iface caption{text-align:left;padding-bottom:12px}
-.iface th,.iface td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-top:1px solid var(--rule)}
-.iface th{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}
-.iface td:first-child{font-family:var(--disp);font-size:17px;white-space:nowrap}
-.iface td:last-child{color:var(--mute)}
-@media (max-width:960px){
-  .bnd{grid-template-columns:minmax(0,1fr)}
-  .box{margin:28px 0}
-  .side{grid-template-columns:1fr 1fr}
-  .side .lbl{grid-column:1/-1}
-  .ext::after{display:none}
-  .box ul{grid-template-columns:1fr}
-  .iface thead{display:none}
-  .iface tr{display:grid;border-top:1px solid var(--rule);padding:12px 0}
-  .iface td{border:0;padding:2px 0}
-}
-@media (max-width:520px){.side{grid-template-columns:1fr}}
-
-/* §3 validation records */
+/* §2 validation records */
 .rec{list-style:none;border-top:1px solid var(--rule2)}
 .rec li{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,2.2fr) minmax(170px,1fr);gap:18px 32px;padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
 .rec .k{font:300 clamp(30px,3.2vw,44px)/1 var(--disp)}
@@ -292,7 +247,7 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 @media(max-width:600px){#loopsvgv .dsc,#loopsvgv .inh,#loopsvgv .num,#loopsvgv .rlab{font-size:15.5px}.fig .rowl{font-size:12.5px}.dg text,.dg .sm,.dg .xs{font-size:11.5px}
  .swipe{display:block}.fig .scr svg{width:460px;max-width:none;max-height:none}.fig{padding:12px 8px 12px}}
 
-/* §5 operator */
+/* §4 operator */
 .op{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
 .op .say{font-size:clamp(19px,1.7vw,22px);line-height:1.55}
 .rules{list-style:none;margin-top:36px;border-top:1px solid var(--rule)}
@@ -314,7 +269,7 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .writing{margin-top:12px;display:grid;gap:8px;font-size:15.5px}
 @media (max-width:900px){.op{grid-template-columns:minmax(0,1fr)}}
 
-/* §6 on the field */
+/* §5 on the field */
 .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .field svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
 .field svg .rope{fill:none;stroke:var(--ice);stroke-width:1.5;stroke-dasharray:6 6}
@@ -330,7 +285,7 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .nums span{color:var(--mute);font-size:15.5px}
 @media (max-width:900px){.field{grid-template-columns:minmax(0,1fr)}.field svg{max-width:380px}}
 
-/* §7 tools */
+/* §6 tools */
 .tools{list-style:none;border-top:1px solid var(--rule2)}
 .tools li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(140px,auto);gap:12px 32px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .tools h3{font-size:24px}
@@ -350,9 +305,10 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .loop{margin:0;padding:0;background:none}
 .loop .loop-hd{margin-bottom:12px}
 .loop-fig{margin:20px 0 10px}
-.loop-bd{margin-top:8px}
+.loop-bd{margin-top:8px;grid-template-columns:minmax(0,1fr)}
+.loop-bd .detail{max-width:72ch}
 .detail h4{font:300 clamp(24px,2.4vw,30px)/1.15 var(--disp)}
-/* §8 contact */
+/* §7 contact */
 .contact .big{display:inline-block;font:300 clamp(28px,5.6vw,78px)/1.05 var(--disp);letter-spacing:-.02em;text-decoration:none;word-break:break-word;border-bottom:2px solid var(--deep);padding-bottom:6px;transition:color .2s,border-color .2s}
 .contact .big:hover{color:var(--ice);border-color:var(--ice)}
 .contact .row{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:16px}
@@ -371,7 +327,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <header class="run">
   <a class="id" href="#top"><i aria-hidden="true"></i>Sanjeev K Paul</a>
   <div class="doc lbl"><span>Non-proprietary Security Policy</span><span id="cur">§1 General</span></div>
-  <button class="pg" id="pgbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="of">Page </span><b id="pgn">1</b><span> / 8</span><i class="ic down" aria-hidden="true"></i></button>
+  <button class="pg" id="pgbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="of">Page </span><b id="pgn">1</b><span> / 7</span><i class="ic down" aria-hidden="true"></i></button>
   <a class="mail" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me</a>
 </header>
 
@@ -380,13 +336,12 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   <p class="lbl" style="margin-bottom:14px">Contents</p>
   <ol>
     <li><a href="#top"><span>§1</span>General</a></li>
-    <li><a href="#boundary"><span>§2</span>Boundary</a></li>
-    <li><a href="#records"><span>§3</span>Validation records</a></li>
-    <li><a href="#fsm"><span>§4</span>Method</a></li>
-    <li><a href="#operator"><span>§5</span>Operator</a></li>
-    <li><a href="#field"><span>§6</span>Other services</a></li>
-    <li><a href="#tools"><span>§7</span>Tools</a></li>
-    <li><a href="#contact"><span>§8</span>Contact</a></li>
+    <li><a href="#records"><span>§2</span>Validation records</a></li>
+    <li><a href="#fsm"><span>§3</span>Method</a></li>
+    <li><a href="#operator"><span>§4</span>Operator</a></li>
+    <li><a href="#field"><span>§5</span>Other services</a></li>
+    <li><a href="#tools"><span>§6</span>Tools</a></li>
+    <li><a href="#contact"><span>§7</span>Contact</a></li>
   </ol>
   <div class="meta">
     <a class="ln" href="cv.pdf" style="font-size:14px">Résumé (PDF)</a>
@@ -426,57 +381,10 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   </div>
 </section>
 
-<!-- §2 boundary -->
-<section class="sec" id="boundary" data-sec="§2 Boundary">
+<!-- §2 records -->
+<section class="sec" id="records" data-sec="§2 Validation records">
   <div class="sh">
     <span class="no" data-hex aria-hidden="true">§2</span>
-    <h2>I work on the boundary between engineering and the lab.</h2>
-    <p class="sub">Every validation starts by agreeing what is inside the module and what is not. Here is mine: what I own, and who it connects.</p>
-  </div>
-
-  <div class="bnd" id="bnd">
-    <div class="side in">
-      <p class="lbl">Data input</p>
-      <div class="ext">Engineering<small>Design detail, source</small></div>
-      <div class="ext">QA<small>Self-test behaviour, results</small></div>
-      <div class="ext">Product teams<small>Scope, versions, timelines</small></div>
-    </div>
-    <div class="box">
-      <svg class="edge" id="edge" aria-hidden="true"><rect x="0.75" y="0.75" width="10" height="10" rx="6" pathLength="1200"/></svg>
-      <div class="bt"><span class="lbl">Boundary · what I write</span><span class="lbl">Level 1</span></div>
-      <ul>
-        <li>Security Policy<small>NIST SP 800-140B</small></li>
-        <li>Finite state model<small>ISO/IEC 19790</small></li>
-        <li>Vendor Evidence document<small>ISO/IEC 24759 VE</small></li>
-        <li>Assertion map<small>ISO/IEC 24759 AS</small></li>
-        <li>Entropy assessment<small>NIST SP 800-90B</small></li>
-        <li>Lab comment resolution<small>ISO/IEC 24759 TE</small></li>
-      </ul>
-      <p class="me"><i aria-hidden="true"></i>For every current Fortinet FIPS 140-3 project.</p>
-    </div>
-    <div class="side out">
-      <p class="lbl">Data output</p>
-      <div class="ext">Accredited lab<small>Evidence for each assertion</small></div>
-      <div class="ext">NIST CMVP<small>Security Policy, posted with the cert</small></div>
-      <div class="ext">Canadian Centre for Cyber Security<small>Joint review and listing</small></div>
-    </div>
-  </div>
-
-  <table class="iface">
-    <caption class="lbl">Table 2 · What crosses the boundary</caption>
-    <thead><tr><th>Interface</th><th>Crosses</th><th>Why it matters</th></tr></thead>
-    <tbody>
-      <tr><td>Data input</td><td>Each requirement, turned into a concrete question an engineer can answer.</td><td>Engineers answer questions, not standards.</td></tr>
-      <tr><td>Data output</td><td>Each answer, turned into evidence the lab can examine without me in the room.</td><td>The package has to stand on its own.</td></tr>
-      <tr><td>Status output</td><td>An answer to every lab comment, traced back to its assertion.</td><td>Rounds end when nothing is left open.</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- §3 records -->
-<section class="sec" id="records" data-sec="§3 Validation records">
-  <div class="sh">
-    <span class="no" data-hex aria-hidden="true">§3</span>
     <h2>Four Fortinet modules. My part in each.</h2>
     <p class="sub">Certificates are issued to modules and products, not people. Public records are linked so you can check them.</p>
   </div>
@@ -484,24 +392,23 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   <p class="check"><span>cmvp.check</span><b>2 of 2</b><span>certificates found on the NIST CMVP list</span></p>
 </section>
 
-<!-- §4 method: the evidence loop -->
-<section class="sec" id="fsm" data-sec="§4 Method">
+<!-- §3 method: the evidence loop -->
+<section class="sec" id="fsm" data-sec="§3 Method">
   <div class="loop" id="loop">
-   <div class="sh loop-hd"><span class="no" data-hex aria-hidden="true">§4</span><h2>Every assertion answered, then round again until the lab agrees.</h2></div>
-   <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Inputs feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
+   <div class="sh loop-hd"><span class="no" data-hex aria-hidden="true">§3</span><h2>Every assertion answered, then round again until the lab agrees.</h2><p class="sub">I work on the boundary: engineering, QA and product teams on one side; the accredited lab, NIST CMVP and the Canadian Centre for Cyber Security on the other. For every current Fortinet FIPS 140-3 project, I write each step below.</p></div>
+   <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Standards and input from engineering, QA and product teams feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-figv"><svg viewBox="0 0 400 700" id="loopsvgv" role="group" aria-label="Evidence package loop. Six steps top to bottom; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-bd">
     <div><div class="detail" id="detail" aria-live="polite"></div>
     <div class="loop-ctl"><button type="button" id="loopplay" aria-pressed="false">Play the loop</button><span class="mono">Or select any step, or use the arrow keys.</span></div></div>
-    <div class="hands"><span>Hands-on with</span><ul><li>Security Policy</li><li>Finite state model</li><li>Vendor Evidence document</li><li>ISO/IEC 24759 assertions</li><li>SP 800-90B entropy assessment</li><li>Memory latency data collection</li><li>Lab comment resolution</li></ul></div>
    </div>
   </div>
 </section>
 
-<!-- §5 operator -->
-<section class="sec" id="operator" data-sec="§5 Operator">
+<!-- §4 operator -->
+<section class="sec" id="operator" data-sec="§4 Operator">
   <div class="sh">
-    <span class="no" data-hex aria-hidden="true">§5</span>
+    <span class="no" data-hex aria-hidden="true">§4</span>
     <h2>Standards are detailed. People are complicated.</h2>
   </div>
   <div class="op">
@@ -536,10 +443,10 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   </div>
 </section>
 
-<!-- §6 field -->
-<section class="sec" id="field" data-sec="§6 Other services">
+<!-- §5 field -->
+<section class="sec" id="field" data-sec="§5 Other services">
   <div class="sh">
-    <span class="no" data-hex aria-hidden="true">§6</span>
+    <span class="no" data-hex aria-hidden="true">§5</span>
     <h2>A different boundary. On the field.</h2>
   </div>
   <div class="field" id="fieldwrap">
@@ -565,10 +472,10 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   </div>
 </section>
 
-<!-- §7 tools -->
-<section class="sec" id="tools" data-sec="§7 Tools">
+<!-- §6 tools -->
+<section class="sec" id="tools" data-sec="§6 Tools">
   <div class="sh">
-    <span class="no" data-hex aria-hidden="true">§7</span>
+    <span class="no" data-hex aria-hidden="true">§6</span>
     <h2>Tools I built for problems I kept running into.</h2>
   </div>
   <ul class="tools flag" id="tl1"></ul>
@@ -576,10 +483,10 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   <ul class="tools" id="tl2"></ul>
 </section>
 
-<!-- §8 contact -->
-<section class="sec contact" id="contact" data-sec="§8 Contact">
+<!-- §7 contact -->
+<section class="sec contact" id="contact" data-sec="§7 Contact">
   <div class="sh">
-    <span class="no" data-hex aria-hidden="true">§8</span>
+    <span class="no" data-hex aria-hidden="true">§7</span>
     <h2>Let’s talk.</h2>
   </div>
   <a class="big" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">sanjeevkumarpaul25@gmail.com</a>
@@ -602,7 +509,7 @@ document.documentElement.classList.add('js');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 
-/* §3 records */
+/* §2 records */
 const recs=[
  {on:1,k:'#5493',d:'17 Aug 2026 · Level 1',s:'Validated',t:'FortiClient Crypto Module v1.0',p:'Scoped the module boundary, then wrote the Security Policy, the finite state model and the evidence NIST validated.',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493'],['Case study','project-forticlient-crypto-module.html']]},
  {on:1,k:'#4931',d:'20 Dec 2024 · Level 1',s:'Validated',x:'Interim · sunset 19 Dec 2026',t:'FortiClient Crypto Library 7.0.2',p:'Fortinet’s first FIPS 140-3 VPN certification. I led the workstream and wrote the Security Policy, finite state model and supporting evidence.',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931'],['Case study','project-forticlient-7-0-2.html']]},
@@ -611,7 +518,7 @@ const recs=[
 ];
 $('#rec').innerHTML=recs.map(r=>`<li><div class="k">${r.k}<small>${r.d}</small></div><div><h3>${r.t}</h3><p>${r.p}</p><div class="links">${r.a.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></div><div class="st"><span class="pill${r.on?' on':''}">${r.s}</span>${r.x?`<span>${r.x}</span>`:''}</div></li>`).join('');
 
-/* §7 tools */
+/* §6 tools */
 const tl1=[
  {t:'ForkCast',m:'Web app · Live · Next.js 15 · TypeScript',d:'Paste a written decision, get a flowchart back, with unstated paths, assumptions and the open question flagged.',l:[['Try it','https://forkcast-rose.vercel.app'],['Code','https://github.com/snj3vpaul/ForkCast'],['Case study','project-forkcast.html']]},
  {t:'Crypto Lab Chip',m:'Private tool · Rust · Actix Web',d:'One toolkit for certification chores: Excel to PDF with links intact, firmware teardown, TLS and SSH scans.',l:[]},
@@ -650,21 +557,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&tocEl.classList.contains('op
 /* reveal triggers */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;
   if(t.matches('[data-hex]'))scramble(t);
-  if(t.id==='bnd')runBoundary();
   if(t.id==='fieldwrap')t.classList.add('go');
   io.unobserve(t)}),{threshold:0,rootMargin:'0px 0px -30% 0px'});
-document.querySelectorAll('[data-hex],#bnd,#fieldwrap').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-hex],#fieldwrap').forEach(el=>io.observe(el));
 
-/* §2 boundary sequence: inputs arrive, boundary draws, contents light, outputs leave */
-function runBoundary(){const b=$('#bnd');
-  if(!RM){[...b.querySelectorAll('.in .ext')].forEach((e,i)=>e.style.transitionDelay=(i*.15)+'s');
-    [...b.querySelectorAll('.box li')].forEach((e,i)=>e.style.transitionDelay=(1+i*.14)+'s');
-    [...b.querySelectorAll('.out .ext')].forEach((e,i)=>e.style.transitionDelay=(2+i*.15)+'s');}
-  requestAnimationFrame(()=>b.classList.add('go'));
-}
-/* size the dashed boundary to its box */
-const edge=$('#edge');const fitEdge=()=>{const r=edge.parentNode.getBoundingClientRect();edge.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const q=edge.firstElementChild;q.setAttribute('width',r.width-1.5);q.setAttribute('height',r.height-1.5)};
-fitEdge();addEventListener('resize',fitEdge);
 /* ---- ported from the live site ---- */
 {
 const NS='http://www.w3.org/2000/svg';
@@ -757,13 +653,13 @@ const ico=(g,c)=>`<g class="ico">`+g.map((r,y)=>[...r].map((v,x)=>v==='1'?`<rect
 const marker=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
 const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents','Noise-source data','Self-test results'];
 /* desktop */
-{const TY=180,tx=i=>330+i*150,J=258,iy=k=>112+k*34;
- LS.innerHTML=marker('lah')+`<text class="inh" x="0" y="84">What I start from</text>`+
+{const TY=180,tx=i=>330+i*150,J=258,iy=k=>k<2?112+k*30:222+(k-2)*30;
+ LS.innerHTML=marker('lah')+`<text class="inh" x="0" y="86">Standards</text><text class="inh" x="0" y="178">From engineering,</text><text class="inh" x="0" y="194">QA and product</text>`+
  INP.map((t,k)=>`<text class="inp" x="0" y="${iy(k)+5}">${t}</text><path class="fan" d="M170 ${iy(k)}C215 ${iy(k)} 210 ${TY} ${J} ${TY}"/>`).join('')+
  `<path class="main" marker-end="url(#lah)" d="M${J} ${TY}H${tx(0)-36}"/>`+
  [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lah)" d="M${tx(i-1)+32} ${TY}H${tx(i)-36}"/>`).join('')+
  `<path class="main" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}C1150 ${TY} 1150 ${TY} 1150 ${60+34}"/>`+
- `<g class="end" transform="translate(1150 60)"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="1108" y="56" text-anchor="end" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="1108" y="76" style="text-anchor:end">#5493 · #4931</text>`+
+ `<g class="end" transform="translate(1150 60)"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="1108" y="50" text-anchor="end" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="1108" y="70" style="text-anchor:end">#5493 · #4931</text><text class="dsc" x="1108" y="90" style="text-anchor:end">NIST CMVP · CCCS</text>`+
  `<path class="seg ret" data-i="6" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}H1168Q1190 ${TY} 1190 ${TY+22}V396Q1190 410 1176 410H112Q98 410 98 396V${iy(5)+22}"/>`+
  `<rect x="${(1190+98)/2-170}" y="398" width="340" height="24" fill="var(--forest)"/><text class="rlab" data-i="6" x="${(1190+98)/2}" y="414" style="cursor:pointer">07 · LAB COMMENTS FEED THE NEXT ROUND ↺</text>`+
  `<path class="spoke" d="M${tx(0)} 66V${TY-38}"/><text class="spl" x="${tx(0)}" y="56" text-anchor="middle" style="fill:var(--sage)">Module boundary agreed</text>`+
@@ -772,10 +668,10 @@ const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents',
  DSC[i].split('|').map((d,k)=>`<text class="dsc" x="${tx(i)}" y="${TY+120+k*19}">${d}</text>`).join('')).join('');}
 /* phones */
 {const VX=80,vy=i=>112+i*84;
- LV.innerHTML=marker('lahv')+`<text class="inh" x="0" y="18">What I start from</text><text class="dsc" x="0" y="40" style="text-anchor:start">ISO/IEC 24759 · SP 800-140 · source code</text><text class="dsc" x="0" y="60" style="text-anchor:start">design docs · noise-source data · self-tests</text><path class="main" marker-end="url(#lahv)" d="M${VX} 70V${vy(0)-36}"/>`+
+ LV.innerHTML=marker('lahv')+`<text class="inh" x="0" y="18">What I start from</text><text class="dsc" x="0" y="40" style="text-anchor:start">ISO/IEC 24759 · SP 800-140</text><text class="dsc" x="0" y="60" style="text-anchor:start">from engineering, QA and product teams</text><path class="main" marker-end="url(#lahv)" d="M${VX} 70V${vy(0)-36}"/>`+
  [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lahv)" d="M${VX} ${vy(i-1)+30}V${vy(i)-34}"/>`).join('')+
  `<path class="main" marker-end="url(#lahv)" d="M${VX} ${vy(5)+30}V${vy(5)+90}"/>`+
- `<g class="end" transform="translate(${VX} ${vy(5)+122})"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="${VX+44}" y="${vy(5)+118}" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="${VX+44}" y="${vy(5)+138}" style="text-anchor:start">#5493 · #4931</text>`+
+ `<g class="end" transform="translate(${VX} ${vy(5)+122})"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="${VX+44}" y="${vy(5)+118}" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="${VX+44}" y="${vy(5)+138}" style="text-anchor:start">#5493 · #4931</text><text class="dsc" x="${VX+44}" y="${vy(5)+158}" style="text-anchor:start">NIST CMVP · CCCS</text>`+
  `<path class="seg ret" data-i="6" marker-end="url(#lahv)" d="M${VX-30} ${vy(5)}H30Q18 ${vy(5)} 18 ${vy(5)-12}V${vy(0)+12}Q18 ${vy(0)} 30 ${vy(0)}H${VX-34}"/>`+
  `<rect x="10" y="${(vy(0)+vy(5))/2-110}" width="16" height="220" fill="var(--forest)"/><text class="rlab" data-i="6" transform="translate(22 ${(vy(0)+vy(5))/2}) rotate(-90)">07 · COMMENTS: NEXT ROUND ↺</text>`+
  [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${VX} ${vy(i)})"><rect x="-28" y="-28" width="56" height="56" rx="6"/>${ico(GLY[i],3.5)}</g>`+
