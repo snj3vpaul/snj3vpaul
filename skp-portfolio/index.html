@@ -150,6 +150,12 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .js .bnd .ext,.js .bnd .box li{transition:opacity .45s ease,border-color .45s ease}
 .bnd.go .ext::after{transform:none}
 .bnd.go .box li{border-color:rgba(157,195,230,.35)}
+.iface{margin-top:clamp(44px,6vw,64px);width:100%;border-collapse:collapse;font-size:15px}
+.iface caption{text-align:left;padding-bottom:12px}
+.iface th,.iface td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-top:1px solid var(--rule)}
+.iface th{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.iface td:first-child{font-family:var(--disp);font-size:17px;white-space:nowrap}
+.iface td:last-child{color:var(--mute)}
 @media (max-width:960px){
   .bnd{grid-template-columns:minmax(0,1fr)}
   .box{margin:28px 0}
@@ -157,7 +163,10 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
   .side .lbl{grid-column:1/-1}
   .ext::after{display:none}
   .box ul{grid-template-columns:1fr}
-      }
+  .iface thead{display:none}
+  .iface tr{display:grid;border-top:1px solid var(--rule);padding:12px 0}
+  .iface td{border:0;padding:2px 0}
+}
 @media (max-width:520px){.side{grid-template-columns:1fr}}
 
 /* §3 validation records */
@@ -289,7 +298,7 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .rules{list-style:none;margin-top:36px;border-top:1px solid var(--rule)}
 .rules li{display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-bottom:1px solid var(--rule)}
 .rules li span{font:500 13px/1.7 var(--mono);color:var(--ice)}
-.rules b{font:400 19px/1.3 var(--disp);display:block}
+.rules b{font:400 19px/1.3 var(--disp);display:block;margin-bottom:4px}
 .rules p{color:var(--mute);font-size:15.5px}
 .facts{display:grid;grid-template-columns:auto 1fr;font-size:15.5px;border-top:1px solid var(--rule2)}
 .facts dt,.facts dd{padding:12px 0;border-bottom:1px solid var(--rule)}
@@ -328,6 +337,7 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .tools .m{display:block;margin-top:6px;font:500 12px/1.4 var(--mono);color:var(--mute)}
 .tools p{color:var(--mute);font-size:16px}
 .tools .links{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;font-size:15px}
+.tier{margin:40px 0 0;padding-bottom:12px}
 @media (max-width:860px){.tools li{grid-template-columns:minmax(0,1fr)}.tools .links{justify-content:flex-start}}
 
 .tools.flag li{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 36px;align-items:center}
@@ -396,9 +406,10 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   <div class="cgrid">
   <div>
   <h1>I help security products <span class="vt">prove</span> what they claim.</h1>
-  <p class="lede">FIPS 140-3 and Common Criteria certification at Fortinet: Security Policy, finite state model and lab evidence for every current FIPS project.</p>
+  <p class="lede">Compliance analyst at Fortinet. I turn FIPS 140-3 and Common Criteria requirements into questions engineers can answer, and their answers into evidence a lab can certify. This page is written the way I write those documents.</p>
   <div class="acts">
     <a class="btn pri" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <i class="ic right" aria-hidden="true"></i></a>
+    <a class="btn" href="#records">Read the records <i class="ic down" aria-hidden="true"></i></a>
     <a class="btn" href="cv.pdf">Résumé <i class="ic down" aria-hidden="true"></i></a>
   </div>
   </div>
@@ -419,8 +430,8 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <section class="sec" id="boundary" data-sec="§2 Boundary">
   <div class="sh">
     <span class="no" data-hex aria-hidden="true">§2</span>
-    <h2>Engineering in. Lab-ready evidence out.</h2>
-    <p class="sub">What I own in every validation, and who it connects.</p>
+    <h2>I work on the boundary between engineering and the lab.</h2>
+    <p class="sub">Every validation starts by agreeing what is inside the module and what is not. Here is mine: what I own, and who it connects.</p>
   </div>
 
   <div class="bnd" id="bnd">
@@ -451,14 +462,23 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
     </div>
   </div>
 
+  <table class="iface">
+    <caption class="lbl">Table 2 · What crosses the boundary</caption>
+    <thead><tr><th>Interface</th><th>Crosses</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Data input</td><td>Each requirement, turned into a concrete question an engineer can answer.</td><td>Engineers answer questions, not standards.</td></tr>
+      <tr><td>Data output</td><td>Each answer, turned into evidence the lab can examine without me in the room.</td><td>The package has to stand on its own.</td></tr>
+      <tr><td>Status output</td><td>An answer to every lab comment, traced back to its assertion.</td><td>Rounds end when nothing is left open.</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <!-- §3 records -->
 <section class="sec" id="records" data-sec="§3 Validation records">
   <div class="sh">
     <span class="no" data-hex aria-hidden="true">§3</span>
-    <h2>CMVP and Common Criteria record.</h2>
-    <p class="sub">Certificates go to modules, not people. My role on each:</p>
+    <h2>Four Fortinet modules. My part in each.</h2>
+    <p class="sub">Certificates are issued to modules and products, not people. Public records are linked so you can check them.</p>
   </div>
   <ol class="rec" id="rec"></ol>
   <p class="check"><span>cmvp.check</span><b>2 of 2</b><span>certificates found on the NIST CMVP list</span></p>
@@ -467,7 +487,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §4 method: the evidence loop -->
 <section class="sec" id="fsm" data-sec="§4 Method">
   <div class="loop" id="loop">
-   <div class="sh loop-hd"><span class="no" data-hex aria-hidden="true">§4</span><h2>The evidence package, end to end.</h2></div>
+   <div class="sh loop-hd"><span class="no" data-hex aria-hidden="true">§4</span><h2>Every assertion answered, then round again until the lab agrees.</h2></div>
    <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Inputs feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-figv"><svg viewBox="0 0 400 700" id="loopsvgv" role="group" aria-label="Evidence package loop. Six steps top to bottom; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-bd">
@@ -482,15 +502,15 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <section class="sec" id="operator" data-sec="§5 Operator">
   <div class="sh">
     <span class="no" data-hex aria-hidden="true">§5</span>
-    <h2>FIPS 140-3 and Common Criteria, since 2022.</h2>
+    <h2>Standards are detailed. People are complicated.</h2>
   </div>
   <div class="op">
     <div>
-      <p class="say">The translator between engineering, QA, product teams and accredited labs.</p>
+      <p class="say">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p>
       <ol class="rules">
-        <li><span>01</span><div><b>Define the boundary.</b></div></li>
-        <li><span>02</span><div><b>Ask what we can demonstrate.</b></div></li>
-        <li><span>03</span><div><b>Leave evidence anyone can follow.</b></div></li>
+        <li><span>01</span><div><b>Define the boundary.</b><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div></li>
+        <li><span>02</span><div><b>Ask what we can actually demonstrate.</b><p>Turn each requirement into a concrete question an engineer can answer.</p></div></li>
+        <li><span>03</span><div><b>Leave evidence someone else can follow.</b><p>Turn each answer into evidence a lab can examine without me in the room.</p></div></li>
       </ol>
     </div>
     <div>
@@ -549,9 +569,11 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <section class="sec" id="tools" data-sec="§7 Tools">
   <div class="sh">
     <span class="no" data-hex aria-hidden="true">§7</span>
-    <h2>Tools, built on my own time.</h2>
+    <h2>Tools I built for problems I kept running into.</h2>
   </div>
   <ul class="tools flag" id="tl1"></ul>
+  <p class="lbl tier">Community and ongoing builds</p>
+  <ul class="tools" id="tl2"></ul>
 </section>
 
 <!-- §8 contact -->
@@ -561,7 +583,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
     <h2>Let’s talk.</h2>
   </div>
   <a class="big" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">sanjeevkumarpaul25@gmail.com</a>
-  <p class="note">GRC and certification roles · Ottawa or US-remote · eligible for security clearance.</p>
+  <p class="note">A role, a tricky validation question, a project you’re building, or cricket. Eligible for security clearance.</p>
   <div class="row">
     <a class="ln" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn</a>
     <a class="ln" href="https://github.com/snj3vpaul/">GitHub</a>
@@ -582,24 +604,26 @@ const $=s=>document.querySelector(s);
 
 /* §3 records */
 const recs=[
- {on:1,k:'#5493',d:'17 Aug 2026 · Level 1',s:'Validated',t:'FortiClient Crypto Module v1.0',p:'Boundary scoping · Security Policy · FSM · evidence',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493'],['Case study','project-forticlient-crypto-module.html']]},
- {on:1,k:'#4931',d:'20 Dec 2024 · Level 1',s:'Validated',x:'Interim · sunset 19 Dec 2026',t:'FortiClient Crypto Library 7.0.2',p:'Led the workstream · Fortinet’s first FIPS 140-3 VPN certification',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931'],['Case study','project-forticlient-7-0-2.html']]},
- {k:'2 modules',d:'Firmware and VM · Level 1',s:'In CMVP review',t:'FortiProxy firmware and VM',p:'Two Level 1 modules · Security Policy · FSM · evidence',a:[['Case study','project-fortiproxy.html']]},
- {k:'CC',d:'AISEP · under way',s:'In evaluation',t:'FortiProxy 7.4',p:'Common Criteria · AISEP · secure web gateway',a:[['AISEP listing','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74']]}
+ {on:1,k:'#5493',d:'17 Aug 2026 · Level 1',s:'Validated',t:'FortiClient Crypto Module v1.0',p:'Scoped the module boundary, then wrote the Security Policy, the finite state model and the evidence NIST validated.',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493'],['Case study','project-forticlient-crypto-module.html']]},
+ {on:1,k:'#4931',d:'20 Dec 2024 · Level 1',s:'Validated',x:'Interim · sunset 19 Dec 2026',t:'FortiClient Crypto Library 7.0.2',p:'Fortinet’s first FIPS 140-3 VPN certification. I led the workstream and wrote the Security Policy, finite state model and supporting evidence.',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931'],['Case study','project-forticlient-7-0-2.html']]},
+ {k:'2 modules',d:'Firmware and VM · Level 1',s:'In CMVP review',t:'FortiProxy firmware and VM',p:'Coordinating two Level 1 validations through NIST CMVP review, and writing the Security Policy, finite state model and evidence for both.',a:[['Case study','project-fortiproxy.html']]},
+ {k:'CC',d:'AISEP · under way',s:'In evaluation',t:'FortiProxy 7.4',p:'Common Criteria evaluation of FortiProxy 7.4, Fortinet’s secure web gateway, through the Australian Information Security Evaluation Program.',a:[['AISEP listing','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74']]}
 ];
 $('#rec').innerHTML=recs.map(r=>`<li><div class="k">${r.k}<small>${r.d}</small></div><div><h3>${r.t}</h3><p>${r.p}</p><div class="links">${r.a.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></div><div class="st"><span class="pill${r.on?' on':''}">${r.s}</span>${r.x?`<span>${r.x}</span>`:''}</div></li>`).join('');
 
 /* §7 tools */
 const tl1=[
- {a:'fork',t:'ForkCast',m:'Live · Next.js · TypeScript',d:'Decision text in, flowchart out, gaps flagged.',l:[['Try it','https://forkcast-rose.vercel.app'],['Code','https://github.com/snj3vpaul/ForkCast'],['Case study','project-forkcast.html']]},
- {a:'chip',t:'Crypto Lab Chip',m:'Private · Rust · Actix Web',d:'Certification chores: Excel to PDF, firmware teardown, TLS and SSH scans.',l:[]},
- {a:'fabric',t:'What-The-Fabric',m:'Live · Solo',d:'Care labels and fabric blends, decoded.',l:[['Try it','https://what-the-fabric.vercel.app'],['Case study','project-what-the-fabric.html']]},
- {a:'rsfc',t:'RSFC League',m:'Live, weekly · Next.js · Upstash Redis',d:'Verifiable seeded team draw and a Pick 7 league.',l:[['Open','https://s3v-xi.vercel.app'],['Code','https://github.com/snj3vpaul/s3v-xi']]},
- {a:'cant',t:'Canterbury Cricket Club',m:'Live, maintained · React · Vercel',d:'Club website with access control and a secure SDLC.',l:[['Visit','https://canterburycricketclub.com'],['Case study','project-canterbury-cricket-club.html']]},
- {a:'journey',t:'The Journey',m:'Ongoing',d:'A life told as routes on a 3D globe.',l:[]}
+ {t:'ForkCast',m:'Web app · Live · Next.js 15 · TypeScript',d:'Paste a written decision, get a flowchart back, with unstated paths, assumptions and the open question flagged.',l:[['Try it','https://forkcast-rose.vercel.app'],['Code','https://github.com/snj3vpaul/ForkCast'],['Case study','project-forkcast.html']]},
+ {t:'Crypto Lab Chip',m:'Private tool · Rust · Actix Web',d:'One toolkit for certification chores: Excel to PDF with links intact, firmware teardown, TLS and SSH scans.',l:[]},
+ {t:'What-The-Fabric',m:'Web app · Live · Solo',d:'Explains fabric names, blends and care labels in plain words.',l:[['Try it','https://what-the-fabric.vercel.app'],['Case study','project-what-the-fabric.html']]}
 ];
-const tr=x=>x.map(p=>`<li><div class="bd"><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p>${p.l.length?`<div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div>`:''}</div></li>`).join('');
-$('#tl1').innerHTML=tr(tl1);
+const tl2=[
+ {t:'RSFC League',m:'Live, weekly · Next.js · Upstash Redis',d:'RSFC’s in-house soccer league: a verifiable seeded draw picks the teams, and members play Pick 7, an FPL-style game.',l:[['Open','https://s3v-xi.vercel.app'],['Code','https://github.com/snj3vpaul/s3v-xi']]},
+ {t:'Canterbury Cricket Club',m:'Live, maintained · React · Vercel',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',l:[['Visit','https://canterburycricketclub.com'],['Case study','project-canterbury-cricket-club.html']]},
+ {t:'The Journey',m:'Ongoing',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',l:[]}
+];
+const tr=(x,f)=>x.map(p=>f?`<li><div class="bd"><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></div></li>`:`<li><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></li>`).join('');
+$('#tl1').innerHTML=tr(tl1,1);$('#tl2').innerHTML=tr(tl2);
 
 /* hex scramble on section labels */
 const HX='0123456789ABCDEF';
@@ -712,13 +736,13 @@ if(reduce)trace('aes');else{const tvx=tv.textContent;trace('aes');runId++;pk.sty
 if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},3800)}
 /* ---- Evidence package loop ---- */
 const LOOP=[
- {s:'Assertions',t:'Map every assertion',p:'Every applicable ISO/IEC 24759 assertion, mapped to its evidence.',out:'An assertion map: each AS tied to a source, an owner and a document section.',ref:'ISO/IEC 24759 · SP 800-140'},
- {s:'FSM',t:'Finite state model',p:'Every state and transition, from power-on to error, checked against code.',out:'The FSM diagram with its state and transition tables.',ref:'ISO/IEC 19790 · ISO/IEC 24759'},
- {s:'Entropy',t:'Entropy assessment',p:'Noise-source data, SP 800-90B tests, entropy justification.',out:'The SP 800-90B entropy assessment and its supporting data.',ref:'NIST SP 800-90B'},
- {s:'VE document',t:'Vendor Evidence document',p:'Evidence for every VE requirement, verifiable without me in the room.',out:'The Vendor Evidence document, covering all applicable assertions.',ref:'ISO/IEC 24759 VE requirements'},
- {s:'Security Policy',t:'Security Policy',p:'The public document NIST posts with the certificate.',out:'The Security Policy.',ref:'NIST SP 800-140B'},
- {s:'Lab review',t:'Accredited lab review',p:'The lab checks TE requirements and returns comments.',out:'Answers to every lab comment.',ref:'ISO/IEC 24759 TE requirements'},
- {s:'Revise',t:'Revise and go again',p:'Each comment traced to its assertion, fixed, resubmitted.',out:'An updated package for the next round.',ref:'Back to the assertion map'}
+ {s:'Assertions',t:'Map every assertion',p:'Start from ISO/IEC 24759: every assertion (AS) that applies to this module, with its vendor evidence (VE) requirements, plus the NIST SP 800-140 series supplements.',out:'An assertion map: each AS tied to a source, an owner and a document section.',ref:'ISO/IEC 24759 · SP 800-140'},
+ {s:'FSM',t:'Finite state model',p:'Every state the module can be in, from power-on and self-tests through approved and non-approved services to the error state, and every transition between them, checked against the code.',out:'The FSM diagram with its state and transition tables.',ref:'ISO/IEC 19790 · ISO/IEC 24759'},
+ {s:'Entropy',t:'Entropy assessment',p:'Collect raw data from the noise source, including memory latency measurements, run the SP 800-90B statistical and restart tests, and write up the entropy justification for the module.',out:'The SP 800-90B entropy assessment and its supporting data.',ref:'NIST SP 800-90B'},
+ {s:'VE document',t:'Vendor Evidence document',p:'Answers each VE requirement with evidence: design detail, source references, self-test behaviour and the FSM, so the lab can verify every assertion without me in the room.',out:'The Vendor Evidence document, covering all applicable assertions.',ref:'ISO/IEC 24759 VE requirements'},
+ {s:'Security Policy',t:'Security Policy',p:'The public document NIST posts with the certificate: the boundary, services, roles, keys and self-tests, written to the required structure.',out:'The Security Policy.',ref:'NIST SP 800-140B'},
+ {s:'Lab review',t:'Accredited lab review',p:'The lab checks the package against its tester evidence (TE) requirements and comes back with comments, assertion by assertion.',out:'Answers to every lab comment.',ref:'ISO/IEC 24759 TE requirements'},
+ {s:'Revise',t:'Revise and go again',p:'Each comment traces back to an assertion. I fix the map, the FSM, the VE document or the Security Policy, and the package goes round again.',out:'An updated package for the next round.',ref:'Back to the assertion map'}
 ];
 const LS=document.getElementById('loopsvg'),LN=LOOP.length,LV=document.getElementById('loopsvgv');
 const DSC=['Every applicable AS|mapped to evidence.','States and transitions,|checked against code.','Noise data, incl. memory|latency; 90B tests.','Evidence for each|VE requirement.','The public document|posted with the cert.','Lab checks TE, then|comments come back.'];
@@ -796,12 +820,9 @@ if(!reduce){const loopEl=document.getElementById('loop'),wide=matchMedia('(min-w
 const dg={
  fork:`<rect class="bx" x="14" y="66" width="76" height="48"/><text x="52" y="87">Decision</text><text x="52" y="101">text</text><path class="ln" d="M90 90h34"/><rect class="bx" x="135" y="77" width="44" height="26" transform="rotate(45 157 90)"/><text x="157" y="94">Parse</text><path class="ln" d="M186 90c18 0 18-46 40-46M186 90h40M186 90c18 0 18 46 40 46"/><rect class="ac" x="228" y="30" width="80" height="28" rx="3"/><text class="on" x="268" y="48">Flowchart</text><rect class="bx" x="228" y="76" width="80" height="28" rx="3"/><text x="268" y="94">Assumptions</text><rect class="bx ds" x="226" y="122" width="88" height="28" rx="3"/><text x="270" y="140">Open question</text>`,
  chip:`<rect class="ac" x="120" y="70" width="80" height="40" rx="3"/><text class="on" x="160" y="88">Actix Web</text><text class="on xs" x="160" y="101">Rust</text><path class="ln" d="M120 80H96V36H74M120 90H74M120 100H96v44H74"/><rect class="bx" x="10" y="22" width="64" height="28" rx="3"/><text x="42" y="40">Excel→PDF</text><rect class="bx" x="10" y="76" width="64" height="28" rx="3"/><text x="42" y="94">Firmware</text><rect class="bx" x="10" y="130" width="64" height="28" rx="3"/><text x="42" y="148">TLS · SSH</text><path class="ln" d="M200 90h34"/><rect class="bx ds" x="238" y="70" width="72" height="40" rx="3"/><text x="274" y="88">Evidence,</text><text x="274" y="101">checked</text>`,
- rsfc:`<rect class="bx" x="14" y="66" width="76" height="48" rx="3"/><text x="52" y="94">Members</text><path class="ln" d="M90 90h30"/><rect class="bx" x="124" y="66" width="76" height="48" rx="3"/><text x="162" y="87">Seeded</text><text x="162" y="101">draw</text><path class="ln" d="M200 90c16 0 16-30 30-30M200 90c16 0 16 30 30 30"/><rect class="ac" x="232" y="46" width="76" height="28" rx="3"/><text class="on" x="270" y="64">Teams</text><rect class="ac" x="232" y="106" width="76" height="28" rx="3"/><text class="on" x="270" y="124">Pick 7</text>`,
- cant:`<rect class="bx" x="10" y="22" width="64" height="28" rx="3"/><text x="42" y="40">Public</text><rect class="bx" x="10" y="76" width="64" height="28" rx="3"/><text x="42" y="94">Members</text><rect class="bx" x="10" y="130" width="64" height="28" rx="3"/><text x="42" y="148">Admins</text><path class="ln" d="M74 36H96V80H120M74 90H120M74 144H96V100H120"/><rect class="ac" x="120" y="70" width="80" height="40" rx="3"/><text class="on" x="160" y="88">Access</text><text class="on" x="160" y="101">control</text><path class="ln" d="M200 90h34"/><rect class="bx" x="238" y="66" width="72" height="48" rx="3"/><text x="274" y="87">Club site</text><text class="sm" x="274" y="102">secure SDLC</text>`,
- journey:`<rect class="bx" x="14" y="72" width="70" height="36" rx="3"/><text x="49" y="94">Places</text><path class="ln" d="M84 90h28"/><rect class="bx ds" x="116" y="72" width="76" height="36" rx="3"/><text x="154" y="94">Routes</text><path class="ln" d="M192 90h28"/><circle class="ac" cx="262" cy="90" r="38"/><text class="on" x="262" y="94">3D globe</text>`,
  fabric:`<rect class="bx" x="14" y="62" width="84" height="56" rx="3"/><text x="56" y="85">Care label</text><text class="sm" x="56" y="101">60% cotton</text><path class="ln" d="M98 90h30"/><rect class="bx" x="132" y="70" width="64" height="40" rx="3"/><text x="164" y="94">Decode</text><path class="ln" d="M196 90c16 0 16-46 34-46M196 90h34M196 90c16 0 16 46 34 46"/><rect class="ac" x="232" y="30" width="80" height="28" rx="3"/><text class="on" x="272" y="48">Fabric name</text><rect class="ac" x="232" y="76" width="80" height="28" rx="3"/><text class="on" x="272" y="94">Composition</text><rect class="ac" x="232" y="122" width="80" height="28" rx="3"/><text class="on" x="272" y="140">Care advice</text>`
 };
-document.querySelectorAll('#tl1 li').forEach((li,k)=>{const a=tl1[k].a;li.insertAdjacentHTML('afterbegin',`<span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[a]}</g></svg></span>`)});
+document.querySelectorAll('#tl1 li').forEach((li,k)=>{const a=['fork','chip','fabric'][k];li.insertAdjacentHTML('afterbegin',`<span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[a]}</g></svg></span>`)});
 if(!RM&&'IntersectionObserver' in window){document.documentElement.classList.add('mo');
 const draw=(svg,sel,base,step,dur)=>{svg&&svg.querySelectorAll(sel).forEach((p,k)=>{if(p.classList.contains('ret'))return;p.setAttribute('pathLength','1');p.classList.add('mo-draw');p.style.setProperty('--t',(base+k*step)+'s');p.style.setProperty('--d',dur+'s');
  p.addEventListener('animationend',()=>{p.classList.remove('mo-draw');p.removeAttribute('pathLength');p.style.removeProperty('--t');p.style.removeProperty('--d')},{once:true})})};
