@@ -25,7 +25,7 @@
 @font-face{font-family:"Chakra Petch";font-weight:400;font-display:swap;src:url(fonts/chakra-petch-latin-400-normal.woff2) format("woff2")}
 :root{
   --ink:#1C1C1E;--ink2:#2A2A2D;--mute:#A1A1A8;--bone:#F2F2F0;--ice:#9DC3E6;--deep:#36678F;
-  --rule:rgba(242,242,240,.12);--rule2:rgba(242,242,240,.22);
+  --rule:rgba(242,242,240,.12);--forest:#1C1C1E;--pine:#2A2A2D;--sage:#A1A1A8;--sage-d:#5E5E66;--orange:#9DC3E6;--orange-d:#36678F;--hair:color-mix(in srgb,var(--sage) 24%,transparent);--snap:cubic-bezier(.7,0,.2,1);--land:cubic-bezier(.2,.9,.25,1.25);--rule2:rgba(242,242,240,.22);
   --disp:"Chakra Petch",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
   --rail:220px;--gut:clamp(20px,4vw,56px);--max:1360px;
 }
@@ -105,44 +105,12 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 /* §1 cover */
 .cover{padding-top:clamp(96px,10vw,124px)}
 .cover .docline{display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:18px;border-bottom:1px solid var(--rule2);margin-bottom:clamp(28px,4vw,44px)}
-.cover h1{font-size:clamp(44px,6.6vw,96px);line-height:.98;max-width:12.5ch;text-wrap:balance}
-.cover .lede{text-wrap:pretty;margin-top:24px;font-size:clamp(18px,1.5vw,20px);color:var(--mute);max-width:60ch}
+.cover h1{font-size:clamp(44px,4.9vw,76px);line-height:1;max-width:13ch;text-wrap:balance}
+.cover .lede{text-wrap:pretty;margin-top:0;font-size:clamp(18px,1.5vw,20px);color:var(--mute);max-width:60ch}
 .cover .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 
-/* Fig. 1 trace */
-.fig{margin-top:clamp(44px,5vw,60px)}
-.fig .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.trace{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(250px,1.5fr);position:relative}
-.trace li{position:relative;padding:18px 14px 0 0}
-.trace li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule2)}
-.trace li::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ice);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
-.trace li.lit::after{transform:none}
-.trace .nd{position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:var(--ink);border:1.5px solid var(--mute);transition:all .3s}
-.trace li.lit .nd{border-color:var(--ice);background:var(--ice);box-shadow:0 0 0 5px rgba(157,195,230,.15)}
-.trace b{display:block;font:400 18px/1.2 var(--disp)}
-.trace small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:4px}
-.trace li:last-child{padding-right:0}
-.trace li:last-child::after,.trace li:last-child::before{display:none}
-.certcard{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:-6px;padding:16px 18px 18px;border:1px solid var(--rule2);border-radius:4px;text-decoration:none;background:var(--ink2);position:relative;overflow:hidden;transition:border-color .3s}
-.certcard .num{font:300 36px/1 var(--disp);font-variant-numeric:tabular-nums}
-.certcard .t{font-size:14px;line-height:1.4;color:var(--mute)}
-.certcard .v{display:inline-flex;gap:6px;align-items:center;font:500 13px/1 var(--body);color:var(--ice);margin-top:2px}
-.stamp{position:absolute;right:14px;top:16px;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--ice);border:1.5px solid var(--ice);padding:5px 7px;border-radius:2px;transform:rotate(-8deg) scale(1.8);opacity:0}
-.trace li:last-child.lit .certcard{border-color:var(--ice)}
-.trace li:last-child.lit .stamp{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) forwards}
-@keyframes stamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
-@media (max-width:860px){
-  .trace{grid-template-columns:minmax(0,1fr)}
-  .trace li{padding:0 0 22px 26px}
-  .trace li::before{left:0;right:auto;top:0;bottom:0;width:1px;height:auto}
-  .trace li::after{left:0;right:auto;top:0;bottom:0;width:1px;height:auto;transform:scaleY(0);transform-origin:top}
-  .trace .nd{left:-5px;top:3px}
-  .trace li:last-child{padding-left:26px}
-  .certcard{margin-top:10px}
-}
-
 /* cover table: the validation summary */
-.summary{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.summary{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
 .summary div{padding:22px 18px 22px 0;border-right:1px solid var(--rule)}
 .summary div+div{padding-left:18px}
 .summary div:last-child{border-right:0}
@@ -150,6 +118,11 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .summary b em{font-style:normal;color:var(--ice)}
 .summary span{display:block;margin-top:8px;color:var(--mute);font-size:14px;line-height:1.4}
 @media (max-width:760px){.summary{grid-template-columns:1fr 1fr}.summary div:nth-child(2){border-right:0}.summary div:nth-child(3){padding-left:0}.summary div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px clamp(32px,4vw,56px);align-items:start}
+.cgrid .lede{margin-top:24px}
+.cgrid .fig{margin-top:4px}
+.loop .sh h2{max-width:24ch}
+@media (max-width:1180px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid .fig{max-width:560px}.cover h1{font-size:clamp(44px,7vw,80px)}}
 
 /* §2 boundary: the one big diagram */
 .bnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:0;align-items:center}
@@ -212,38 +185,112 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .check b{color:var(--ice);font-weight:500}
 @media (max-width:860px){.rec li{grid-template-columns:minmax(0,1fr)}.rec .st{grid-row:2;display:flex;flex-wrap:wrap;align-items:center}}
 
-/* §4 finite state model */
-.fsm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.fsm svg{width:100%;height:auto;display:block;max-width:600px;margin:0 auto}
-.fsm .arc{fill:none;stroke:var(--rule2);stroke-width:1.5}
-.fsm .arc.on{stroke:var(--ice)}
-.fsm .st circle{fill:var(--ink);stroke:var(--mute);stroke-width:1.5;transition:all .25s}
-.fsm .st text{fill:var(--bone);font:400 15px var(--body);text-anchor:middle;pointer-events:none}
-.fsm .st text.n{font:500 11px var(--mono);fill:var(--mute)}
-.fsm .st{cursor:pointer;outline:none}
-.fsm .st:hover circle,.fsm .st:focus-visible circle{stroke:var(--ice)}
-.fsm .st.cur circle{fill:var(--deep);stroke:var(--ice);stroke-width:2}
-.fsm .st.cur text.n{fill:var(--ice)}
-.fsm .acc circle{fill:none;stroke:var(--rule2);stroke-dasharray:4 5}
-.fsm .acc text{fill:var(--mute);font:400 15px var(--body);text-anchor:middle}
-.fsm .acc.on circle{stroke:var(--ice);stroke-dasharray:none;fill:rgba(54,103,143,.18)}
-.fsm .acc.on text{fill:var(--bone)}
-.fsm .exit{stroke:var(--rule2);stroke-width:1.5;stroke-dasharray:4 5;fill:none}
-.fsm .exit.on{stroke:var(--ice);stroke-dasharray:none}
-.fsm .tok{fill:var(--ice)}
-.panel{border-top:1px solid var(--rule2);padding-top:22px;min-height:340px}
-.panel .ix{font:500 13px/1 var(--mono);color:var(--ice)}
-.panel h3{font-size:clamp(26px,2.6vw,34px);font-weight:300;margin:10px 0 14px}
-.panel p{color:var(--mute)}
-.panel dl{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px;border-top:1px solid var(--rule);padding-top:18px}
-.panel dt{color:var(--mute)}
-.ctrl{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;align-items:center}
-.ctrl button{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 var(--body);color:var(--bone);background:none;border:1px solid var(--rule2);padding:12px 16px;border-radius:3px;cursor:pointer}
-.ctrl button:hover{border-color:var(--ice);color:var(--ice)}
-.ctrl button.pri{background:var(--ice);color:var(--ink);border-color:var(--ice)}
-.ctrl button.pri:hover{background:var(--bone);border-color:var(--bone);color:var(--ink)}
-.ctrl small{color:var(--mute);font-size:13.5px}
-@media (max-width:900px){.fsm{grid-template-columns:minmax(0,1fr)}.panel{min-height:0}}
+/* ---- ported from the live site: Fig. 1 graph, evidence loop, tool flowcharts ---- */
+.fig{margin:0;border:1px solid var(--hair);border-radius:6px;background:color-mix(in srgb,var(--pine) 60%,transparent);padding:20px 20px 14px}
+.fig svg{display:block;width:100%;height:auto;max-height:470px}
+.fig .scr{overflow-x:auto}
+.swipe{display:none;font:500 12px "JetBrains Mono",monospace;color:var(--sage);margin:0 0 6px}
+.fig text{font-family:"IBM Plex Sans",sans-serif;font-size:12.5px;fill:var(--bone);text-anchor:middle;paint-order:stroke;stroke:var(--pine);stroke-width:4px}
+.fig .rowl{font:500 11px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:start;stroke:none}
+.fig .rowl tspan{fill:var(--orange)}
+.fig .rule{stroke:var(--hair)}
+.fig .e{fill:none;stroke:var(--sage);stroke-opacity:.35;stroke-width:1;transition:stroke .3s,stroke-opacity .3s}
+.fig .e.lit{stroke:var(--orange);stroke-opacity:1;stroke-width:1.5}
+.fig .n{cursor:pointer;outline:none}
+.fig .n .m{fill:var(--forest);stroke:var(--sage);transition:fill .3s,stroke .3s}
+.fig .n.lit .m{fill:var(--orange);stroke:var(--orange)}
+.fig .n.sel .m{fill:var(--bone);stroke:var(--orange);stroke-width:2}
+.fig .n:focus-visible .m{stroke:var(--bone);stroke-width:2}
+.fig .n.cert .m{stroke:var(--orange)}
+.fig .hit{fill:transparent}
+.fig figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px solid var(--hair);padding-top:12px;margin-top:6px}
+.fig figcaption .k{font:500 12px "JetBrains Mono",monospace;color:var(--orange);white-space:nowrap}
+.fig figcaption .v{color:var(--bone);font-size:15px}
+.proj .art svg{width:100%;height:100%;display:block}
+.dg text{font:11px "IBM Plex Sans",sans-serif;fill:var(--bone);text-anchor:middle}
+.dg .bx{fill:none;stroke:var(--sage);stroke-opacity:.7}
+.dg .ac{fill:var(--orange);stroke:var(--orange)}
+.dg .on{fill:var(--forest);font-weight:600}
+.dg .ds{stroke-dasharray:3 3}
+.dg .ln{fill:none;stroke:var(--orange);stroke-width:1.3}
+.dg .sm{font-size:9.5px;fill:var(--sage)}
+.dg .xs{font-size:9.5px}
+.loop .tier{color:var(--sage);margin:0 0 8px}
+.loop h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;max-width:34ch}
+.loop-fig{margin:30px 0 10px}
+.loop :is(.loop-fig,.loop-figv) svg{display:block;width:100%;height:auto;overflow:visible}
+.loop :is(.loop-fig,.loop-figv) text{font-family:"IBM Plex Sans",sans-serif;font-size:15px;fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) .slb{fill:var(--sage);text-anchor:middle;transition:fill .3s}
+.loop :is(.loop-fig,.loop-figv) .slb.on{fill:var(--bone);font-weight:600}
+.loop :is(.loop-fig,.loop-figv) .seg{fill:none;stroke:var(--sage);stroke-opacity:.45;stroke-width:1.5;transition:stroke .3s,stroke-opacity .3s}
+.loop :is(.loop-fig,.loop-figv) .seg.on{stroke:var(--orange);stroke-opacity:1;stroke-width:2.5}
+.loop :is(.loop-fig,.loop-figv) .ret{stroke-dasharray:5 5}
+.loop :is(.loop-fig,.loop-figv) .rlab{font:500 12px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:middle;letter-spacing:.08em}
+.loop :is(.loop-fig,.loop-figv) .rlab.on{fill:var(--orange)}
+.loop :is(.loop-fig,.loop-figv) .st,.loop :is(.loop-fig,.loop-figv) .slb{cursor:pointer;outline:none}
+.loop :is(.loop-fig,.loop-figv) .st rect{fill:var(--pine);stroke:var(--sage);stroke-opacity:.6;transition:fill .3s,stroke .3s}
+.loop :is(.loop-fig,.loop-figv) .st text{font:500 14px "JetBrains Mono",monospace;fill:var(--bone);text-anchor:middle}
+.loop :is(.loop-fig,.loop-figv) .st.on rect{fill:var(--orange);stroke:var(--orange)}
+.loop :is(.loop-fig,.loop-figv) .st.on text{fill:var(--ink)}
+.loop :is(.loop-fig,.loop-figv) .st:focus-visible rect{stroke:var(--bone);stroke-width:2}
+.loop :is(.loop-fig,.loop-figv) .spoke{fill:none;stroke:var(--sage);stroke-opacity:.6;stroke-dasharray:3 4}
+.loop :is(.loop-fig,.loop-figv) .spl{font-size:13px}
+.loop :is(.loop-fig,.loop-figv) .ttl{font-size:21px;font-weight:500;text-anchor:middle;letter-spacing:-.02em;cursor:pointer}
+.loop :is(.loop-fig,.loop-figv) .ttl.on{fill:var(--orange)}
+.loop :is(.loop-fig,.loop-figv) .dsc{font-size:13.5px;fill:var(--sage);text-anchor:middle}
+.loop :is(.loop-fig,.loop-figv) .num{font:500 12px "JetBrains Mono",monospace;fill:var(--orange);text-anchor:middle}
+.loop :is(.loop-fig,.loop-figv) .inp{font-size:14px;fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) .inh{font-size:13px;font-weight:600;fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) .fan{fill:none;stroke:var(--sage);stroke-opacity:.45}
+.loop :is(.loop-fig,.loop-figv) .main{fill:none;stroke:var(--orange);stroke-width:1.5}
+.loop :is(.loop-fig,.loop-figv) .ico rect{fill:var(--bone)}
+.loop :is(.loop-fig,.loop-figv) .st.on .ico rect{fill:var(--ink)}
+.loop :is(.loop-fig,.loop-figv) .end rect.b{fill:none;stroke:var(--orange);stroke-width:1.5}
+.loop :is(.loop-fig,.loop-figv) .end .ico rect{fill:var(--orange)}
+.loop-bd{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:start;border-top:1px solid var(--hair);padding-top:24px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 20px;padding:0;list-style:none}
+.steps button{font:500 12px "JetBrains Mono",monospace;color:var(--sage);background:none;border:1px solid var(--hair);border-radius:999px;padding:0 12px;height:34px;cursor:pointer}
+.steps button[aria-pressed=true]{color:var(--ink);background:var(--orange);border-color:var(--orange)}
+.detail .k{font:500 12px "JetBrains Mono",monospace;color:var(--orange)}
+.detail h4{font-size:24px;letter-spacing:-.02em;margin:8px 0 10px}
+.detail p{margin:0;color:var(--sage);font-size:16px}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--hair);font-size:15px}
+.detail dt{font:500 12px "JetBrains Mono",monospace;color:var(--sage);padding-top:3px;white-space:nowrap}
+.detail dd{margin:0}
+.loop-ctl{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.loop-ctl button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 14px "IBM Plex Sans",sans-serif;border:1px solid color-mix(in srgb,var(--orange) 55%,transparent);border-radius:4px;background:none;color:var(--bone);cursor:pointer}
+.loop-ctl button::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent var(--orange)}
+.loop-ctl button[aria-pressed="true"]::before{width:8px;height:10px;border:0;border-left:3px solid var(--orange);border-right:3px solid var(--orange)}
+.loop-ctl button:hover{border-color:var(--orange)}
+.loop-ctl .mono{color:var(--sage);font-size:12px}
+.hands{margin:0;color:var(--bone);font-size:15px;line-height:1.7}
+.hands span{display:block;font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+@media(max-width:960px){.loop-bd{grid-template-columns:1fr}}
+.loop-figv{display:none}
+@media(max-width:880px){.loop-fig{display:none}.loop-figv{display:block;max-width:420px;margin:22px 0 8px}.loop-figv svg{display:block;width:100%;height:auto}}
+.hands span{margin-bottom:10px}
+.hands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hands li{font-size:14px;line-height:1;padding:9px 11px;border:1px solid var(--hair);border-radius:3px;color:var(--bone);background:color-mix(in srgb,var(--pine) 50%,transparent)}
+.mo .mo-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.mo .in .mo-draw,.mo .mo-draw.in{animation:mo-draw var(--d,.7s) linear forwards;animation-delay:var(--t,0s)}
+@keyframes mo-draw{to{stroke-dashoffset:0}}
+.fig .pk{fill:var(--bone);stroke:var(--orange);stroke-width:2;pointer-events:none;transition:opacity .25s}
+.fig .n.hit .m{animation:mo-hit .5s var(--land)}
+@keyframes mo-hit{from{transform:scale(2.1)}to{transform:none}}
+.fig .n .m{transform-box:fill-box;transform-origin:center}
+.fig .ring{fill:none;stroke:var(--orange);stroke-width:1.5;transform-box:fill-box;transform-origin:center;pointer-events:none;animation:mo-ring 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes mo-ring{from{transform:scale(1);opacity:1}to{transform:scale(5.5);opacity:0}}
+.loop.pinned>.stage{position:sticky;background:var(--forest);z-index:1}
+.loop .track{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:square}
+.loop .pkt{fill:var(--bone);stroke:var(--orange);stroke-width:2}
+.loop .end>*{transform-box:fill-box;transform-origin:center}
+.loop .end.stamped>*{animation:mo-stamp .55s var(--land) both}
+.loop .end.stamped rect.b{fill:color-mix(in srgb,var(--orange) 18%,transparent)}
+@keyframes mo-stamp{from{transform:scale(1.5);opacity:.2}to{transform:none;opacity:1}}
+.loop:not(.pinned) .track,.loop:not(.pinned) .pkt{display:none}
+.fig,.loop,.steps button{border-radius:0}
+@media(max-width:600px){#loopsvgv .dsc,#loopsvgv .inh,#loopsvgv .num,#loopsvgv .rlab{font-size:15.5px}.fig .rowl{font-size:12.5px}.dg text,.dg .sm,.dg .xs{font-size:11.5px}
+ .swipe{display:block}.fig .scr svg{width:460px;max-width:none;max-height:none}.fig{padding:12px 8px 12px}}
 
 /* §5 operator */
 .op{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
@@ -293,6 +340,18 @@ a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:transl
 .tier{margin:40px 0 0;padding-bottom:12px}
 @media (max-width:860px){.tools li{grid-template-columns:minmax(0,1fr)}.tools .links{justify-content:flex-start}}
 
+.tools.flag li{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 36px;align-items:center}
+.tools .art{display:block;background:var(--pine);border:1px solid var(--hair);padding:6px}
+.tools .art svg{display:block;width:100%;height:auto}
+.tools .bd{display:grid;gap:8px}
+.tools .bd .links{justify-content:flex-start;margin-top:4px}
+@media (max-width:760px){.tools.flag li{grid-template-columns:minmax(0,1fr)}}
+/* the evidence loop sits in the document column */
+.loop{margin:0;padding:0;background:none}
+.loop .loop-hd{margin-bottom:12px}
+.loop-fig{margin:20px 0 10px}
+.loop-bd{margin-top:8px}
+.detail h4{font:300 clamp(24px,2.4vw,30px)/1.15 var(--disp)}
 /* §8 contact */
 .contact .big{display:inline-block;font:300 clamp(28px,5.6vw,78px)/1.05 var(--disp);letter-spacing:-.02em;text-decoration:none;word-break:break-word;border-bottom:2px solid var(--deep);padding-bottom:6px;transition:color .2s,border-color .2s}
 .contact .big:hover{color:var(--ice);border-color:var(--ice)}
@@ -303,7 +362,6 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
-  .stamp{opacity:1;transform:rotate(-8deg)}
 }
 </style>
 </head>
@@ -324,7 +382,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
     <li><a href="#top"><span>§1</span>General</a></li>
     <li><a href="#boundary"><span>§2</span>Boundary</a></li>
     <li><a href="#records"><span>§3</span>Validation records</a></li>
-    <li><a href="#fsm"><span>§4</span>Finite state model</a></li>
+    <li><a href="#fsm"><span>§4</span>Method</a></li>
     <li><a href="#operator"><span>§5</span>Operator</a></li>
     <li><a href="#field"><span>§6</span>Other services</a></li>
     <li><a href="#tools"><span>§7</span>Tools</a></li>
@@ -345,6 +403,8 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
     <span class="lbl">FIPS 140-3 · ISO/IEC 19790 · SP 800-140</span>
     <span class="lbl">Ottawa · Dec 2026</span>
   </div>
+  <div class="cgrid">
+  <div>
   <h1>I help security products <span class="vt">prove</span> what they claim.</h1>
   <p class="lede">Compliance analyst at Fortinet. I turn FIPS 140-3 and Common Criteria requirements into questions engineers can answer, and their answers into evidence a lab can certify. This page is written the way I write those documents.</p>
   <div class="acts">
@@ -352,23 +412,12 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
     <a class="btn" href="#records">Read the records <i class="ic down" aria-hidden="true"></i></a>
     <a class="btn" href="cv.pdf">Résumé <i class="ic down" aria-hidden="true"></i></a>
   </div>
-
-  <figure class="fig" aria-label="Figure 1: from algorithm to certificate">
-    <figcaption class="cap"><span class="lbl">Fig. 1 · Trace</span><span class="lbl">Algorithm → certificate</span></figcaption>
-    <ol class="trace" id="trace">
-      <li><span class="nd"></span><b>Algorithms</b><small>What the module claims to do</small></li>
-      <li><span class="nd"></span><b>AES-GCM</b><small>One approved service</small></li>
-      <li><span class="nd"></span><b>ACVP</b><small>Algorithm tested</small></li>
-      <li><span class="nd"></span><b>Test report</b><small>Lab examines the evidence</small></li>
-      <li><span class="nd"></span>
-        <a class="certcard" href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493">
-          <span class="num">#5493</span><span class="t">NIST CMVP certificate · FortiClient Crypto Module v1.0</span><span class="v">Verify on NIST <i class="ic out" aria-hidden="true"></i></span>
-          <span class="stamp" aria-hidden="true">VALIDATED</span>
-        </a>
-      </li>
-    </ol>
+  </div>
+  <figure class="fig" aria-labelledby="figcap">
+    <p class="swipe">Swipe to see the whole graph</p><div class="scr"><svg viewBox="-6 0 472 572" id="net" role="group" aria-label="Traceability graph. Use arrow keys to move between nodes; each one traces its chain."></svg></div>
+    <figcaption id="figcap"><span class="k">Fig. 1 · Trace</span><span class="v" id="tracev" aria-live="polite">Algorithms → AES-GCM → ACVP → Test report → CMVP certificate</span></figcaption>
   </figure>
-
+  </div>
   <div class="summary" role="list" aria-label="Validation summary">
     <div role="listitem"><b><em>2</em></b><span>CMVP certificates on the NIST list</span></div>
     <div role="listitem"><b>2</b><span>FortiProxy modules in CMVP review</span></div>
@@ -435,25 +484,17 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   <p class="check"><span>cmvp.check</span><b>2 of 2</b><span>certificates found on the NIST CMVP list</span></p>
 </section>
 
-<!-- §4 FSM -->
-<section class="sec" id="fsm" data-sec="§4 Finite state model">
-  <div class="sh">
-    <span class="no" data-hex aria-hidden="true">§4</span>
-    <h2>Every assertion answered, then round again until the lab agrees.</h2>
-  </div>
-  <div class="fsm">
-    <svg id="fsmsvg" viewBox="0 0 600 600" role="group" aria-label="State diagram of the evidence loop. Select a state."></svg>
-    <div class="panel" aria-live="polite">
-      <span class="ix" id="pix">State 01 of 07</span>
-      <h3 id="pt">Map every assertion</h3>
-      <p id="pp"></p>
-      <dl><dt>Output</dt><dd id="po"></dd><dt>Reference</dt><dd id="pr" class="mono" style="font-size:13.5px"></dd></dl>
-      <div class="ctrl">
-        <button class="pri" id="play" type="button">Play the loop</button>
-        <button id="next" type="button">Next state <i class="ic right" aria-hidden="true"></i></button>
-        <small>Or select a state, or use the arrow keys.</small>
-      </div>
-    </div>
+<!-- §4 method: the evidence loop -->
+<section class="sec" id="fsm" data-sec="§4 Method">
+  <div class="loop" id="loop">
+   <div class="sh loop-hd"><span class="no" data-hex aria-hidden="true">§4</span><h2>Every assertion answered, then round again until the lab agrees.</h2></div>
+   <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Inputs feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
+   <div class="loop-figv"><svg viewBox="0 0 400 700" id="loopsvgv" role="group" aria-label="Evidence package loop. Six steps top to bottom; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
+   <div class="loop-bd">
+    <div><div class="detail" id="detail" aria-live="polite"></div>
+    <div class="loop-ctl"><button type="button" id="loopplay" aria-pressed="false">Play the loop</button><span class="mono">Or select any step, or use the arrow keys.</span></div></div>
+    <div class="hands"><span>Hands-on with</span><ul><li>Security Policy</li><li>Finite state model</li><li>Vendor Evidence document</li><li>ISO/IEC 24759 assertions</li><li>SP 800-90B entropy assessment</li><li>Memory latency data collection</li><li>Lab comment resolution</li></ul></div>
+   </div>
   </div>
 </section>
 
@@ -530,7 +571,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
     <span class="no" data-hex aria-hidden="true">§7</span>
     <h2>Tools I built for problems I kept running into.</h2>
   </div>
-  <ul class="tools" id="tl1"></ul>
+  <ul class="tools flag" id="tl1"></ul>
   <p class="lbl tier">Community and ongoing builds</p>
   <ul class="tools" id="tl2"></ul>
 </section>
@@ -581,8 +622,8 @@ const tl2=[
  {t:'Canterbury Cricket Club',m:'Live, maintained · React · Vercel',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',l:[['Visit','https://canterburycricketclub.com'],['Case study','project-canterbury-cricket-club.html']]},
  {t:'The Journey',m:'Ongoing',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',l:[]}
 ];
-const tr=x=>x.map(p=>`<li><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></li>`).join('');
-$('#tl1').innerHTML=tr(tl1);$('#tl2').innerHTML=tr(tl2);
+const tr=(x,f)=>x.map(p=>f?`<li><div class="bd"><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></div></li>`:`<li><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></li>`).join('');
+$('#tl1').innerHTML=tr(tl1,1);$('#tl2').innerHTML=tr(tl2);
 
 /* hex scramble on section labels */
 const HX='0123456789ABCDEF';
@@ -614,14 +655,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   io.unobserve(t)}),{threshold:0,rootMargin:'0px 0px -30% 0px'});
 document.querySelectorAll('[data-hex],#bnd,#fieldwrap').forEach(el=>io.observe(el));
 
-/* Fig. 1 trace: one pass, ends on the stamp */
-(function(){const li=[...document.querySelectorAll('#trace li')];
-  if(RM){li.forEach(l=>l.classList.add('lit'));return}
-  const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();
-    li.forEach((l,i)=>setTimeout(()=>l.classList.add('lit'),250+i*520))},{threshold:.6});
-  o.observe($('#trace'));
-})();
-
 /* §2 boundary sequence: inputs arrive, boundary draws, contents light, outputs leave */
 function runBoundary(){const b=$('#bnd');
   if(!RM){[...b.querySelectorAll('.in .ext')].forEach((e,i)=>e.style.transitionDelay=(i*.15)+'s');
@@ -632,59 +665,172 @@ function runBoundary(){const b=$('#bnd');
 /* size the dashed boundary to its box */
 const edge=$('#edge');const fitEdge=()=>{const r=edge.parentNode.getBoundingClientRect();edge.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const q=edge.firstElementChild;q.setAttribute('width',r.width-1.5);q.setAttribute('height',r.height-1.5)};
 fitEdge();addEventListener('resize',fitEdge);
-/* §4 finite state model */
+/* ---- ported from the live site ---- */
+{
+const NS='http://www.w3.org/2000/svg';
+const reduce=RM;
+/* ---- Fig. 1: the traceability graph, kept from the current site ---- */
+const ROWS=['Requirement','Algorithm','Test','Evidence','Validation'];
+const ry=r=>40+r*120;
+const N=[['req-self','Self-tests',0,140],['req-alg','Algorithms',0,235],['req-key','Key mgmt',0,330],['req-roles','Roles',0,430],
+ ['aes','AES-GCM',1,120],['sha','SHA-256',1,174],['hmac','HMAC',1,228],['rsa','RSA',1,282],['ecdsa','ECDSA',1,336],['drbg','DRBG',1,390],
+ ['acvp','ACVP',2,140],['kat','KAT',2,215],['cast','CAST',2,285],['pct','PCT',2,355],['optest','Op. tests',2,430],
+ ['report','Test report',3,220],['policy','Security Policy',3,380],['cert','CMVP certificate',4,300]];
+const E='req-alg>aes req-alg>sha req-alg>hmac req-alg>rsa req-alg>ecdsa req-alg>drbg req-self>aes req-self>sha req-self>hmac req-key>rsa req-key>ecdsa req-key>drbg req-roles>optest aes>acvp aes>kat aes>cast sha>acvp sha>kat sha>cast hmac>acvp hmac>kat rsa>acvp rsa>pct ecdsa>acvp ecdsa>pct drbg>acvp drbg>cast acvp>report kat>report cast>report pct>report optest>report optest>policy report>cert policy>cert'.split(' ').map(s=>s.split('>'));
+const byId=Object.fromEntries(N.map(n=>[n[0],{id:n[0],label:n[1],row:n[2],x:n[3]}]));
+const net=document.getElementById('net');
+let h=ROWS.map((r,i)=>`<line class="rule" x1="0" y1="${ry(i)}" x2="460" y2="${ry(i)}"/><text class="rowl" x="0" y="${ry(i)-10}"><tspan>0${i+1}</tspan> ${r}</text>`).join('');
+h+=E.map(([a,b])=>{const p=byId[a],q=byId[b],y1=ry(p.row)+24,y2=ry(q.row)-8,m=(y1+y2)/2;const d=a==='req-roles'?`M${p.x} ${y1}V${y2}`:`M${p.x} ${y1}C${p.x} ${m} ${q.x} ${m} ${q.x} ${y2}`;return `<path class="e" data-a="${a}" data-b="${b}" d="${d}"/>`}).join('');
+h+=N.map(([id,l,r,x],i)=>`<g class="n${id==='cert'?' cert':''}" data-id="${id}" role="button" tabindex="-1" aria-label="Trace ${l}" transform="translate(${x} ${ry(r)})"><rect class="hit" x="-26" y="-14" width="52" height="56"/><rect class="m" x="-4.5" y="-4.5" width="9" height="9"/><text y="${r===1&&i%2?37:21}" aria-hidden="true">${l}</text></g>`).join('');
+net.innerHTML=h;
+const nodes=[...net.querySelectorAll('.n')],edges=[...net.querySelectorAll('.e')];
+const kids=id=>E.filter(e=>e[0]===id).map(e=>e[1]),pars=id=>E.filter(e=>e[1]===id).map(e=>e[0]);
+const walk=(id,f,set=new Set())=>{f(id).forEach(k=>{if(!set.has(k)){set.add(k);walk(k,f,set)}});return set};
+const tv=document.getElementById('tracev');
+const trace=(id,user)=>{
+ const up=walk(id,pars),dn=walk(id,kids),on=new Set([id,...up,...dn]);
+ nodes.forEach(n=>{n.classList.toggle('lit',on.has(n.dataset.id));n.classList.toggle('sel',n.dataset.id===id)});
+ edges.forEach(e=>{const a=e.dataset.a,b=e.dataset.b;e.classList.toggle('lit',(on.has(a)&&on.has(b))&&((dn.has(b)&&(a===id||dn.has(a)))||(up.has(a)&&(b===id||up.has(b)))))});
+ let chain=[id],c=id;while(pars(c).length){c=pars(c).includes('req-alg')?'req-alg':pars(c)[0];chain.unshift(c)}c=id;while(kids(c).length){c=kids(c)[0];chain.push(c)}
+ tv.setAttribute('aria-live',user?'polite':'off');tv.textContent=chain.map(k=>byId[k].label).join(' → ');
+ if(!reduce)run(chain,user);
+};
+/* The packet: a trace is a path an auditor actually follows, so it is drawn being followed.
+   It walks the chain edge by edge, each node lands as it is reached, the certificate stamps last. */
+const pk=document.createElementNS(NS,'rect');pk.setAttribute('class','pk');pk.setAttribute('width','10');pk.setAttribute('height','10');pk.setAttribute('x','-5');pk.setAttribute('y','-5');
+let runId=0,firstRun=true;
+const nodeEl=id=>net.querySelector(`.n[data-id="${id}"]`);
+const land=id=>{const n=nodeEl(id);n.classList.remove('hit');void n.getBBox();n.classList.add('hit')};
+const stamp=()=>{const c=byId.cert,r=document.createElementNS(NS,'rect');r.setAttribute('class','ring');r.setAttribute('x',c.x-6);r.setAttribute('y',ry(c.row)-6);r.setAttribute('width','12');r.setAttribute('height','12');net.appendChild(r);r.addEventListener('animationend',()=>r.remove());
+ if(firstRun){firstRun=false;const a=document.querySelector('.proof a');a&&a.classList.add('ping')}};
+function run(chain,user){
+ const me=++runId,segs=[];for(let k=0;k<chain.length-1;k++){const e=net.querySelector(`.e[data-a="${chain[k]}"][data-b="${chain[k+1]}"]`);if(e)segs.push([e,chain[k+1]])}
+ if(!segs.length)return;net.appendChild(pk);pk.style.opacity=1;land(chain[0]);
+ let k=0,t0=performance.now();const v=.55;/* px per ms: about a second for the whole chain */
+ if(!user)tv.textContent=byId[chain[0]].label;
+ const step=now=>{if(me!==runId)return;const [e,to]=segs[k],L=e.getTotalLength(),d=Math.min(1,(now-t0)*v/L);
+  const q=1-Math.pow(1-d,2.2),pt=e.getPointAtLength(q*L);pk.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  if(d>=1){land(to);if(!user)tv.textContent=chain.slice(0,k+2).map(c=>byId[c].label).join(' → ');k++;t0=now;
+   if(k>=segs.length){pk.style.opacity=0;if(to==='cert')stamp();return}}
+  requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+}
+let idle=true;
+nodes.forEach(n=>{
+ n.addEventListener('pointerenter',()=>{idle=false;trace(n.dataset.id,true)});
+ n.addEventListener('click',()=>{idle=false;trace(n.dataset.id,true);n.focus()});
+ n.addEventListener('focus',()=>{idle=false;trace(n.dataset.id,true)});
+});
+nodes[0].tabIndex=0;
+net.addEventListener('keydown',ev=>{
+ const cur=document.activeElement.closest?.('.n');if(!cur)return;const me=byId[cur.dataset.id];
+ const same=N.filter(n=>n[2]===me.row),i=same.findIndex(n=>n[0]===me.id);let t=null;
+ if(ev.key==='ArrowRight')t=same[(i+1)%same.length][0];
+ if(ev.key==='ArrowLeft')t=same[(i-1+same.length)%same.length][0];
+ if(ev.key==='ArrowDown')t=kids(me.id)[0];
+ if(ev.key==='ArrowUp')t=pars(me.id)[0];
+ if(ev.key==='Enter'||ev.key===' '){trace(me.id,true);ev.preventDefault();return}
+ if(t){ev.preventDefault();nodes.forEach(n=>n.tabIndex=-1);const el=net.querySelector(`[data-id="${t}"]`);el.tabIndex=0;el.focus()}
+});
+if(reduce)trace('aes');else{const tvx=tv.textContent;trace('aes');runId++;pk.style.opacity=0;tv.textContent=tvx;setTimeout(()=>{if(idle)trace('aes')},1100)}
+if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},3800)}
+/* ---- Evidence package loop ---- */
 const LOOP=[
  {s:'Assertions',t:'Map every assertion',p:'Start from ISO/IEC 24759: every assertion (AS) that applies to this module, with its vendor evidence (VE) requirements, plus the NIST SP 800-140 series supplements.',out:'An assertion map: each AS tied to a source, an owner and a document section.',ref:'ISO/IEC 24759 · SP 800-140'},
  {s:'FSM',t:'Finite state model',p:'Every state the module can be in, from power-on and self-tests through approved and non-approved services to the error state, and every transition between them, checked against the code.',out:'The FSM diagram with its state and transition tables.',ref:'ISO/IEC 19790 · ISO/IEC 24759'},
  {s:'Entropy',t:'Entropy assessment',p:'Collect raw data from the noise source, including memory latency measurements, run the SP 800-90B statistical and restart tests, and write up the entropy justification for the module.',out:'The SP 800-90B entropy assessment and its supporting data.',ref:'NIST SP 800-90B'},
- {s:'VE doc',t:'Vendor Evidence document',p:'Answers each VE requirement with evidence: design detail, source references, self-test behaviour and the FSM, so the lab can verify every assertion without me in the room.',out:'The Vendor Evidence document, covering all applicable assertions.',ref:'ISO/IEC 24759 VE requirements'},
- {s:'Sec. Policy',t:'Security Policy',p:'The public document NIST posts with the certificate: the boundary, services, roles, keys and self-tests, written to the required structure.',out:'The Security Policy.',ref:'NIST SP 800-140B'},
+ {s:'VE document',t:'Vendor Evidence document',p:'Answers each VE requirement with evidence: design detail, source references, self-test behaviour and the FSM, so the lab can verify every assertion without me in the room.',out:'The Vendor Evidence document, covering all applicable assertions.',ref:'ISO/IEC 24759 VE requirements'},
+ {s:'Security Policy',t:'Security Policy',p:'The public document NIST posts with the certificate: the boundary, services, roles, keys and self-tests, written to the required structure.',out:'The Security Policy.',ref:'NIST SP 800-140B'},
  {s:'Lab review',t:'Accredited lab review',p:'The lab checks the package against its tester evidence (TE) requirements and comes back with comments, assertion by assertion.',out:'Answers to every lab comment.',ref:'ISO/IEC 24759 TE requirements'},
  {s:'Revise',t:'Revise and go again',p:'Each comment traces back to an assertion. I fix the map, the FSM, the VE document or the Security Policy, and the package goes round again.',out:'An updated package for the next round.',ref:'Back to the assertion map'}
 ];
-const N=LOOP.length,C=300,R=220,SR=46,NS='http://www.w3.org/2000/svg';
-const ang=i=>-Math.PI/2+i*2*Math.PI/N, pos=(i,r=R)=>[C+r*Math.cos(ang(i)),C+r*Math.sin(ang(i))];
-const svg=$('#fsmsvg');
-let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker></defs>`;
-const gap=(SR+8)/R;
-for(let i=0;i<N;i++){const a0=ang(i)+gap,a1=ang(i+1)-gap;
-  h+=`<path class="arc" id="arc${i}" d="M${C+R*Math.cos(a0)} ${C+R*Math.sin(a0)} A${R} ${R} 0 0 1 ${C+R*Math.cos(a1)} ${C+R*Math.sin(a1)}" style="color:var(--mute)" marker-end="url(#ar)"/>`}
-{const [sx,sy]=pos(5),dx=C-sx,dy=C-sy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
-h+=`<line class="exit" id="exit" x1="${sx+ux*(SR+4)}" y1="${sy+uy*(SR+4)}" x2="${C-ux*90}" y2="${C-uy*90}" marker-end="url(#ar)" style="color:var(--ice)"/>`;}
-h+=`<g class="acc" id="acc"><circle cx="${C}" cy="${C}" r="84"/><text x="${C}" y="${C-4}">Accepted</text><text x="${C}" y="${C+18}" style="font-size:12.5px">on the CMVP list</text></g>`;
-LOOP.forEach((l,i)=>{const [x,y]=pos(i);h+=`<g class="st" data-i="${i}" tabindex="0" role="button" aria-label="State ${i+1}: ${l.t}"><circle cx="${x}" cy="${y}" r="${SR}"/><text class="n" x="${x}" y="${y-8}">0${i+1}</text><text x="${x}" y="${y+12}">${l.s}</text></g>`});
-h+=`<circle class="tok" id="tok" r="6" cx="${pos(0)[0]}" cy="${pos(0)[1]-SR}" opacity="0"/>`;
-svg.innerHTML=h;
-let cur=0,playing=0;
-function show(i){cur=(i+N)%N;const l=LOOP[cur];
-  svg.querySelectorAll('.st').forEach(g=>g.classList.toggle('cur',+g.dataset.i===cur));
-  $('#pix').textContent=`State 0${cur+1} of 0${N}`;$('#pt').textContent=l.t;$('#pp').textContent=l.p;$('#po').textContent=l.out;$('#pr').textContent=l.ref;}
+const LS=document.getElementById('loopsvg'),LN=LOOP.length,LV=document.getElementById('loopsvgv');
+const DSC=['Every applicable AS|mapped to evidence.','States and transitions,|checked against code.','Noise data, incl. memory|latency; 90B tests.','Evidence for each|VE requirement.','The public document|posted with the cert.','Lab checks TE, then|comments come back.'];
+const GLY=[['11011110','11000000','00000000','11011110','11000000','00000000','11011110','11000000'],
+ ['01100000','01100000','00100000','00111100','00100110','00100110','00100000','01100000'],
+ ['00010000','00010010','01010010','01011010','11111111','01011010','01001010','00001000'],
+ ['01111100','01000110','01011111','01000001','01011101','01000001','01011101','01111111'],
+ ['01111110','11111111','11100111','11011011','11100111','01111110','00111100','00011000'],
+ ['00111000','01000100','10000010','10000010','01000100','00111110','00000111','00000011']];
+const SEAL=['00000000','00000011','00000111','10001110','11011100','01111000','00110000','00000000'];
+const ico=(g,c)=>`<g class="ico">`+g.map((r,y)=>[...r].map((v,x)=>v==='1'?`<rect x="${(x-4)*c}" y="${(y-4)*c}" width="${c}" height="${c}"/>`:'').join('')).join('')+`</g>`;
+const marker=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents','Noise-source data','Self-test results'];
+/* desktop */
+{const TY=180,tx=i=>330+i*150,J=258,iy=k=>112+k*34;
+ LS.innerHTML=marker('lah')+`<text class="inh" x="0" y="84">What I start from</text>`+
+ INP.map((t,k)=>`<text class="inp" x="0" y="${iy(k)+5}">${t}</text><path class="fan" d="M170 ${iy(k)}C215 ${iy(k)} 210 ${TY} ${J} ${TY}"/>`).join('')+
+ `<path class="main" marker-end="url(#lah)" d="M${J} ${TY}H${tx(0)-36}"/>`+
+ [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lah)" d="M${tx(i-1)+32} ${TY}H${tx(i)-36}"/>`).join('')+
+ `<path class="main" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}C1150 ${TY} 1150 ${TY} 1150 ${60+34}"/>`+
+ `<g class="end" transform="translate(1150 60)"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="1108" y="56" text-anchor="end" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="1108" y="76" style="text-anchor:end">#5493 · #4931</text>`+
+ `<path class="seg ret" data-i="6" marker-end="url(#lah)" d="M${tx(5)+32} ${TY}H1168Q1190 ${TY} 1190 ${TY+22}V396Q1190 410 1176 410H112Q98 410 98 396V${iy(5)+22}"/>`+
+ `<rect x="${(1190+98)/2-170}" y="398" width="340" height="24" fill="var(--forest)"/><text class="rlab" data-i="6" x="${(1190+98)/2}" y="414" style="cursor:pointer">07 · LAB COMMENTS FEED THE NEXT ROUND ↺</text>`+
+ `<path class="spoke" d="M${tx(0)} 66V${TY-38}"/><text class="spl" x="${tx(0)}" y="56" text-anchor="middle" style="fill:var(--sage)">Module boundary agreed</text>`+
+ [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${tx(i)} ${TY})"><rect x="-32" y="-32" width="64" height="64" rx="6"/>${ico(GLY[i],4)}</g>`+
+ `<text class="num" x="${tx(i)}" y="${TY+64}">0${i+1}</text><text class="ttl slb" data-i="${i}" x="${tx(i)}" y="${TY+94}">${LOOP[i].s}</text>`+
+ DSC[i].split('|').map((d,k)=>`<text class="dsc" x="${tx(i)}" y="${TY+120+k*19}">${d}</text>`).join('')).join('');}
+/* phones */
+{const VX=80,vy=i=>112+i*84;
+ LV.innerHTML=marker('lahv')+`<text class="inh" x="0" y="18">What I start from</text><text class="dsc" x="0" y="40" style="text-anchor:start">ISO/IEC 24759 · SP 800-140 · source code</text><text class="dsc" x="0" y="60" style="text-anchor:start">design docs · noise-source data · self-tests</text><path class="main" marker-end="url(#lahv)" d="M${VX} 70V${vy(0)-36}"/>`+
+ [1,2,3,4,5].map(i=>`<path class="seg main" data-i="${i}" marker-end="url(#lahv)" d="M${VX} ${vy(i-1)+30}V${vy(i)-34}"/>`).join('')+
+ `<path class="main" marker-end="url(#lahv)" d="M${VX} ${vy(5)+30}V${vy(5)+90}"/>`+
+ `<g class="end" transform="translate(${VX} ${vy(5)+122})"><rect class="b" x="-28" y="-28" width="56" height="56" rx="6"/>${ico(SEAL,4)}</g><text class="inh" x="${VX+44}" y="${vy(5)+118}" style="fill:var(--orange)">Accepted: on the CMVP list</text><text class="num" x="${VX+44}" y="${vy(5)+138}" style="text-anchor:start">#5493 · #4931</text>`+
+ `<path class="seg ret" data-i="6" marker-end="url(#lahv)" d="M${VX-30} ${vy(5)}H30Q18 ${vy(5)} 18 ${vy(5)-12}V${vy(0)+12}Q18 ${vy(0)} 30 ${vy(0)}H${VX-34}"/>`+
+ `<rect x="10" y="${(vy(0)+vy(5))/2-110}" width="16" height="220" fill="var(--forest)"/><text class="rlab" data-i="6" transform="translate(22 ${(vy(0)+vy(5))/2}) rotate(-90)">07 · COMMENTS: NEXT ROUND ↺</text>`+
+ [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${VX} ${vy(i)})"><rect x="-28" y="-28" width="56" height="56" rx="6"/>${ico(GLY[i],3.5)}</g>`+
+ `<text class="num" x="${VX+46}" y="${vy(i)-14}" style="text-anchor:start">0${i+1}</text><text class="ttl slb" data-i="${i}" x="${VX+46}" y="${vy(i)+8}" style="text-anchor:start;font-size:19px">${LOOP[i].s}</text><text class="dsc" x="${VX+46}" y="${vy(i)+28}" style="text-anchor:start">${DSC[i].split('|').map((t,j)=>`<tspan x="${VX+46}"${j?' dy="1.2em"':''}>${t}</tspan>`).join('')}</text>`).join('');}
+const FIG=[LS,LV];
+const det=document.getElementById('detail'),playB=document.getElementById('loopplay');
+let li=0,playing=false,lt=null;
+const show=(i,user)=>{li=i;
+ FIG.forEach(F=>{F.querySelectorAll('.st').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.tabIndex=on?0:-1});
+ F.querySelectorAll('.seg,.slb,.rlab').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));F.querySelectorAll('.seg.main').forEach(g=>g.classList.toggle('on',+g.dataset.i<=i&&i<6))});
+ det.setAttribute('aria-live',playing&&!user?'off':'polite');const l=LOOP[i];det.innerHTML=`<span class="k">Step 0${i+1} of 0${LN}</span><h4>${l.t}</h4><p>${l.p}</p><dl><dt>I produce</dt><dd>${l.out}</dd><dt>Against</dt><dd>${l.ref}</dd></dl>`;
+ if(user)stop()};
+const stop=()=>{playing=false;clearInterval(lt);playB.textContent='Play the loop';playB.setAttribute('aria-pressed','false')};
+const start=()=>{playing=true;playB.textContent='Pause';playB.setAttribute('aria-pressed','true');clearInterval(lt);lt=setInterval(()=>show((li+1)%LN),6000)};
+FIG.forEach(F=>{F.addEventListener('click',e=>{const g=e.target.closest('.st,.slb,.rlab,.ret');if(g)show(+g.dataset.i,true)});
+F.addEventListener('keydown',e=>{if(!e.target.closest('.st'))return;let t=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')t=(li+1)%LN;if(e.key==='ArrowLeft'||e.key==='ArrowUp')t=(li-1+LN)%LN;if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li,true);return}if(t!==null){e.preventDefault();show(t,true);F.querySelector(`.st[data-i="${t}"]`).focus()}})});
+playB.addEventListener('click',()=>playing?stop():start());
 show(0);
-svg.addEventListener('click',e=>{const g=e.target.closest('.st');if(g){stop();show(+g.dataset.i)}});
-svg.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(!g)return;
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();stop();show(+g.dataset.i)}
-  if(/Arrow(Right|Down)/.test(e.key)){e.preventDefault();stop();show(cur+1);svg.querySelector(`.st[data-i="${cur}"]`).focus()}
-  if(/Arrow(Left|Up)/.test(e.key)){e.preventDefault();stop();show(cur-1);svg.querySelector(`.st[data-i="${cur}"]`).focus()}});
-$('#next').onclick=()=>{stop();show(cur+1)};
-const tok=$('#tok');
-function stop(){playing=0;$('#play').textContent='Play the loop';tok.setAttribute('opacity',0)}
-function reset(){svg.querySelectorAll('.arc').forEach(a=>{a.classList.remove('on');a.style.color='var(--mute)'});$('#exit').classList.remove('on');$('#acc').classList.remove('on')}
-$('#play').onclick=()=>{
-  if(playing){stop();return}
-  reset();playing=1;$('#play').textContent='Stop';
-  const order=[0,1,2,3,4,5,6,0,1,2,3,4,5]; // round once, revise, then accepted
-  if(RM){order.forEach(i=>i<N&&$('#arc'+i).classList.add('on'));show(5);$('#exit').classList.add('on');$('#acc').classList.add('on');stop();return}
-  let k=0;show(order[0]);tok.setAttribute('opacity',1);
-  const step=()=>{if(!playing)return;
-    if(k>=order.length-1){$('#exit').classList.add('on');$('#acc').classList.add('on');$('#pix').textContent='Exit state';$('#pt').textContent='Accepted: on the CMVP list';$('#pp').textContent='No comments left open. NIST and the Canadian Centre for Cyber Security list the module, and the Security Policy is posted with the certificate.';$('#po').textContent='A certificate on the CMVP list.';$('#pr').textContent='NIST CMVP · CCCS';tok.setAttribute('opacity',0);playing=0;$('#play').textContent='Play again';return}
-    const i=order[k],a0=ang(i),a1=ang(i+1),t0=performance.now(),D=620;
-    const arc=$('#arc'+i);arc.classList.add('on');arc.style.color='var(--ice)';
-    const f=t=>{if(!playing)return;const p=Math.min(1,(t-t0)/D),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,a=a0+(a1-a0)*e;
-      tok.setAttribute('cx',C+R*Math.cos(a));tok.setAttribute('cy',C+R*Math.sin(a));
-      if(p<1)requestAnimationFrame(f);else{k++;show(order[k]);setTimeout(step,560)}};
-    requestAnimationFrame(f)};
-  setTimeout(step,300);
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(playing&&!e.isIntersecting)stop()}).observe(document.getElementById('loop'));
+/* Scroll is the review: while the card is pinned, scrolling carries the package from 01 to 06,
+   and the last stretch takes it up to the CMVP list. Selecting a step still works. Desktop, motion allowed. */
+if(!reduce){const loopEl=document.getElementById('loop'),wide=matchMedia('(min-width:881px)');
+ const TY=180,tx=i=>330+i*150,J=258;
+ const tr=document.createElementNS(NS,'path');tr.setAttribute('class','track');tr.setAttribute('d',`M${J} ${TY}H${tx(5)}C1150 ${TY} 1150 ${TY} 1150 ${60+30}`);
+ const pkt=document.createElementNS(NS,'rect');pkt.setAttribute('class','pkt');pkt.setAttribute('x','-6');pkt.setAttribute('y','-6');pkt.setAttribute('width','12');pkt.setAttribute('height','12');
+ const firstSt=LS.querySelector('.st');LS.insertBefore(tr,firstSt);LS.insertBefore(pkt,firstSt);
+ const endG=LS.querySelector('.end');
+ const hd=loopEl.querySelector('.loop-hd'),stage=document.createElement('div');stage.className='stage';hd.after(stage);
+ stage.append(...[...loopEl.children].filter(c=>c!==hd&&c!==stage));const sp=document.createElement('div');sp.setAttribute('aria-hidden','true');stage.after(sp);
+ const hint=loopEl.querySelector('.loop-ctl .mono'),hint0=hint.textContent;
+ let L=0,A=tx(5)-J,last=-1,top=0,on=false,extra=0;
+ const size=()=>{on=wide.matches;loopEl.classList.toggle('pinned',on);if(!on){sp.style.height='';stage.style.top='';hint.textContent=hint0;return}
+  top=Math.max(64,Math.min(84,innerHeight-stage.offsetHeight-8));stage.style.top=top+'px';extra=Math.round(innerHeight*1.3);sp.style.height=extra+'px';
+  L=tr.getTotalLength();tr.style.strokeDasharray=L;hint.textContent='Scroll to send the package through review, or select any step.';tick()};
+ const tick=()=>{if(!on)return;const y=hd.getBoundingClientRect().bottom,p=Math.min(1,Math.max(0,(top-y)/extra));
+  const ln=p<.86?(p/.86)*A:A+((p-.86)/.14)*(L-A);tr.style.strokeDashoffset=L-ln;const pt=tr.getPointAtLength(ln);pkt.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  let i=0;for(let k=0;k<6;k++)if(J+ln>=tx(k)-34)i=k;if(ln>A)i=5;
+  if(i!==last&&!playing){last=i;show(i);det.setAttribute('aria-live','off')}
+  endG.classList.toggle('stamped',p>=.995)};
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',size);wide.addEventListener('change',size);
+ if(document.fonts)document.fonts.ready.then(size);size();}
+const dg={
+ fork:`<rect class="bx" x="14" y="66" width="76" height="48"/><text x="52" y="87">Decision</text><text x="52" y="101">text</text><path class="ln" d="M90 90h34"/><rect class="bx" x="135" y="77" width="44" height="26" transform="rotate(45 157 90)"/><text x="157" y="94">Parse</text><path class="ln" d="M186 90c18 0 18-46 40-46M186 90h40M186 90c18 0 18 46 40 46"/><rect class="ac" x="228" y="30" width="80" height="28" rx="3"/><text class="on" x="268" y="48">Flowchart</text><rect class="bx" x="228" y="76" width="80" height="28" rx="3"/><text x="268" y="94">Assumptions</text><rect class="bx ds" x="226" y="122" width="88" height="28" rx="3"/><text x="270" y="140">Open question</text>`,
+ chip:`<rect class="ac" x="120" y="70" width="80" height="40" rx="3"/><text class="on" x="160" y="88">Actix Web</text><text class="on xs" x="160" y="101">Rust</text><path class="ln" d="M120 80H96V36H74M120 90H74M120 100H96v44H74"/><rect class="bx" x="10" y="22" width="64" height="28" rx="3"/><text x="42" y="40">Excel→PDF</text><rect class="bx" x="10" y="76" width="64" height="28" rx="3"/><text x="42" y="94">Firmware</text><rect class="bx" x="10" y="130" width="64" height="28" rx="3"/><text x="42" y="148">TLS · SSH</text><path class="ln" d="M200 90h34"/><rect class="bx ds" x="238" y="70" width="72" height="40" rx="3"/><text x="274" y="88">Evidence,</text><text x="274" y="101">checked</text>`,
+ fabric:`<rect class="bx" x="14" y="62" width="84" height="56" rx="3"/><text x="56" y="85">Care label</text><text class="sm" x="56" y="101">60% cotton</text><path class="ln" d="M98 90h30"/><rect class="bx" x="132" y="70" width="64" height="40" rx="3"/><text x="164" y="94">Decode</text><path class="ln" d="M196 90c16 0 16-46 34-46M196 90h34M196 90c16 0 16 46 34 46"/><rect class="ac" x="232" y="30" width="80" height="28" rx="3"/><text class="on" x="272" y="48">Fabric name</text><rect class="ac" x="232" y="76" width="80" height="28" rx="3"/><text class="on" x="272" y="94">Composition</text><rect class="ac" x="232" y="122" width="80" height="28" rx="3"/><text class="on" x="272" y="140">Care advice</text>`
 };
+document.querySelectorAll('#tl1 li').forEach((li,k)=>{const a=['fork','chip','fabric'][k];li.insertAdjacentHTML('afterbegin',`<span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[a]}</g></svg></span>`)});
+if(!RM&&'IntersectionObserver' in window){document.documentElement.classList.add('mo');
+const draw=(svg,sel,base,step,dur)=>{svg&&svg.querySelectorAll(sel).forEach((p,k)=>{if(p.classList.contains('ret'))return;p.setAttribute('pathLength','1');p.classList.add('mo-draw');p.style.setProperty('--t',(base+k*step)+'s');p.style.setProperty('--d',dur+'s');
+ p.addEventListener('animationend',()=>{p.classList.remove('mo-draw');p.removeAttribute('pathLength');p.style.removeProperty('--t');p.style.removeProperty('--d')},{once:true})})};
+draw(document.getElementById('net'),'.e',.35,.04,.6);
+['loopsvg','loopsvgv'].forEach(id=>draw(document.getElementById(id),'.fan,.main',0,.09,.45));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+['net','loopsvg','loopsvgv'].forEach(id=>{const el=document.getElementById(id);el&&io2.observe(el)});}
+}
 </script>
 </body>
 </html>
