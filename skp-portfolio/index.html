@@ -34,6 +34,9 @@ html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100
 body{background:var(--ink);color:var(--bone);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 ::selection{background:var(--ice);color:var(--ink)}
+html{scrollbar-color:#4a4a50 var(--ink);color-scheme:dark;caret-color:var(--ice)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#3a3a3f;border:2px solid var(--ink);border-radius:6px}::-webkit-scrollbar-thumb:hover{background:var(--deep)}
+.summary b,.rec .k,.certcard .num,.nums b,.tl .y,.run .pg{font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ice);color:var(--ink);padding:8px 12px;z-index:99}
 .skip:focus{left:8px}
@@ -49,11 +52,14 @@ a{color:inherit}
 .run .doc{flex:1;min-width:0;display:flex;gap:18px;align-items:center;justify-content:center;overflow:hidden}
 .run .doc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .run .doc #cur{color:var(--bone)}
-.run .pg{font:500 12px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.run .pg{font:500 12px/1 var(--mono);color:var(--mute);white-space:nowrap;background:none;border:1px solid transparent;border-radius:3px;padding:9px 10px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.run .pg:hover,.run .pg[aria-expanded=true]{border-color:var(--rule2);color:var(--bone)}
+.run .pg .ic{width:10px;height:10px;transition:transform .2s}.run .pg[aria-expanded=true] .ic{transform:rotate(180deg)}
+@media (min-width:1081px){.run .pg{pointer-events:none}.run .pg .ic{display:none}}
 .run .pg b{color:var(--ice);font-weight:500}
 .run .mail{font:500 14px/1 var(--body);text-decoration:none;color:var(--ink);background:var(--ice);padding:9px 14px;border-radius:3px;white-space:nowrap}
 .run .mail:hover{background:var(--bone)}
-@media (max-width:760px){.run .doc{display:none}.run{justify-content:space-between}}
+@media (max-width:760px){.run .doc{display:none}.run{justify-content:space-between;gap:10px}.run .pg .of{display:none}.run .mail{padding:9px 12px}}
 
 /* layout: margin rail + document column */
 .page{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:clamp(28px,4vw,64px)}
@@ -66,13 +72,17 @@ a{color:inherit}
 .toc a[aria-current] span{color:var(--ice)}
 .toc .meta{margin-top:28px;display:grid;gap:6px;justify-items:start;padding-left:14px}.toc .meta a{white-space:nowrap}
 main{min-width:0}
-@media (max-width:1080px){.page{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+@media (max-width:1080px){.page{grid-template-columns:minmax(0,1fr)}
+  .toc{position:fixed;top:56px;left:0;right:0;z-index:39;padding:20px var(--gut) 24px;background:var(--ink);border-bottom:1px solid var(--rule2);box-shadow:0 18px 40px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+  .toc.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+  .toc a{padding:11px 0 11px 14px;font-size:16px}.toc .meta{display:none}}
 
 /* sections */
 .sec{padding:clamp(88px,12vw,150px) 0 0;border-top:0}
-.sh{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:22px;border-top:1px solid var(--rule2);margin-bottom:clamp(36px,5vw,60px)}
-.sh .tag{display:flex;gap:14px;align-items:baseline}
-.sh .no{font:500 13px/1 var(--mono);color:var(--ice);min-width:3.2ch}
+.sh{display:grid;grid-template-columns:4.5rem minmax(0,1fr);column-gap:0;row-gap:16px;padding-top:28px;border-top:1px solid var(--rule2);margin-bottom:clamp(40px,5vw,64px)}
+.sh>*{grid-column:2}
+.sh .no{grid-column:1;grid-row:1;font:500 14px/1 var(--mono);color:var(--ice);padding-top:.55em;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.sh{grid-template-columns:2.6rem minmax(0,1fr)}.sh .no{padding-top:.4em;font-size:12.5px}}
 h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
 h2{font-size:clamp(32px,4.6vw,62px);line-height:1.02;max-width:17ch;text-wrap:balance}
 h3{font-size:22px;line-height:1.2;font-weight:400}
@@ -84,20 +94,25 @@ p{max-width:64ch}
 .btn.pri{background:var(--ice);color:var(--ink);border-color:var(--ice)}
 .btn.pri:hover{background:var(--bone);border-color:var(--bone)}
 .btn:not(.pri):hover{border-color:var(--ice);color:var(--ice)}
+.ic{display:inline-block;width:.85em;height:.85em;background:currentColor;vertical-align:-.06em;flex:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.ic.out{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3h8v8M13 3L3 13' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
+.ic.right{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
+.ic.down{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v11M4 9l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
+a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:translateX(3px)}a:hover .ic.down{transform:translateY(2px)}
 .ln{color:var(--ice);text-decoration:underline;text-decoration-color:rgba(157,195,230,.35);text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-color .2s}
 .ln:hover{text-decoration-color:var(--ice)}
 
 /* §1 cover */
-.cover{padding-top:clamp(110px,14vw,170px)}
-.cover .docline{display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:18px;border-bottom:1px solid var(--rule2);margin-bottom:clamp(30px,5vw,56px)}
-.cover h1{font-size:clamp(44px,7.4vw,112px);line-height:.96;max-width:12.5ch;text-wrap:balance}
-.cover .lede{margin-top:28px;font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:52ch}
-.cover .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.cover{padding-top:clamp(96px,10vw,124px)}
+.cover .docline{display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:18px;border-bottom:1px solid var(--rule2);margin-bottom:clamp(28px,4vw,44px)}
+.cover h1{font-size:clamp(44px,6.6vw,96px);line-height:.98;max-width:12.5ch;text-wrap:balance}
+.cover .lede{text-wrap:pretty;margin-top:24px;font-size:clamp(18px,1.5vw,20px);color:var(--mute);max-width:60ch}
+.cover .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 
 /* Fig. 1 trace */
-.fig{margin-top:clamp(48px,7vw,88px)}
+.fig{margin-top:clamp(44px,5vw,60px)}
 .fig .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.trace{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);position:relative}
+.trace{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(250px,1.5fr);position:relative}
 .trace li{position:relative;padding:18px 14px 0 0}
 .trace li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule2)}
 .trace li::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ice);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.2,1)}
@@ -108,11 +123,11 @@ p{max-width:64ch}
 .trace small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:4px}
 .trace li:last-child{padding-right:0}
 .trace li:last-child::after,.trace li:last-child::before{display:none}
-.certcard{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;margin-top:-6px;padding:16px 18px;border:1px solid var(--rule2);border-radius:4px;text-decoration:none;background:var(--ink2);position:relative;overflow:hidden;transition:border-color .3s}
-.certcard .num{font:300 40px/1 var(--disp);grid-row:span 2}
-.certcard .t{font-size:14px;line-height:1.35}
-.certcard .v{font:500 11.5px/1 var(--mono);color:var(--ice);letter-spacing:.04em}
-.stamp{position:absolute;right:12px;top:10px;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--ice);border:1.5px solid var(--ice);padding:5px 7px;border-radius:2px;transform:rotate(-8deg) scale(1.8);opacity:0}
+.certcard{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:-6px;padding:16px 18px 18px;border:1px solid var(--rule2);border-radius:4px;text-decoration:none;background:var(--ink2);position:relative;overflow:hidden;transition:border-color .3s}
+.certcard .num{font:300 36px/1 var(--disp);font-variant-numeric:tabular-nums}
+.certcard .t{font-size:14px;line-height:1.4;color:var(--mute)}
+.certcard .v{display:inline-flex;gap:6px;align-items:center;font:500 13px/1 var(--body);color:var(--ice);margin-top:2px}
+.stamp{position:absolute;right:14px;top:16px;font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--ice);border:1.5px solid var(--ice);padding:5px 7px;border-radius:2px;transform:rotate(-8deg) scale(1.8);opacity:0}
 .trace li:last-child.lit .certcard{border-color:var(--ice)}
 .trace li:last-child.lit .stamp{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes stamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
@@ -223,7 +238,7 @@ p{max-width:64ch}
 .panel dl{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px;border-top:1px solid var(--rule);padding-top:18px}
 .panel dt{color:var(--mute)}
 .ctrl{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;align-items:center}
-.ctrl button{font:500 15px/1 var(--body);color:var(--bone);background:none;border:1px solid var(--rule2);padding:12px 16px;border-radius:3px;cursor:pointer}
+.ctrl button{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 var(--body);color:var(--bone);background:none;border:1px solid var(--rule2);padding:12px 16px;border-radius:3px;cursor:pointer}
 .ctrl button:hover{border-color:var(--ice);color:var(--ice)}
 .ctrl button.pri{background:var(--ice);color:var(--ink);border-color:var(--ice)}
 .ctrl button.pri:hover{background:var(--bone);border-color:var(--bone);color:var(--ink)}
@@ -298,12 +313,12 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <header class="run">
   <a class="id" href="#top"><i aria-hidden="true"></i>Sanjeev K Paul</a>
   <div class="doc lbl"><span>Non-proprietary Security Policy</span><span id="cur">§1 General</span></div>
-  <span class="pg" aria-hidden="true">Page <b id="pgn">1</b> of 8</span>
+  <button class="pg" id="pgbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="of">Page </span><b id="pgn">1</b><span> / 8</span><i class="ic down" aria-hidden="true"></i></button>
   <a class="mail" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me</a>
 </header>
 
 <div class="page">
-<nav class="toc" aria-label="Contents">
+<nav class="toc" id="toc" aria-label="Contents">
   <p class="lbl" style="margin-bottom:14px">Contents</p>
   <ol>
     <li><a href="#top"><span>§1</span>General</a></li>
@@ -333,9 +348,9 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
   <h1>I help security products <span class="vt">prove</span> what they claim.</h1>
   <p class="lede">Compliance analyst at Fortinet. I turn FIPS 140-3 and Common Criteria requirements into questions engineers can answer, and their answers into evidence a lab can certify. This page is written the way I write those documents.</p>
   <div class="acts">
-    <a class="btn pri" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <span aria-hidden="true">→</span></a>
-    <a class="btn" href="#records">Read the records <span aria-hidden="true">↓</span></a>
-    <a class="btn" href="cv.pdf">Résumé <span aria-hidden="true">↓</span></a>
+    <a class="btn pri" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <i class="ic right" aria-hidden="true"></i></a>
+    <a class="btn" href="#records">Read the records <i class="ic down" aria-hidden="true"></i></a>
+    <a class="btn" href="cv.pdf">Résumé <i class="ic down" aria-hidden="true"></i></a>
   </div>
 
   <figure class="fig" aria-label="Figure 1: from algorithm to certificate">
@@ -347,7 +362,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
       <li><span class="nd"></span><b>Test report</b><small>Lab examines the evidence</small></li>
       <li><span class="nd"></span>
         <a class="certcard" href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493">
-          <span class="num">#5493</span><span class="t">NIST CMVP certificate · FortiClient Crypto Module v1.0</span><span class="v">Verify on NIST ↗</span>
+          <span class="num">#5493</span><span class="t">NIST CMVP certificate · FortiClient Crypto Module v1.0</span><span class="v">Verify on NIST <i class="ic out" aria-hidden="true"></i></span>
           <span class="stamp" aria-hidden="true">VALIDATED</span>
         </a>
       </li>
@@ -365,7 +380,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §2 boundary -->
 <section class="sec" id="boundary" data-sec="§2 Boundary">
   <div class="sh">
-    <div class="tag"><span class="no" data-hex>§2</span><span class="lbl">Module boundary and interfaces</span></div>
+    <span class="no" data-hex aria-hidden="true">§2</span>
     <h2>I work on the boundary between engineering and the lab.</h2>
     <p class="sub">Every validation starts by agreeing what is inside the module and what is not. Here is mine: what I own, and who it connects.</p>
   </div>
@@ -412,7 +427,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §3 records -->
 <section class="sec" id="records" data-sec="§3 Validation records">
   <div class="sh">
-    <div class="tag"><span class="no" data-hex>§3</span><span class="lbl">Validation records</span></div>
+    <span class="no" data-hex aria-hidden="true">§3</span>
     <h2>Four Fortinet modules. My part in each.</h2>
     <p class="sub">Certificates are issued to modules and products, not people. Public records are linked so you can check them.</p>
   </div>
@@ -423,7 +438,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §4 FSM -->
 <section class="sec" id="fsm" data-sec="§4 Finite state model">
   <div class="sh">
-    <div class="tag"><span class="no" data-hex>§4</span><span class="lbl">Finite state model · my method</span></div>
+    <span class="no" data-hex aria-hidden="true">§4</span>
     <h2>Every assertion answered, then round again until the lab agrees.</h2>
   </div>
   <div class="fsm">
@@ -435,7 +450,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
       <dl><dt>Output</dt><dd id="po"></dd><dt>Reference</dt><dd id="pr" class="mono" style="font-size:13.5px"></dd></dl>
       <div class="ctrl">
         <button class="pri" id="play" type="button">Play the loop</button>
-        <button id="next" type="button">Next state →</button>
+        <button id="next" type="button">Next state <i class="ic right" aria-hidden="true"></i></button>
         <small>Or select a state, or use the arrow keys.</small>
       </div>
     </div>
@@ -445,7 +460,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §5 operator -->
 <section class="sec" id="operator" data-sec="§5 Operator">
   <div class="sh">
-    <div class="tag"><span class="no" data-hex>§5</span><span class="lbl">Operator · about me</span></div>
+    <span class="no" data-hex aria-hidden="true">§5</span>
     <h2>Standards are detailed. People are complicated.</h2>
   </div>
   <div class="op">
@@ -483,7 +498,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §6 field -->
 <section class="sec" id="field" data-sec="§6 Other services">
   <div class="sh">
-    <div class="tag"><span class="no" data-hex>§6</span><span class="lbl">Other services · beyond work</span></div>
+    <span class="no" data-hex aria-hidden="true">§6</span>
     <h2>A different boundary. On the field.</h2>
   </div>
   <div class="field" id="fieldwrap">
@@ -512,7 +527,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §7 tools -->
 <section class="sec" id="tools" data-sec="§7 Tools">
   <div class="sh">
-    <div class="tag"><span class="no" data-hex>§7</span><span class="lbl">Tools · built on my own time</span></div>
+    <span class="no" data-hex aria-hidden="true">§7</span>
     <h2>Tools I built for problems I kept running into.</h2>
   </div>
   <ul class="tools" id="tl1"></ul>
@@ -523,7 +538,7 @@ footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px sol
 <!-- §8 contact -->
 <section class="sec contact" id="contact" data-sec="§8 Contact">
   <div class="sh">
-    <div class="tag"><span class="no" data-hex>§8</span><span class="lbl">Contact</span></div>
+    <span class="no" data-hex aria-hidden="true">§8</span>
     <h2>Let’s talk.</h2>
   </div>
   <a class="big" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">sanjeevkumarpaul25@gmail.com</a>
@@ -553,7 +568,7 @@ const recs=[
  {k:'2 modules',d:'Firmware and VM · Level 1',s:'In CMVP review',t:'FortiProxy firmware and VM',p:'Coordinating two Level 1 validations through NIST CMVP review, and writing the Security Policy, finite state model and evidence for both.',a:[['Case study','project-fortiproxy.html']]},
  {k:'CC',d:'AISEP · under way',s:'In evaluation',t:'FortiProxy 7.4',p:'Common Criteria evaluation of FortiProxy 7.4, Fortinet’s secure web gateway, through the Australian Information Security Evaluation Program.',a:[['AISEP listing','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74']]}
 ];
-$('#rec').innerHTML=recs.map(r=>`<li><div class="k">${r.k}<small>${r.d}</small></div><div><h3>${r.t}</h3><p>${r.p}</p><div class="links">${r.a.map(([l,h])=>`<a class="ln" href='${h}'>${l}${/^http/.test(h)?' ↗':' →'}</a>`).join('')}</div></div><div class="st"><span class="pill${r.on?' on':''}">${r.s}</span>${r.x?`<span>${r.x}</span>`:''}</div></li>`).join('');
+$('#rec').innerHTML=recs.map(r=>`<li><div class="k">${r.k}<small>${r.d}</small></div><div><h3>${r.t}</h3><p>${r.p}</p><div class="links">${r.a.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></div><div class="st"><span class="pill${r.on?' on':''}">${r.s}</span>${r.x?`<span>${r.x}</span>`:''}</div></li>`).join('');
 
 /* §7 tools */
 const tl1=[
@@ -566,7 +581,7 @@ const tl2=[
  {t:'Canterbury Cricket Club',m:'Live, maintained · React · Vercel',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',l:[['Visit','https://canterburycricketclub.com'],['Case study','project-canterbury-cricket-club.html']]},
  {t:'The Journey',m:'Ongoing',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',l:[]}
 ];
-const tr=x=>x.map(p=>`<li><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l}${/^http/.test(h)?' ↗':' →'}</a>`).join('')}</div></li>`).join('');
+const tr=x=>x.map(p=>`<li><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></li>`).join('');
 $('#tl1').innerHTML=tr(tl1);$('#tl2').innerHTML=tr(tl2);
 
 /* hex scramble on section labels */
@@ -585,12 +600,18 @@ const setCur=i=>{$('#cur').textContent=secs[i].dataset.sec;$('#pgn').textContent
 const onScroll=()=>{const y=innerHeight*.35;let i=0;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<y)i=j});setCur(i)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
+/* contents toggle (phones and tablets) */
+const tocEl=$('#toc'),pgb=$('#pgbtn');
+const setToc=o=>{tocEl.classList.toggle('open',o);pgb.setAttribute('aria-expanded',o)};
+pgb.onclick=()=>setToc(!tocEl.classList.contains('open'));
+toc.forEach(a=>a.addEventListener('click',()=>setToc(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&tocEl.classList.contains('open')){setToc(false);pgb.focus()}});
 /* reveal triggers */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;
   if(t.matches('[data-hex]'))scramble(t);
   if(t.id==='bnd')runBoundary();
   if(t.id==='fieldwrap')t.classList.add('go');
-  io.unobserve(t)}),{threshold:.35});
+  io.unobserve(t)}),{threshold:0,rootMargin:'0px 0px -30% 0px'});
 document.querySelectorAll('[data-hex],#bnd,#fieldwrap').forEach(el=>io.observe(el));
 
 /* Fig. 1 trace: one pass, ends on the stamp */
