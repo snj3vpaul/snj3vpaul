@@ -12,110 +12,180 @@
   <meta property="og:image" content="https://snj3vpaul.vercel.app/og.png?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sanjeev K Paul, Security Compliance Analyst at Fortinet. NIST CMVP certificate #5493. Eligible for security clearance.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://snj3vpaul.vercel.app/">
   <title>Sanjeev K Paul — FIPS 140-3 &amp; Common Criteria · Fortinet, Ottawa</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/chakra-petch-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sanjeev K Paul",
-    "jobTitle": "Project Management Compliance Analyst",
-    "worksFor": { "@type": "Organization", "name": "Fortinet" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Ottawa", "addressRegion": "ON", "addressCountry": "CA" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Concordia University" },
-    "knowsAbout": ["FIPS 140-3", "CMVP", "ACVP", "Common Criteria", "NDcPP", "NIST SP 800-140B", "TLS", "SSH", "X.509", "KVM"],
-    "url": "https://snj3vpaul.vercel.app/",
-    "sameAs": ["https://www.linkedin.com/in/sanjeev-kumar-paul/", "https://github.com/snj3vpaul/", "https://medium.com/@sanjeevkumarpaul25"]
-  }
-  </script>
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="preload" href="fonts/chakra-petch-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=VT323&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, a personal portfolio read by recruiters, engineers and labs
-   IDEA one validation, traced: Sanjeev's own Fig. 1 graph from requirement to CMVP certificate
-   PICTURE the existing traceability graph, restyled: hover, tap or arrow-key a node and its chain lights orange
-   COLOUR Charcoal & Ice: charcoal #1C1C1E, panel #2A2A2D, muted #A1A1A8, light #F2F2F0, ice blue #9DC3E6
-   TYPE three jobs: Chakra Petch light uppercase for display, Newsreader for subtitles and ledes, JetBrains Mono uppercase for labels; IBM Plex Sans for body text
-   LAYOUT hero (headline left, Fig. 1 right, proof below), then Work, About, Beyond work, Projects, Contact; phone: headline, proof, figure */
-:root{color-scheme:light;--forest:#1C1C1E;--pine:#2A2A2D;--bone:#F2F2F0;--paper:#FAFAF8;--ink:#18181A;--sage:#A1A1A8;--sage-d:#5E5E66;--orange:#9DC3E6;--orange-d:#36678F;--hair:color-mix(in srgb,var(--sage) 24%,transparent);--hair-d:color-mix(in srgb,var(--ink) 15%,transparent)}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-img{max-width:100%}
-[hidden]{display:none!important}
-.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--bone);color:var(--ink);padding:8px 12px;border-radius:6px}
-.skip:focus{left:16px}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--forest);color:var(--bone);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@font-face{font-family:"Chakra Petch";font-weight:300;font-display:swap;src:url(fonts/chakra-petch-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:400;font-display:swap;src:url(fonts/chakra-petch-latin-400-normal.woff2) format("woff2")}
+:root{
+  --ink:#1C1C1E;--ink2:#2A2A2D;--mute:#A1A1A8;--bone:#F2F2F0;--ice:#9DC3E6;--deep:#36678F;
+  --rule:rgba(242,242,240,.12);--forest:#1C1C1E;--pine:#2A2A2D;--sage:#A1A1A8;--sage-d:#5E5E66;--orange:#9DC3E6;--orange-d:#36678F;--hair:color-mix(in srgb,var(--sage) 24%,transparent);--snap:cubic-bezier(.7,0,.2,1);--land:cubic-bezier(.2,.9,.25,1.25);--rule2:rgba(242,242,240,.22);
+  --disp:"Chakra Petch",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --rail:220px;--gut:clamp(20px,4vw,56px);--max:1360px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--bone);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{position:relative;padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.dark{background:var(--forest);color:var(--bone)}
-.cream{background:var(--bone);color:var(--ink)}
-.band>*{position:relative}
-h1,h2,h3,h4{font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0}
-h1{font-size:clamp(42px,5.2vw,76px)}
-h2{font-size:clamp(36px,4.6vw,64px)}
-h3{font-size:24px;letter-spacing:-.02em;line-height:1.15}
-.px{font-style:italic;color:var(--orange)}
-.cream .px{color:var(--orange-d)}
-.lede{color:var(--sage);font-size:18px;max-width:34em;margin:0}
-.cream .lede{color:var(--sage-d)}
-.head{display:grid;gap:24px 64px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
-.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:4px;font-weight:500;font-size:16px;text-decoration:none;border:1px solid var(--hair)}
-.btn.solid{background:var(--bone);color:var(--forest);border-color:var(--bone)}
-.btn.ghost{color:var(--bone)}
-.btn:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 "JetBrains Mono",monospace;padding:6px 9px;border-radius:3px;border:1px solid var(--hair);color:var(--sage);white-space:nowrap;text-decoration:none}
-.pill.on{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 50%,transparent);background:color-mix(in srgb,var(--orange) 8%,transparent)}
-.pill.on::before{content:"";width:6px;height:6px;background:var(--orange)}
-.cream .pill{border-color:var(--hair-d);color:var(--sage-d)}
-.cream .pill.on{color:var(--orange-d);border-color:color-mix(in srgb,var(--orange-d) 40%,transparent)}
-.cream .pill.on::before{background:var(--orange-d)}
+::selection{background:var(--ice);color:var(--ink)}
+html{scrollbar-color:#4a4a50 var(--ink);color-scheme:dark;caret-color:var(--ice)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:#3a3a3f;border:2px solid var(--ink);border-radius:6px}::-webkit-scrollbar-thumb:hover{background:var(--deep)}
+.summary b,.rec .k,.certcard .num,.nums b,.tl .y,.run .pg{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ice);color:var(--ink);padding:8px 12px;z-index:99}
+.skip:focus{left:8px}
+.lbl{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.mono{font-family:var(--mono)}
+.vt{font-family:"VT323",var(--mono);font-weight:400;color:var(--ice);font-size:1.12em;letter-spacing:0;line-height:.8}
 
-/* nav */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--forest) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;text-decoration:none;font-size:18px;white-space:nowrap}
-.links{display:flex;gap:26px;margin-left:auto;font-size:15px}
-.links a{text-decoration:none;color:var(--sage)}
-.links a:hover,.links a.cur{color:var(--bone)}
-nav .btn{height:36px;font-size:14px;padding:0 14px}
-.case,.proj,.builds li{scroll-margin-top:84px}
-.mtog{display:none;position:relative;flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:var(--bone);cursor:pointer}
-.mtog span{position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;transition:transform .25s}
-.mtog span:first-child{top:18px}.mtog span:last-child{top:25px}
-.mtog[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
-.mtog[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
-.mnav{position:absolute;top:100%;left:0;right:0;background:var(--forest);border-bottom:1px solid var(--hair);padding:4px max(5vw,16px) 20px;box-shadow:0 24px 40px -24px #000}
-.mnav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--hair);font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--bone)}
-@media(min-width:721px){.mnav{display:none!important}}
-@media(max-width:720px){nav .wrap{gap:10px}nav .btn.solid{margin-left:auto}.mtog{display:block}.navcv{display:none}}
+/* running header: the document's header line */
+.run{position:fixed;inset:0 0 auto 0;height:56px;z-index:40;display:flex;align-items:center;gap:20px;padding:0 var(--gut);
+  background:rgba(28,28,30,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.run .id{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 15px/1 var(--disp);letter-spacing:.02em;white-space:nowrap}
+.run .id i{width:18px;height:18px;border:1.5px dashed var(--ice);border-radius:3px;display:inline-block}
+.run .doc{flex:1;min-width:0;display:flex;gap:18px;align-items:center;justify-content:center;overflow:hidden}
+.run .doc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run .doc #cur{color:var(--bone)}
+.run .pg{font:500 12px/1 var(--mono);color:var(--mute);white-space:nowrap;background:none;border:1px solid transparent;border-radius:3px;padding:9px 10px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.run .pg:hover,.run .pg[aria-expanded=true]{border-color:var(--rule2);color:var(--bone)}
+.run .pg .ic{width:10px;height:10px;transition:transform .2s}.run .pg[aria-expanded=true] .ic{transform:rotate(180deg)}
+@media (min-width:1081px){.run .pg{pointer-events:none}.run .pg .ic{display:none}}
+.run .pg b{color:var(--ice);font-weight:500}
+.run .mail{font:500 14px/1 var(--body);text-decoration:none;color:var(--ink);background:var(--ice);padding:9px 14px;border-radius:3px;white-space:nowrap}
+.run .mail:hover{background:var(--bone)}
+@media (max-width:760px){.run .doc{display:none}.run{justify-content:space-between;gap:10px}.run .pg .of{display:none}.run .mail{padding:9px 12px}}
 
-/* page rail */
-.rail{position:fixed;left:max(14px,env(safe-area-inset-left,0px));top:96px;bottom:32px;width:12px;z-index:15;display:none}
-.rail::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--sage);opacity:.35}
-.rail i{position:absolute;left:5px;top:0;width:1px;background:var(--orange);height:var(--p,0%)}
-.rail a{position:absolute;left:1px;width:9px;height:9px;border:1px solid var(--sage);background:var(--forest);transform:translateY(-4px)}
-.rail a.on{background:var(--orange);border-color:var(--orange)}
-@media(min-width:1100px){.rail{display:block}}
+/* layout: margin rail + document column */
+.page{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:clamp(28px,4vw,64px)}
+.toc{position:sticky;top:96px;align-self:start;grid-row:1/span 20;padding-top:8px}
+.toc ol{list-style:none;border-left:1px solid var(--rule)}
+.toc a{display:grid;grid-template-columns:34px 1fr;gap:4px;padding:7px 0 7px 14px;margin-left:-1px;border-left:1px solid transparent;text-decoration:none;color:var(--mute);font-size:14px;line-height:1.3;transition:color .2s,border-color .2s}
+.toc a span{font:500 12px/1.5 var(--mono)}
+.toc a:hover{color:var(--bone)}
+.toc a[aria-current]{color:var(--bone);border-left-color:var(--ice)}
+.toc a[aria-current] span{color:var(--ice)}
+.toc .meta{margin-top:28px;display:grid;gap:6px;justify-items:start;padding-left:14px}.toc .meta a{white-space:nowrap}
+main{min-width:0}
+@media (max-width:1080px){.page{grid-template-columns:minmax(0,1fr)}
+  .toc{position:fixed;top:56px;left:0;right:0;z-index:39;padding:20px var(--gut) 24px;background:var(--ink);border-bottom:1px solid var(--rule2);box-shadow:0 18px 40px rgba(0,0,0,.45);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+  .toc.open{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+  .toc a{padding:11px 0 11px 14px;font-size:16px}.toc .meta{display:none}}
 
-/* hero */
-.hero{padding-top:clamp(32px,4.5vw,56px);padding-bottom:clamp(40px,5vw,64px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px 64px;align-items:center}
-.keys{color:var(--sage);margin:0 0 26px}
-.hero .lede{margin:22px 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.now{display:flex;gap:12px;align-items:baseline;margin-top:32px;padding-top:20px;border-top:1px solid var(--hair);color:var(--sage);font-size:15px}
-.now .pill{flex:none}
-.avail{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+/* sections */
+.sec{padding:clamp(88px,12vw,150px) 0 0;border-top:0}
+.sh{display:grid;grid-template-columns:4.5rem minmax(0,1fr);column-gap:0;row-gap:16px;padding-top:28px;border-top:1px solid var(--rule2);margin-bottom:clamp(40px,5vw,64px)}
+.sh>*{grid-column:2}
+.sh .no{grid-column:1;grid-row:1;font:500 14px/1 var(--mono);color:var(--ice);padding-top:.55em;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.sh{grid-template-columns:2.6rem minmax(0,1fr)}.sh .no{padding-top:.4em;font-size:12.5px}}
+h1,h2,h3{font-family:var(--disp);font-weight:300;letter-spacing:-.015em}
+h2{font-size:clamp(32px,4.6vw,62px);line-height:1.02;max-width:17ch;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;font-weight:400}
+.sh .sub{max-width:60ch;color:var(--mute);font-size:18px}
+p{max-width:64ch}
+
+/* buttons / links: one primary, one plain */
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 var(--body);text-decoration:none;padding:14px 18px;border-radius:3px;border:1px solid var(--rule2);transition:background .2s,border-color .2s,color .2s}
+.btn.pri{background:var(--ice);color:var(--ink);border-color:var(--ice)}
+.btn.pri:hover{background:var(--bone);border-color:var(--bone)}
+.btn:not(.pri):hover{border-color:var(--ice);color:var(--ice)}
+.ic{display:inline-block;width:.85em;height:.85em;background:currentColor;vertical-align:-.06em;flex:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.ic.out{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3h8v8M13 3L3 13' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
+.ic.right{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
+.ic.down{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2v11M4 9l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
+a:hover .ic.out{transform:translate(2px,-2px)}a:hover .ic.right{transform:translateX(3px)}a:hover .ic.down{transform:translateY(2px)}
+.ln{color:var(--ice);text-decoration:underline;text-decoration-color:rgba(157,195,230,.35);text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-color .2s}
+.ln:hover{text-decoration-color:var(--ice)}
+
+/* §1 cover */
+.cover{padding-top:clamp(96px,10vw,124px)}
+.cover .docline{display:flex;flex-wrap:wrap;gap:8px 28px;padding-bottom:18px;border-bottom:1px solid var(--rule2);margin-bottom:clamp(28px,4vw,44px)}
+.cover h1{font-size:clamp(44px,4.9vw,76px);line-height:1;max-width:13ch;text-wrap:balance}
+.cover .lede{text-wrap:pretty;margin-top:0;font-size:clamp(18px,1.5vw,20px);color:var(--mute);max-width:60ch}
+.cover .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+/* cover table: the validation summary */
+.summary{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.summary div{padding:22px 18px 22px 0;border-right:1px solid var(--rule)}
+.summary div+div{padding-left:18px}
+.summary div:last-child{border-right:0}
+.summary b{display:block;font:300 clamp(36px,4vw,54px)/1 var(--disp)}
+.summary b em{font-style:normal;color:var(--ice)}
+.summary span{display:block;margin-top:8px;color:var(--mute);font-size:14px;line-height:1.4}
+@media (max-width:760px){.summary{grid-template-columns:1fr 1fr}.summary div:nth-child(2){border-right:0}.summary div:nth-child(3){padding-left:0}.summary div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px clamp(32px,4vw,56px);align-items:start}
+.cgrid .lede{margin-top:24px}
+.cgrid .fig{margin-top:4px}
+.loop .sh h2{max-width:24ch}
+@media (max-width:1180px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid .fig{max-width:560px}.cover h1{font-size:clamp(44px,7vw,80px)}}
+
+/* §2 boundary: the one big diagram */
+.bnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:0;align-items:center}
+.side{display:grid;gap:12px}
+.side .lbl{margin-bottom:4px}
+.ext{position:relative;padding:14px 16px;border:1px solid var(--rule2);border-radius:3px;background:var(--ink);font-size:15px;line-height:1.3}
+.ext small{display:block;color:var(--mute);font-size:13px;margin-top:3px}
+.ext::after{content:"";position:absolute;top:50%;height:1px;width:clamp(20px,3vw,44px);background:linear-gradient(90deg,var(--ice) 50%,transparent 0) 0 0/8px 1px;transform:scaleX(0);transition:transform .5s ease}
+.in .ext::after{left:100%;transform-origin:left}
+.out .ext::after{right:100%;transform-origin:right}
+.box{position:relative;margin:0 clamp(20px,3vw,44px);padding:clamp(22px,3vw,36px);border-radius:6px}
+.box svg.edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.box svg.edge rect{fill:rgba(54,103,143,.10);stroke:var(--ice);stroke-width:1.5;stroke-dasharray:7 6;stroke-dashoffset:0}
+.box .bt{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+.box .bt .lbl{color:var(--ice)}
+.box ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box li{padding:12px 14px;background:var(--ink2);border-radius:3px;font-size:15px;line-height:1.3;border:1px solid transparent;transition:border-color .4s,opacity .4s,transform .4s}
+.box li small{display:block;font:500 11px/1.4 var(--mono);color:var(--mute);margin-top:4px;letter-spacing:.02em}
+.box .me{margin-top:18px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.box .me i{width:10px;height:10px;border-radius:50%;background:var(--ice);flex:none}
+/* staged: only when JS can run the sequence */
+.js .bnd:not(.go) .ext,.js .bnd:not(.go) .box li{opacity:.25}
+.js .bnd:not(.go) svg.edge rect{stroke-dashoffset:1200}
+.js .bnd svg.edge rect{transition:stroke-dashoffset 1.6s cubic-bezier(.5,0,.2,1)}
+.js .bnd .ext,.js .bnd .box li{transition:opacity .45s ease,border-color .45s ease}
+.bnd.go .ext::after{transform:none}
+.bnd.go .box li{border-color:rgba(157,195,230,.35)}
+.iface{margin-top:clamp(44px,6vw,64px);width:100%;border-collapse:collapse;font-size:15px}
+.iface caption{text-align:left;padding-bottom:12px}
+.iface th,.iface td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-top:1px solid var(--rule)}
+.iface th{font:500 11.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.iface td:first-child{font-family:var(--disp);font-size:17px;white-space:nowrap}
+.iface td:last-child{color:var(--mute)}
+@media (max-width:960px){
+  .bnd{grid-template-columns:minmax(0,1fr)}
+  .box{margin:28px 0}
+  .side{grid-template-columns:1fr 1fr}
+  .side .lbl{grid-column:1/-1}
+  .ext::after{display:none}
+  .box ul{grid-template-columns:1fr}
+  .iface thead{display:none}
+  .iface tr{display:grid;border-top:1px solid var(--rule);padding:12px 0}
+  .iface td{border:0;padding:2px 0}
+}
+@media (max-width:520px){.side{grid-template-columns:1fr}}
+
+/* §3 validation records */
+.rec{list-style:none;border-top:1px solid var(--rule2)}
+.rec li{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,2.2fr) minmax(170px,1fr);gap:18px 32px;padding:clamp(24px,3vw,36px) 0;border-bottom:1px solid var(--rule)}
+.rec .k{font:300 clamp(30px,3.2vw,44px)/1 var(--disp)}
+.rec .k small{display:block;margin-top:10px;font:500 12px/1.4 var(--mono);color:var(--mute)}
+.rec h3{margin-bottom:8px}
+.rec p{color:var(--mute);font-size:16px}
+.rec .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:15px}
+.rec .st{display:grid;gap:10px;align-content:start;justify-items:start}
+.pill{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:2px;border:1.5px solid var(--mute);color:var(--mute)}
+.pill.on{border-color:var(--ice);color:var(--ice)}
+.rec .st span:not(.pill){font-size:14px;color:var(--mute)}
+.check{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;align-items:center;font:500 13px/1.4 var(--mono);color:var(--mute)}
+.check b{color:var(--ice);font-weight:500}
+@media (max-width:860px){.rec li{grid-template-columns:minmax(0,1fr)}.rec .st{grid-row:2;display:flex;flex-wrap:wrap;align-items:center}}
+
+/* ---- ported from the live site: Fig. 1 graph, evidence loop, tool flowcharts ---- */
 .fig{margin:0;border:1px solid var(--hair);border-radius:6px;background:color-mix(in srgb,var(--pine) 60%,transparent);padding:20px 20px 14px}
 .fig svg{display:block;width:100%;height:auto;max-height:470px}
 .fig .scr{overflow-x:auto}
@@ -136,45 +206,6 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .fig figcaption{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px solid var(--hair);padding-top:12px;margin-top:6px}
 .fig figcaption .k{font:500 12px "JetBrains Mono",monospace;color:var(--orange);white-space:nowrap}
 .fig figcaption .v{color:var(--bone);font-size:15px}
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,3vw,40px);border-top:1px solid var(--hair)}
-.proof a{display:block;text-decoration:none;padding:18px 24px 0 0}
-.proof a+a{padding-left:24px;border-left:1px solid var(--hair)}
-.proof b{display:block;font-weight:500;font-size:clamp(36px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05;white-space:nowrap;margin:10px 0 4px}
-.proof a:first-child b{color:var(--orange)}
-.proof small{display:block;color:var(--sage);font-size:15px}
-
-/* layers: compact strip inside Work */
-.explain{margin-top:56px;display:grid;grid-template-columns:1fr;gap:20px}
-.explain>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 48px;align-items:end}
-.explain>div:first-child .tier{grid-column:1/-1;margin:0!important}
-.explain h3{font-size:22px}
-.explain p.note{margin:0;color:var(--sage-d);font-size:15px}
-.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hair-d)}
-.layer{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-content:start;padding:18px 18px 4px 0;position:relative}
-.layer+.layer{padding-left:18px;border-left:1px solid var(--hair-d)}
-.layer svg{width:40px;height:40px;grid-row:1/4}
-.layer .ix{font:500 12px "JetBrains Mono",monospace;color:var(--orange-d)}
-.layer b{font-weight:500;font-size:17px;line-height:1.2}
-.layer p{margin:0;color:var(--sage-d);font-size:14.5px;line-height:1.45}
-.layer.mine::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--orange-d)}
-
-/* work */
-.case{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px 48px;align-items:start;padding:28px 0;border-top:1px solid var(--hair-d)}
-.chip{position:relative;border:1px solid var(--hair);border-radius:4px;padding:12px 14px;background:var(--pine)}
-.chip .mono{color:var(--sage);font-size:12px}
-.chip b{display:block;font-weight:500;color:var(--orange);margin:4px 0 2px}
-.chip::after{content:"";position:absolute;left:100%;top:50%;width:48px;height:1px;background:var(--orange-d)}
-.case h3{margin-bottom:8px}
-.case p{margin:0;color:var(--sage-d);max-width:62em}
-.case .acts{justify-content:flex-start;margin-top:14px}
-.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.fine{margin:0;color:var(--sage-d);font-size:15px;border-top:1px solid var(--hair-d);padding-top:20px}
-
-/* projects */
-.tier{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin:0 0 16px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.proj{color:var(--ink);background:var(--paper);border:1px solid var(--hair-d);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.proj .art{aspect-ratio:16/9;background:var(--forest);display:block;padding:6px}
 .proj .art svg{width:100%;height:100%;display:block}
 .dg text{font:11px "IBM Plex Sans",sans-serif;fill:var(--bone);text-anchor:middle}
 .dg .bx{fill:none;stroke:var(--sage);stroke-opacity:.7}
@@ -184,39 +215,19 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 .dg .ln{fill:none;stroke:var(--orange);stroke-width:1.3}
 .dg .sm{font-size:9.5px;fill:var(--sage)}
 .dg .xs{font-size:9.5px}
-.proj .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.proj h3{font-size:22px}
-.proj p{margin:0;color:var(--sage-d);font-size:16px}
-.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:auto;padding-top:8px}
-.row a{font-size:15px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--orange-d)}
-.builds{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair-d)}
-.builds li{padding:22px 0 0;display:flex;flex-direction:column;gap:8px}
-.builds h3{font-size:22px;letter-spacing:-.02em}
-.builds p{margin:0;color:var(--sage-d);font-size:16px}
-
-.dark .tier,.dark .builds p,.dark .builds .mono{color:var(--sage)}
-.dark .builds{border-color:var(--hair)}
-.builds .tier{font-size:12px}
-.proj .pill{border-color:var(--hair-d);color:var(--sage-d);background:none}
-.proj .pill.on{color:var(--orange-d);border-color:color-mix(in srgb,var(--orange-d) 40%,transparent)}
-.proj .pill.on::before{background:var(--orange-d)}
-.dark .builds .row a{border-color:var(--orange)}
-
-/* evidence-package loop */
-.loop{margin-top:56px;background:var(--forest);color:var(--bone);border-radius:6px;padding:clamp(20px,3vw,40px)}
 .loop .tier{color:var(--sage);margin:0 0 8px}
 .loop h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em;max-width:34ch}
 .loop-fig{margin:30px 0 10px}
 .loop :is(.loop-fig,.loop-figv) svg{display:block;width:100%;height:auto;overflow:visible}
 .loop :is(.loop-fig,.loop-figv) text{font-family:"IBM Plex Sans",sans-serif;font-size:15px;fill:var(--bone)}
-.loop :is(.loop-fig,.loop-figv) .lbl{fill:var(--sage);text-anchor:middle;transition:fill .3s}
-.loop :is(.loop-fig,.loop-figv) .lbl.on{fill:var(--bone);font-weight:600}
+.loop :is(.loop-fig,.loop-figv) .slb{fill:var(--sage);text-anchor:middle;transition:fill .3s}
+.loop :is(.loop-fig,.loop-figv) .slb.on{fill:var(--bone);font-weight:600}
 .loop :is(.loop-fig,.loop-figv) .seg{fill:none;stroke:var(--sage);stroke-opacity:.45;stroke-width:1.5;transition:stroke .3s,stroke-opacity .3s}
 .loop :is(.loop-fig,.loop-figv) .seg.on{stroke:var(--orange);stroke-opacity:1;stroke-width:2.5}
 .loop :is(.loop-fig,.loop-figv) .ret{stroke-dasharray:5 5}
 .loop :is(.loop-fig,.loop-figv) .rlab{font:500 12px "JetBrains Mono",monospace;fill:var(--sage);text-anchor:middle;letter-spacing:.08em}
 .loop :is(.loop-fig,.loop-figv) .rlab.on{fill:var(--orange)}
-.loop :is(.loop-fig,.loop-figv) .st,.loop :is(.loop-fig,.loop-figv) .lbl{cursor:pointer;outline:none}
+.loop :is(.loop-fig,.loop-figv) .st,.loop :is(.loop-fig,.loop-figv) .slb{cursor:pointer;outline:none}
 .loop :is(.loop-fig,.loop-figv) .st rect{fill:var(--pine);stroke:var(--sage);stroke-opacity:.6;transition:fill .3s,stroke .3s}
 .loop :is(.loop-fig,.loop-figv) .st text{font:500 14px "JetBrains Mono",monospace;fill:var(--bone);text-anchor:middle}
 .loop :is(.loop-fig,.loop-figv) .st.on rect{fill:var(--orange);stroke:var(--orange)}
@@ -257,259 +268,18 @@ nav .btn{height:36px;font-size:14px;padding:0 14px}
 @media(max-width:960px){.loop-bd{grid-template-columns:1fr}}
 .loop-figv{display:none}
 @media(max-width:880px){.loop-fig{display:none}.loop-figv{display:block;max-width:420px;margin:22px 0 8px}.loop-figv svg{display:block;width:100%;height:auto}}
-/* about */
-.about-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:start;margin-bottom:56px}
-.about-top h3.label{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
-.about-top .lede{margin-top:28px}
-.geo{width:100%;max-width:240px;justify-self:center;align-self:center}
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--hair);margin-bottom:48px}
-.pr{padding-top:22px}
-.pr h3{margin:0 0 8px;font-size:22px}
-.pr p{margin:0;color:var(--sage);font-size:16px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-items:start}
-.cols h3.label{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin:0 0 14px}
-.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:1px solid var(--hair)}
-.tl li{position:relative;padding-bottom:18px}
-.tl li::before{content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border:1px solid var(--sage);background:var(--forest)}
-.tl li.on::before{background:var(--orange);border-color:var(--orange)}
-.tl .y{font:500 13px "JetBrains Mono",monospace;color:var(--orange);white-space:nowrap}
-.tl b{display:block;font-weight:500}
-.tl small{color:var(--sage);font-size:14px}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
-.list li span:last-child{color:var(--sage);font-size:15px;text-align:right}
-.list a{text-decoration:none}
-.list a:hover{color:var(--orange)}
-
-/* cricket */
-.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
-.field svg{width:100%;height:auto;display:block}
-.cstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
-.cstat{background:var(--paper);border:1px solid var(--hair-d);border-radius:6px;padding:20px}
-.cstat b{display:block;font-weight:500;font-size:40px;letter-spacing:-.04em;line-height:1.1}
-.cstat b.o{color:var(--orange-d)}
-.cstat small{color:var(--sage-d);font-size:14px}
-
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.cream .btn.solid{background:var(--ink);color:var(--bone);border-color:var(--ink)}
-.cream .btn.ghost{color:var(--ink);border-color:var(--hair-d)}
-.endrail{position:absolute;left:max(14px,env(safe-area-inset-left,0px));top:0;bottom:50%;width:12px;display:none}
-@media(min-width:1100px){.endrail{display:block}}
-.endrail::before{content:"";position:absolute;left:5px;top:0;bottom:10px;width:1px;background:var(--orange-d)}
-.endrail::after{content:"";position:absolute;left:0;bottom:0;width:11px;height:11px;background:var(--orange-d)}
-
-footer{padding:28px max(5vw,16px);padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--hair);color:var(--sage);font-size:14px;background:var(--forest)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-
-
-@media(max-width:960px){
- .head,.about-top,.explain,.explain>div:first-child{grid-template-columns:1fr}
- .hero .wrap{display:flex;flex-direction:column;gap:32px}.hero-grid{display:contents}.hero-copy{order:1}.proof{order:2;margin-top:0}.fig{order:3}
- .grid3,.builds{grid-template-columns:repeat(2,minmax(0,1fr))}
- .layers{grid-template-columns:1fr;border-top:0}
- .layer,.layer+.layer{padding:12px 0 12px 16px;border-left:2px solid var(--hair-d)}
- .layer.mine{border-left-color:var(--orange-d)}.layer.mine::after{display:none}
- .case{grid-template-columns:170px minmax(0,1fr)}
- .cols{grid-template-columns:1fr 1fr}.geo{display:none}
- .field{grid-template-columns:1fr}
- .contact{grid-template-columns:1fr}
-}
-@media(max-width:720px){.links{display:none}}
-@media(max-width:600px){
- .grid3,.principles,.cols,.layers,.builds,.proof{grid-template-columns:1fr}
- .layer+.layer{border-left:0;padding-left:0;border-top:1px solid var(--hair-d)}
- .proof a+a{border-left:0;padding-left:0;border-top:1px solid var(--hair);margin-top:20px}
- .case{grid-template-columns:1fr}.chip{justify-self:start}.chip::after{display:none}
- .swipe{display:block}.fig .scr svg{width:460px;max-width:none;max-height:none}
- .fig{padding:12px 8px 12px}
- .now{flex-direction:column;gap:8px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig .e,.fig .m{transition:none}}
-/* de-template: rows instead of three-up grids, smaller radii */
-.principles{grid-template-columns:1fr;gap:0}
-.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
-.pr h3{margin:0}
-.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
-.grid3{grid-template-columns:1fr;gap:16px}
-.proj{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr)}
-.proj .art{aspect-ratio:auto;min-height:200px}
-.proj .bd{justify-content:center;padding:24px 28px}
-.builds{grid-template-columns:1fr;gap:0}
-.builds li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) minmax(0,240px);gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.builds li:first-child{display:block;border-bottom:0;padding-bottom:0}
-.builds li h4{grid-column:1;grid-row:1/3}
-.builds li p{grid-column:2;grid-row:1/3}
-.builds li .mono{grid-column:3;grid-row:1}
-.builds li .row{grid-column:3;grid-row:2;margin-top:0!important}
-@media(max-width:960px){.grid3,.builds{grid-template-columns:1fr}.proj{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
-@media(max-width:720px){.proj{grid-template-columns:1fr}.proj .art{aspect-ratio:16/9}.pr{grid-template-columns:minmax(0,1fr)}.builds li{grid-template-columns:1fr}.builds li>*{grid-column:1!important;grid-row:auto!important}.cols{grid-template-columns:1fr}}
-/* phone: SVG labels render at 12px or more */
-@media(max-width:600px){#loopsvgv .dsc,#loopsvgv .inh,#loopsvgv .num,#loopsvgv .rlab{font-size:15.5px}.fig .rowl{font-size:12.5px}.dg text,.dg .sm,.dg .xs{font-size:11.5px}}
-
-/* ---- Neo Mirai pass: type in three jobs, margin annotation, split-panel Work, calm links, square corners ---- */
-@font-face{font-family:"Chakra Petch";font-weight:300;font-display:swap;src:url(fonts/chakra-petch-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:"Chakra Petch";font-weight:400;font-display:swap;src:url(fonts/chakra-petch-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-wght-normal.woff2) format("woff2")}
-h1,h2{font-family:"Chakra Petch",sans-serif;font-weight:300;text-transform:uppercase;letter-spacing:.005em;line-height:.98}
-h1{font-size:clamp(44px,4.9vw,72px)}
-h2{font-size:clamp(44px,5.8vw,84px)}
-.sub{margin:18px 0 0;font:400 clamp(22px,2.2vw,28px)/1.2 "Newsreader",Georgia,serif;letter-spacing:0;color:var(--orange);text-transform:none}
-.cream .sub{color:var(--orange-d)}
-.lede{font-family:"Newsreader",Georgia,serif;font-size:20px;line-height:1.5}
-.head .lede{align-self:end}
-.links{font:500 12.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;gap:32px}
-.links a{position:relative}
-.links a.cur::after{content:"";position:absolute;left:50%;bottom:-10px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--orange)}
-.btn{white-space:nowrap;border-radius:0;font:500 12.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-.btn.solid{background:var(--orange);color:var(--ink);border-color:var(--orange)}
-.cream .btn.solid{background:var(--ink);color:var(--bone);border-color:var(--ink)}
-.btn i,.go i{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:50%;font:400 12px/1 "IBM Plex Sans",sans-serif;font-style:normal;letter-spacing:0;transition:background .2s,color .2s,border-color .2s}
-.btn.solid i{margin-right:-6px}
-.go{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:500 12.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:inherit;border:0!important}
-.go:hover i{background:var(--orange);border-color:var(--orange);color:var(--ink)}
-.cream .go:hover i,.proj .go:hover i{background:var(--orange-d);border-color:var(--orange-d);color:var(--paper)}
-.acts,.row{gap:4px 28px}
-.fig,.proj,.loop,.cstat,.chip{border-radius:0}
-.pill{border-radius:0}
-.steps button{border-radius:0}
-.proof b,.cstat b{font-family:"Chakra Petch",sans-serif;font-weight:300;letter-spacing:0}
-/* hero: margin annotation */
-.hero-grid{grid-template-columns:28px minmax(0,1.2fr) minmax(0,1fr);gap:40px 48px}
-.anno{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:20px;margin:6px 0 0;padding-right:0;color:var(--sage)}
-.anno span{writing-mode:vertical-rl;font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.anno i{width:1px;flex:1;max-height:160px;background:var(--hair)}
-.anno svg{flex:none}
-.hero .sub{font-size:clamp(24px,2.4vw,34px);margin-top:22px}
-.hero .lede{margin:18px 0 30px;color:#d6d6d3}
-.cta{align-items:center;gap:12px 28px}
-.facts{margin:28px 0 0;color:var(--sage);font:500 12px/1.7 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-.facts b{font-weight:500;color:var(--bone)}
-/* work: split panel */
-.wsplit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--forest);color:var(--bone);border-top:1px solid var(--hair)}
-.wl{padding:clamp(64px,8vw,112px) clamp(24px,4vw,64px) clamp(56px,7vw,96px) max(5vw,16px,env(safe-area-inset-left,0px),calc((100vw - 1240px)/2))}
-.wl .lede{margin:18px 0 0;font-size:18px;max-width:32em}
-.wtl{list-style:none;margin:56px 0 0;padding:0}
-.wtl li{position:relative;display:grid;grid-template-columns:172px 20px minmax(0,1fr);column-gap:22px;padding-bottom:44px;scroll-margin-top:84px}
-.wtl li::before{content:"";position:absolute;left:203.5px;top:24px;bottom:2px;width:1px;background:var(--hair)}
-.wtl li:last-child{padding-bottom:0}.wtl li:last-child::before{display:none}
-.wtl .when{margin:0;color:var(--bone);display:flex;flex-direction:column;gap:2px;font:500 12px/1.6 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;padding-top:5px}
-.wtl .when .k{color:var(--orange)}
-.wtl .when .m{color:var(--sage)}
-.wtl .dot{width:14px;height:14px;margin-top:9px;justify-self:center;border:1.5px solid var(--orange);border-radius:50%}
-.wtl .dot.on{background:var(--orange)}
-.wtl h3{font:400 26px/1.2 "Newsreader",Georgia,serif;letter-spacing:0;color:var(--orange)}
-.wtl p{margin:8px 0 6px;color:#cfcfcc;font-size:16.5px;max-width:34em}
-.wtl .acts{justify-content:flex-start}
-.wl .fine{margin-top:48px;color:var(--sage);border-color:var(--hair)}
-.wr{position:relative;background:var(--bone);color:var(--ink);overflow:clip;min-height:480px}
-.wr svg{position:sticky;top:60px;display:block;width:100%;height:min(100%,calc(100vh - 60px))}
-.wr .vt{position:absolute;left:clamp(20px,3vw,44px);top:clamp(40px,5vw,72px);writing-mode:vertical-rl;color:var(--sage-d);font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
-.wr .leg{background:var(--bone);padding:4px 0 4px 10px;position:absolute;right:clamp(20px,3vw,40px);bottom:28px;color:var(--sage-d);font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-#method{padding-top:clamp(48px,6vw,88px)}
-#method .loop{margin-top:0}
-@media(max-width:960px){
- .anno{order:0;flex-direction:row;margin:0}.anno span{writing-mode:horizontal-tb;white-space:normal;line-height:1.6}.anno i{display:none}
- .wsplit{grid-template-columns:1fr}.wl{padding-right:max(5vw,16px)}.wr{min-height:340px}
-}
-@media(max-width:600px){
- .wtl li{grid-template-columns:20px minmax(0,1fr);column-gap:14px}
- .wtl li::before{left:9.5px}
- .wtl .dot{grid-column:1;grid-row:1;margin-top:5px}
- .wtl .when{grid-column:2;grid-row:1;padding-top:0;margin-bottom:6px}
- .wtl li>div:last-child{grid-column:2}
- .wtl h3{font-size:23px}
- .wr{min-height:300px}
- .links{gap:20px}
- nav .btn i,.anno svg{display:none}
-}
-
-
-/* ---- Recruiter pass: profile card (photo + at-a-glance facts) ---- */
-.cta{row-gap:4px}
-.profile{margin-bottom:56px}
-.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0 0;border-top:1px solid var(--hair)}
-.glance div{padding:14px 20px 14px 0;border-bottom:1px solid var(--hair)}
-.glance dt{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
-.glance dd{margin:6px 0 0;color:var(--bone);font-size:16px;line-height:1.4}
-.about-top .lede{margin-top:0}
-@media(max-width:960px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.glance{grid-template-columns:1fr}.glance div{padding-right:0}}
-/* ---- Motion: one signature (the trace lights a chain in ice); everything else is a fade of 300ms or less ---- */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
-::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-.wtl li.on:has(+ li.on)::before{background:var(--orange);opacity:.7}
-
-/* Dec 4: section numbers, verified proof, tool chips, experience path */
-h2 .sn{display:inline-block;font:500 15px/1 "JetBrains Mono",monospace;letter-spacing:.02em;color:var(--orange);vertical-align:top;margin:.5em .9em 0 0}
-.cream h2 .sn{color:var(--orange-d)}
-.proof a{display:flex;flex-direction:column;align-items:flex-start}
-.proof small{flex:1}
-.proof .vf{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:500 12px/1 "JetBrains Mono",monospace;color:var(--orange);text-underline-offset:3px}
-.proof .vf.off{color:var(--sage)}
-.proof a:hover .vf,.proof a:focus-visible .vf{text-decoration:underline}
-.proofck{display:flex;align-items:center;gap:14px;margin:22px 0 0;color:var(--sage)}
-.proofck .mono:first-child{color:var(--bone)}
-.proofck .bar{display:flex;gap:3px}
-.proofck .bar i{width:18px;height:6px;background:var(--orange)}
 .hands span{margin-bottom:10px}
 .hands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .hands li{font-size:14px;line-height:1;padding:9px 11px;border:1px solid var(--hair);border-radius:3px;color:var(--bone);background:color-mix(in srgb,var(--pine) 50%,transparent)}
-.cream .hands li{border-color:var(--hair-d)}
-.tl{padding-left:0;border-left:0}
-.tl li{display:grid;grid-template-columns:72px 14px minmax(0,1fr);column-gap:16px;padding-bottom:22px}
-.tl li::before{display:none}
-.tl li::after{content:"";position:absolute;left:94.5px;top:20px;bottom:-2px;width:1px;background:var(--hair)}
-.tl li:last-child::after{display:none}
-.tl .y{padding-top:3px;color:var(--sage);font-size:12px;letter-spacing:.06em}
-.tl li.on .y{color:var(--orange)}
-.tl li>i{width:11px;height:11px;margin-top:5px;border:1.5px solid var(--sage);border-radius:50%;background:var(--forest)}
-.tl li.on>i{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 18%,transparent)}
-.tl li>div{grid-column:3}
-.tl b{font-size:17px;line-height:1.3}
-@media(max-width:560px){.proofck{flex-wrap:wrap;gap:8px 12px}}
-
-/* Motion grammar, Dec 4 (adapted from after-effects-studio's Swiss / Blueprint / Dark-keynote notes):
-   two curves only: the snap for things that arrive, linear for lines being drawn.
-   Entrances are clip-reveals, never fades; related items 0.15-0.2s apart; one small overshoot, on the verdict only. */
-:root{--snap:cubic-bezier(.7,0,.2,1);--land:cubic-bezier(.2,.9,.25,1.25)}
-.mo h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.mo h1 .w>span{display:inline-block;transform:translateY(105%);animation:mo-rise .9s var(--snap) forwards;animation-delay:calc(var(--i)*60ms + 120ms)}
-@keyframes mo-rise{to{transform:none}}
-.mo .mo-h{clip-path:inset(0 0 100% 0);transform:translateY(.25em)}
-.mo .mo-h.in{animation:mo-clip .8s var(--snap) forwards}
-@keyframes mo-clip{to{clip-path:inset(0 0 -10% 0);transform:none}}
 .mo .mo-draw{stroke-dasharray:1;stroke-dashoffset:1}
 .mo .in .mo-draw,.mo .mo-draw.in{animation:mo-draw var(--d,.7s) linear forwards;animation-delay:var(--t,0s)}
 @keyframes mo-draw{to{stroke-dashoffset:0}}
-.mo .proof .vf{clip-path:inset(0 100% 0 0)}
-.mo .proof.in .vf{animation:mo-wipe .6s var(--snap) forwards;animation-delay:calc(var(--i)*180ms + 900ms)}
-.mo .proof.in .vf svg{animation:mo-land .45s var(--land) both;animation-delay:calc(var(--i)*180ms + 1250ms)}
-@keyframes mo-wipe{to{clip-path:inset(0 -4% 0 0)}}
-@keyframes mo-land{from{transform:scale(.4)}to{transform:none}}
-.mo .proofck .bar i{transform:scaleX(0);transform-origin:left}
-.mo .proofck.in .bar i{animation:mo-fill .5s linear forwards;animation-delay:calc(var(--i)*180ms + 1500ms)}
-@keyframes mo-fill{to{transform:none}}
-.mo .tl li::after{transform:scaleY(0);transform-origin:top}
-.mo .tl li>i{transform:scale(0)}
-.mo .tl.in li::after{animation:mo-fill-y .5s linear forwards;animation-delay:calc(var(--i)*180ms + 120ms)}
-.mo .tl.in li>i{animation:mo-pop .4s var(--snap) forwards;animation-delay:calc(var(--i)*180ms)}
-@keyframes mo-fill-y{to{transform:none}}
-@keyframes mo-pop{to{transform:none}}
-@media print{.mo *{animation:none!important;clip-path:none!important;transform:none!important;stroke-dashoffset:0!important}}
-
-/* Moment 1: the trace packet in Fig. 1 */
 .fig .pk{fill:var(--bone);stroke:var(--orange);stroke-width:2;pointer-events:none;transition:opacity .25s}
 .fig .n.hit .m{animation:mo-hit .5s var(--land)}
 @keyframes mo-hit{from{transform:scale(2.1)}to{transform:none}}
 .fig .n .m{transform-box:fill-box;transform-origin:center}
 .fig .ring{fill:none;stroke:var(--orange);stroke-width:1.5;transform-box:fill-box;transform-origin:center;pointer-events:none;animation:mo-ring 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes mo-ring{from{transform:scale(1);opacity:1}to{transform:scale(5.5);opacity:0}}
-.proof a.ping .pill.on{animation:mo-ping 1.4s var(--snap)}
-@keyframes mo-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--orange) 70%,transparent);background:var(--orange);color:var(--ink)}100%{box-shadow:0 0 0 14px transparent}}
-/* Moment 2: scroll-driven review */
 .loop.pinned>.stage{position:sticky;background:var(--forest);z-index:1}
 .loop .track{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:square}
 .loop .pkt{fill:var(--bone);stroke:var(--orange);stroke-width:2}
@@ -518,79 +288,206 @@ h2 .sn{display:inline-block;font:500 15px/1 "JetBrains Mono",monospace;letter-sp
 .loop .end.stamped rect.b{fill:color-mix(in srgb,var(--orange) 18%,transparent)}
 @keyframes mo-stamp{from{transform:scale(1.5);opacity:.2}to{transform:none;opacity:1}}
 .loop:not(.pinned) .track,.loop:not(.pinned) .pkt{display:none}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{animation:none!important;transition-property:color,background-color,border-color,opacity,fill,stroke,stroke-opacity!important}
- @view-transition{navigation:none}
+.fig,.loop,.steps button{border-radius:0}
+@media(max-width:600px){#loopsvgv .dsc,#loopsvgv .inh,#loopsvgv .num,#loopsvgv .rlab{font-size:15.5px}.fig .rowl{font-size:12.5px}.dg text,.dg .sm,.dg .xs{font-size:11.5px}
+ .swipe{display:block}.fig .scr svg{width:460px;max-width:none;max-height:none}.fig{padding:12px 8px 12px}}
+
+/* §5 operator */
+.op{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.op .say{font-size:clamp(19px,1.7vw,22px);line-height:1.55}
+.rules{list-style:none;margin-top:36px;border-top:1px solid var(--rule)}
+.rules li{display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-bottom:1px solid var(--rule)}
+.rules li span{font:500 13px/1.7 var(--mono);color:var(--ice)}
+.rules b{font:400 19px/1.3 var(--disp);display:block;margin-bottom:4px}
+.rules p{color:var(--mute);font-size:15.5px}
+.facts{display:grid;grid-template-columns:auto 1fr;font-size:15.5px;border-top:1px solid var(--rule2)}
+.facts dt,.facts dd{padding:12px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--mute);padding-right:24px}
+.tl{list-style:none;margin-top:36px;position:relative}
+.tl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;border-left:1.5px dotted var(--rule2)}
+.tl li{position:relative;padding:0 0 22px 28px}
+.tl li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mute);background:var(--ink)}
+.tl li:first-child::before{background:var(--ice);border-color:var(--ice)}
+.tl .y{font:500 12.5px/1.6 var(--mono);color:var(--mute)}
+.tl b{display:block;font-weight:500;font-size:16px}
+.tl span:last-child{color:var(--mute);font-size:14.5px}
+.writing{margin-top:12px;display:grid;gap:8px;font-size:15.5px}
+@media (max-width:900px){.op{grid-template-columns:minmax(0,1fr)}}
+
+/* §6 on the field */
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.field svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.field svg .rope{fill:none;stroke:var(--ice);stroke-width:1.5;stroke-dasharray:6 6}
+.field svg .ring{fill:none;stroke:var(--rule2);stroke-width:1}
+.field svg .pitch{fill:var(--ink2);stroke:var(--mute);stroke-width:1}
+.field svg .shot{fill:none;stroke:var(--ice);stroke-width:1.5;stroke-linecap:round}
+.field svg text{fill:var(--mute);font:500 11px var(--mono);letter-spacing:.06em}
+.js .field:not(.go) .shot{stroke-dashoffset:var(--l)}
+.field .shot{stroke-dasharray:var(--l);transition:stroke-dashoffset 1.1s cubic-bezier(.3,0,.1,1)}
+.nums{display:grid;gap:0;border-top:1px solid var(--rule2);margin-top:28px}
+.nums div{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+.nums b{font:300 clamp(34px,3.6vw,48px)/1 var(--disp)}
+.nums span{color:var(--mute);font-size:15.5px}
+@media (max-width:900px){.field{grid-template-columns:minmax(0,1fr)}.field svg{max-width:380px}}
+
+/* §7 tools */
+.tools{list-style:none;border-top:1px solid var(--rule2)}
+.tools li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(140px,auto);gap:12px 32px;padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.tools h3{font-size:24px}
+.tools .m{display:block;margin-top:6px;font:500 12px/1.4 var(--mono);color:var(--mute)}
+.tools p{color:var(--mute);font-size:16px}
+.tools .links{display:flex;gap:16px;flex-wrap:wrap;justify-content:flex-end;font-size:15px}
+.tier{margin:40px 0 0;padding-bottom:12px}
+@media (max-width:860px){.tools li{grid-template-columns:minmax(0,1fr)}.tools .links{justify-content:flex-start}}
+
+.tools.flag li{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px 36px;align-items:center}
+.tools .art{display:block;background:var(--pine);border:1px solid var(--hair);padding:6px}
+.tools .art svg{display:block;width:100%;height:auto}
+.tools .bd{display:grid;gap:8px}
+.tools .bd .links{justify-content:flex-start;margin-top:4px}
+@media (max-width:760px){.tools.flag li{grid-template-columns:minmax(0,1fr)}}
+/* the evidence loop sits in the document column */
+.loop{margin:0;padding:0;background:none}
+.loop .loop-hd{margin-bottom:12px}
+.loop-fig{margin:20px 0 10px}
+.loop-bd{margin-top:8px}
+.detail h4{font:300 clamp(24px,2.4vw,30px)/1.15 var(--disp)}
+/* §8 contact */
+.contact .big{display:inline-block;font:300 clamp(28px,5.6vw,78px)/1.05 var(--disp);letter-spacing:-.02em;text-decoration:none;word-break:break-word;border-bottom:2px solid var(--deep);padding-bottom:6px;transition:color .2s,border-color .2s}
+.contact .big:hover{color:var(--ice);border-color:var(--ice)}
+.contact .row{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:16px}
+.contact p.note{margin-top:24px;color:var(--mute);font-size:18px}
+footer{margin-top:clamp(100px,12vw,160px);padding:22px 0 40px;border-top:1px solid var(--rule2);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-<nav aria-label="Main">
- <div class="wrap">
-  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="var(--pine)" stroke="var(--sage)" stroke-opacity=".4"/><text x="13" y="45" fill="var(--bone)" font-size="40" font-family="IBM Plex Sans,sans-serif" font-weight="600">s</text><rect x="43" y="40" width="9" height="9" fill="var(--orange)"/></svg>Sanjeev K Paul</a>
-  <div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#beyond">Beyond work</a><a href="#projects">Projects</a></div>
-  <a class="btn ghost navcv" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé</a>
-  <a class="btn solid" href="#contact">Get in touch <i aria-hidden="true">→</i></a>
-  <button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open navigation"><span></span><span></span></button>
- </div>
- <div class="mnav" id="mnav" hidden><a href="#work">Work</a><a href="#about">About</a><a href="#beyond">Beyond work</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé PDF</a></div>
-</nav>
-<div class="rail" aria-hidden="true"><i></i></div>
+<a class="skip" href="#records">Skip to work</a>
 
-<header class="band dark hero" id="top">
- <div class="wrap">
-  <div class="hero-grid">
-   <p class="anno"><span>FIPS 140-3 · ISO/IEC 19790 · SP 800-140</span><i aria-hidden="true"></i><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x=".75" y=".75" width="20.5" height="20.5" fill="none" stroke="var(--orange)" stroke-width="1.2"/><path d="M5 11.5l4 4 8-9" fill="none" stroke="var(--orange)" stroke-width="1.6"/></svg></p>
-   <div class="hero-copy">
-    <h1>I help security products prove what they claim.</h1>
-    <p class="sub">FIPS 140-3 &amp; Common Criteria</p>
-    <p class="lede">I turn security standards into questions engineers can answer, and their answers into evidence a lab can certify.</p>
-    <div class="cta"><a class="btn solid" href="#work">Selected work <i aria-hidden="true">↓</i></a><a class="go" href="https://www.linkedin.com/in/sanjeev-kumar-paul/" rel="me">LinkedIn <i aria-hidden="true">↗</i></a><a class="go" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email <i aria-hidden="true">→</i></a><a class="go" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé <i aria-hidden="true">↓</i></a></div>
-    <p class="facts"><b>Sanjeev K Paul · Security Compliance Analyst, Fortinet</b><br>Ottawa, Canada · Eligible for security clearance</p>
-   </div>
-   <figure class="fig" aria-labelledby="figcap">
-    <p class="swipe">Swipe to see the whole graph →</p><div class="scr"><svg viewBox="-6 0 472 572" id="net" role="group" aria-label="Traceability graph. Use arrow keys to move between nodes; each one traces its chain."></svg></div>
-    <figcaption id="figcap"><span class="k">Fig. 1 · Trace</span><span class="v" id="tracev" aria-live="polite">Algorithms → AES-GCM → ACVP → Test report → CMVP certificate</span></figcaption>
-   </figure>
-  </div>
-  <div class="proof">
-   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493"><span class="pill on">Validated</span><b>#5493</b><small>NIST CMVP certificate, FortiClient Crypto Module v1.0</small><span class="vf"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Verified · NIST record <i aria-hidden="true">↗</i></span></a>
-   <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931"><span class="pill">CMVP #4931</span><b>1st</b><small>Fortinet FIPS 140-3 VPN certification, FortiClient 7.0.2</small><span class="vf"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.4l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Verified · NIST record <i aria-hidden="true">↗</i></span></a>
-   <a href="#about"><span class="pill">Since 2022</span><b>4+</b><small>Years in FIPS 140-3 and Common Criteria, Fortinet, Ottawa</small><span class="vf off">See the timeline <i aria-hidden="true">↓</i></span></a>
-  </div>
-  <p class="proofck"><span class="mono">cmvp.check</span><span class="bar" aria-hidden="true"><i></i><i></i></span><span class="mono">2 of 2 certificates on the NIST CMVP list</span></p>
- </div>
+<header class="run">
+  <a class="id" href="#top"><i aria-hidden="true"></i>Sanjeev K Paul</a>
+  <div class="doc lbl"><span>Non-proprietary Security Policy</span><span id="cur">§1 General</span></div>
+  <button class="pg" id="pgbtn" type="button" aria-expanded="false" aria-controls="toc"><span class="of">Page </span><b id="pgn">1</b><span> / 8</span><i class="ic down" aria-hidden="true"></i></button>
+  <a class="mail" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me</a>
 </header>
 
-<section class="wsplit" id="work">
- <div class="wl">
-  <h2><span class="sn" aria-hidden="true">#01</span>Work</h2>
-  <p class="sub">Certifications at Fortinet, and my part in each.</p>
-  <p class="lede">I own the documentation for every current Fortinet FIPS 140-3 project: the Security Policy, the finite state model and all required evidence. Public records are linked.</p>
-  <ol class="wtl" id="cases"></ol>
-  <p class="fine">Certificates are issued to modules and products, not people. Each entry says what my part was.</p>
- </div>
- <div class="wr" aria-hidden="true">
-  <span class="vt">Boundary → evidence → lab → certificate</span>
-  <svg viewBox="0 0 720 900" preserveAspectRatio="xMidYMid slice">
-   <circle cx="470" cy="250" r="190" fill="var(--orange)"/>
-   <circle cx="300" cy="420" r="230" fill="none" stroke="var(--orange-d)" stroke-opacity=".35"/>
-   <g stroke="var(--ink)" stroke-width="1" fill="none"><path d="M150 900V300M180 900V430M560 900V120M590 900V180M600 900V160M640 900V260M560 120h30M590 180h10"/></g>
-   <g fill="var(--ink)"><rect x="420" y="520" width="150" height="260"/><rect x="0" y="780" width="720" height="10"/><rect x="40" y="740" width="420" height="6"/></g>
-   <g fill="none" stroke="var(--bone)" stroke-width="1"><path d="M440 560h110M440 600h110M440 640h110M440 680h70"/></g>
-   <rect x="452" y="470" width="44" height="44" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><path d="M462 492l8 8 16-18" fill="none" stroke="var(--orange-d)" stroke-width="2.4"/>
-   <path d="M260 740v-62" stroke="var(--ink)" stroke-width="2"/><circle cx="260" cy="670" r="7" fill="var(--ink)"/>
-  </svg>
-  <span class="leg">● Validated &nbsp; ○ In review</span>
- </div>
+<div class="page">
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="lbl" style="margin-bottom:14px">Contents</p>
+  <ol>
+    <li><a href="#top"><span>§1</span>General</a></li>
+    <li><a href="#boundary"><span>§2</span>Boundary</a></li>
+    <li><a href="#records"><span>§3</span>Validation records</a></li>
+    <li><a href="#fsm"><span>§4</span>Method</a></li>
+    <li><a href="#operator"><span>§5</span>Operator</a></li>
+    <li><a href="#field"><span>§6</span>Other services</a></li>
+    <li><a href="#tools"><span>§7</span>Tools</a></li>
+    <li><a href="#contact"><span>§8</span>Contact</a></li>
+  </ol>
+  <div class="meta">
+    <a class="ln" href="cv.pdf" style="font-size:14px">Résumé (PDF)</a>
+    <a class="ln" href="https://www.linkedin.com/in/sanjeev-kumar-paul/" style="font-size:14px">LinkedIn</a>
+  </div>
+</nav>
+
+<main>
+<!-- §1 cover -->
+<section class="cover" id="top" data-sec="§1 General">
+  <div class="docline">
+    <span class="lbl" data-hex>§1 · General</span>
+    <span class="lbl">Module: Sanjeev K Paul</span>
+    <span class="lbl">FIPS 140-3 · ISO/IEC 19790 · SP 800-140</span>
+    <span class="lbl">Ottawa · Dec 2026</span>
+  </div>
+  <div class="cgrid">
+  <div>
+  <h1>I help security products <span class="vt">prove</span> what they claim.</h1>
+  <p class="lede">Compliance analyst at Fortinet. I turn FIPS 140-3 and Common Criteria requirements into questions engineers can answer, and their answers into evidence a lab can certify. This page is written the way I write those documents.</p>
+  <div class="acts">
+    <a class="btn pri" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <i class="ic right" aria-hidden="true"></i></a>
+    <a class="btn" href="#records">Read the records <i class="ic down" aria-hidden="true"></i></a>
+    <a class="btn" href="cv.pdf">Résumé <i class="ic down" aria-hidden="true"></i></a>
+  </div>
+  </div>
+  <figure class="fig" aria-labelledby="figcap">
+    <p class="swipe">Swipe to see the whole graph</p><div class="scr"><svg viewBox="-6 0 472 572" id="net" role="group" aria-label="Traceability graph. Use arrow keys to move between nodes; each one traces its chain."></svg></div>
+    <figcaption id="figcap"><span class="k">Fig. 1 · Trace</span><span class="v" id="tracev" aria-live="polite">Algorithms → AES-GCM → ACVP → Test report → CMVP certificate</span></figcaption>
+  </figure>
+  </div>
+  <div class="summary" role="list" aria-label="Validation summary">
+    <div role="listitem"><b><em>2</em></b><span>CMVP certificates on the NIST list</span></div>
+    <div role="listitem"><b>2</b><span>FortiProxy modules in CMVP review</span></div>
+    <div role="listitem"><b>1</b><span>Common Criteria evaluation, FortiProxy 7.4</span></div>
+    <div role="listitem"><b>4+</b><span>Years in FIPS 140-3 and Common Criteria</span></div>
+  </div>
 </section>
 
-<section class="band cream" id="method" aria-label="How I build the evidence">
- <div class="wrap">
+<!-- §2 boundary -->
+<section class="sec" id="boundary" data-sec="§2 Boundary">
+  <div class="sh">
+    <span class="no" data-hex aria-hidden="true">§2</span>
+    <h2>I work on the boundary between engineering and the lab.</h2>
+    <p class="sub">Every validation starts by agreeing what is inside the module and what is not. Here is mine: what I own, and who it connects.</p>
+  </div>
+
+  <div class="bnd" id="bnd">
+    <div class="side in">
+      <p class="lbl">Data input</p>
+      <div class="ext">Engineering<small>Design detail, source</small></div>
+      <div class="ext">QA<small>Self-test behaviour, results</small></div>
+      <div class="ext">Product teams<small>Scope, versions, timelines</small></div>
+    </div>
+    <div class="box">
+      <svg class="edge" id="edge" aria-hidden="true"><rect x="0.75" y="0.75" width="10" height="10" rx="6" pathLength="1200"/></svg>
+      <div class="bt"><span class="lbl">Boundary · what I write</span><span class="lbl">Level 1</span></div>
+      <ul>
+        <li>Security Policy<small>NIST SP 800-140B</small></li>
+        <li>Finite state model<small>ISO/IEC 19790</small></li>
+        <li>Vendor Evidence document<small>ISO/IEC 24759 VE</small></li>
+        <li>Assertion map<small>ISO/IEC 24759 AS</small></li>
+        <li>Entropy assessment<small>NIST SP 800-90B</small></li>
+        <li>Lab comment resolution<small>ISO/IEC 24759 TE</small></li>
+      </ul>
+      <p class="me"><i aria-hidden="true"></i>For every current Fortinet FIPS 140-3 project.</p>
+    </div>
+    <div class="side out">
+      <p class="lbl">Data output</p>
+      <div class="ext">Accredited lab<small>Evidence for each assertion</small></div>
+      <div class="ext">NIST CMVP<small>Security Policy, posted with the cert</small></div>
+      <div class="ext">Canadian Centre for Cyber Security<small>Joint review and listing</small></div>
+    </div>
+  </div>
+
+  <table class="iface">
+    <caption class="lbl">Table 2 · What crosses the boundary</caption>
+    <thead><tr><th>Interface</th><th>Crosses</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Data input</td><td>Each requirement, turned into a concrete question an engineer can answer.</td><td>Engineers answer questions, not standards.</td></tr>
+      <tr><td>Data output</td><td>Each answer, turned into evidence the lab can examine without me in the room.</td><td>The package has to stand on its own.</td></tr>
+      <tr><td>Status output</td><td>An answer to every lab comment, traced back to its assertion.</td><td>Rounds end when nothing is left open.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- §3 records -->
+<section class="sec" id="records" data-sec="§3 Validation records">
+  <div class="sh">
+    <span class="no" data-hex aria-hidden="true">§3</span>
+    <h2>Four Fortinet modules. My part in each.</h2>
+    <p class="sub">Certificates are issued to modules and products, not people. Public records are linked so you can check them.</p>
+  </div>
+  <ol class="rec" id="rec"></ol>
+  <p class="check"><span>cmvp.check</span><b>2 of 2</b><span>certificates found on the NIST CMVP list</span></p>
+</section>
+
+<!-- §4 method: the evidence loop -->
+<section class="sec" id="fsm" data-sec="§4 Method">
   <div class="loop" id="loop">
-   <div class="loop-hd"><h3>How I build the evidence: every assertion answered, then round again until the lab agrees.</h3></div>
+   <div class="sh loop-hd"><span class="no" data-hex aria-hidden="true">§4</span><h2>Every assertion answered, then round again until the lab agrees.</h2></div>
    <div class="loop-fig"><svg viewBox="0 0 1200 440" id="loopsvg" role="group" aria-label="Evidence package loop. Inputs feed six steps left to right; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-figv"><svg viewBox="0 0 400 700" id="loopsvgv" role="group" aria-label="Evidence package loop. Six steps top to bottom; lab review either sends the package to CMVP or back to the start for the next lab round; select a step to read what it involves."></svg></div>
    <div class="loop-bd">
@@ -599,101 +496,179 @@ h2 .sn{display:inline-block;font:500 15px/1 "JetBrains Mono",monospace;letter-sp
     <div class="hands"><span>Hands-on with</span><ul><li>Security Policy</li><li>Finite state model</li><li>Vendor Evidence document</li><li>ISO/IEC 24759 assertions</li><li>SP 800-90B entropy assessment</li><li>Memory latency data collection</li><li>Lab comment resolution</li></ul></div>
    </div>
   </div>
-  <div class="explain">
-   <div><h3>A validation proves that a module does what FIPS 140-3 requires.</h3><p class="note">An accredited lab tests it; NIST and the Canadian Centre for Cyber Security review the evidence and list it. The marked layers are where my work sits. Common Criteria judges a whole product against a protection profile instead.</p></div>
-   <div class="layers" id="layers"></div>
-  </div>
- </div>
 </section>
 
-<section class="band dark" id="about">
- <div class="wrap">
-  <div class="profile">
-   <div>
-    <h2><span class="sn" aria-hidden="true">#02</span>About</h2><p class="sub">Standards are detailed. People are complicated.</p>
-    <dl class="glance">
-     <div><dt>Role</dt><dd>Security Compliance Analyst, Fortinet</dd></div>
-     <div><dt>Experience</dt><dd>4+ years · FIPS 140-3, Common Criteria</dd></div>
-     <div><dt>Location</dt><dd>Ottawa, Canada</dd></div>
-     <div><dt>Clearance</dt><dd>Eligible</dd></div>
-     <div><dt>Certifications</dt><dd>CySA+ · Security+ · eJPT</dd></div>
-     <div><dt>Education</dt><dd>Master’s, Information Systems Security · Concordia</dd></div>
-    </dl>
-   </div>
+<!-- §5 operator -->
+<section class="sec" id="operator" data-sec="§5 Operator">
+  <div class="sh">
+    <span class="no" data-hex aria-hidden="true">§5</span>
+    <h2>Standards are detailed. People are complicated.</h2>
   </div>
-  <div class="about-top">
-   <div>
-    <p class="lede">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p></div>
-   <div><h3 class="label">Experience</h3>
-    <ul class="tl">
-     <li class="on"><span class="y">2025–now</span><i aria-hidden="true"></i><div><b>Project Management Compliance Analyst</b><small>Fortinet, Ottawa</small></div></li>
-     <li><span class="y">2023</span><i aria-hidden="true"></i><div><b>Junior Project Management Compliance Analyst</b><small>Fortinet</small></div></li>
-     <li><span class="y">2022</span><i aria-hidden="true"></i><div><b>Junior Compliance Analyst</b><small>Fortinet</small></div></li>
-     <li><span class="y">2020–22</span><i aria-hidden="true"></i><div><b>Master’s, Information Systems Security</b><small>Concordia University</small></div></li>
-    </ul></div>
+  <div class="op">
+    <div>
+      <p class="say">I came to Canada for defensive security, and a role in certification changed the direction. The value is in the translation: I sit between engineering, QA, product teams and accredited labs, and keep everyone working from the same understanding.</p>
+      <ol class="rules">
+        <li><span>01</span><div><b>Define the boundary.</b><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div></li>
+        <li><span>02</span><div><b>Ask what we can actually demonstrate.</b><p>Turn each requirement into a concrete question an engineer can answer.</p></div></li>
+        <li><span>03</span><div><b>Leave evidence someone else can follow.</b><p>Turn each answer into evidence a lab can examine without me in the room.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <dl class="facts">
+        <dt>Role</dt><dd>Project Management Compliance Analyst, Fortinet</dd>
+        <dt>Location</dt><dd>Ottawa · open to Ottawa and US-remote roles</dd>
+        <dt>Clearance</dt><dd>Eligible</dd>
+        <dt>Certifications</dt><dd>CySA+ · Security+ · eJPT · studying for CISSP</dd>
+        <dt>Education</dt><dd>Master’s, Information Systems Security, Concordia</dd>
+      </dl>
+      <ol class="tl" aria-label="Experience">
+        <li><span class="y">2025–now</span><b>Project Management Compliance Analyst</b><span>Fortinet, Ottawa</span></li>
+        <li><span class="y">2023</span><b>Junior Project Management Compliance Analyst</b><span>Fortinet</span></li>
+        <li><span class="y">2022</span><b>Junior Compliance Analyst</b><span>Fortinet</span></li>
+        <li><span class="y">2020–22</span><b>Master’s, Information Systems Security</b><span>Concordia University</span></li>
+      </ol>
+      <p class="lbl" style="margin-top:12px">Writing</p>
+      <div class="writing">
+        <a class="ln" href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? (IJAR, 2022)</a>
+        <a class="ln" href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium</a>
+      </div>
+    </div>
   </div>
-  <div class="principles">
-   <div class="pr"><h3>Define the boundary.</h3><p>Agree what is inside the module and what is not, before anyone tests anything.</p></div>
-   <div class="pr"><h3>Ask what we can actually demonstrate.</h3><p>Turn each requirement into a concrete question an engineer can answer.</p></div>
-   <div class="pr"><h3>Leave evidence someone else can follow.</h3><p>Turn each answer into evidence a lab can examine without me in the room.</p></div>
-  </div>
-  <div class="cols">
-   <div><h3 class="label">Certifications</h3><ul class="list"><li><span>CySA+</span><span>CompTIA</span></li><li><span>Security+</span><span>CompTIA</span></li><li><span>eJPT</span><span>INE Security</span></li></ul></div>
-   <div><h3 class="label">Writing</h3><ul class="list"><li><a href="https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf">SoK: Is iPhone Actually Secure? ↗</a><span>IJAR · 2022</span></li><li><a href="https://medium.com/@sanjeevkumarpaul25">Notes on Medium ↗</a><span>Security and tech</span></li></ul></div>
-  </div>
- </div>
 </section>
 
-<section class="band cream" id="beyond">
- <div class="wrap field">
-  <div>
-   <h2><span class="sn" aria-hidden="true">#03</span>Beyond work</h2><p class="sub">On the field.</p>
-   <p class="lede" style="margin-top:24px">Cricket has been a constant, and the part I enjoy most looks a lot like my job: getting a group of people to the same result, on the same day.</p>
-   <div class="cstats">
-    <div class="cstat"><b class="o">1,000+</b><small>runs in the 2025 season, average 42</small></div>
-    <div class="cstat"><b>2</b><small>finals with Canterbury Cricket Club, as captain and vice-captain</small></div>
-    <div class="cstat" style="grid-column:1/-1"><b style="font-size:26px;letter-spacing:-.02em">OVCC T20 MVP and Best Batter</b><small>2025 season · <a href="https://canterburycricketclub.com">club website ↗</a></small></div>
-   </div>
+<!-- §6 field -->
+<section class="sec" id="field" data-sec="§6 Other services">
+  <div class="sh">
+    <span class="no" data-hex aria-hidden="true">§6</span>
+    <h2>A different boundary. On the field.</h2>
   </div>
-  <svg viewBox="0 0 520 460" aria-hidden="true" id="pitch"></svg>
- </div>
-</section>
-
-<section class="band dark" id="projects">
- <div class="wrap">
-  <div class="head">
-   <div><h2><span class="sn" aria-hidden="true">#04</span>Projects</h2><p class="sub">Tools I built for problems I kept running into.</p></div>
-   <p class="lede">Built on my own time. Each diagram shows what the tool actually does.</p>
+  <div class="field" id="fieldwrap">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <circle class="ring" cx="200" cy="200" r="110"/>
+      <circle class="rope" cx="200" cy="200" r="186"/>
+      <rect class="pitch" x="190" y="160" width="20" height="80" rx="1"/>
+      <path class="shot" style="--l:190" d="M200 175 Q 260 90 330 70"/>
+      <path class="shot" style="--l:180" d="M200 175 Q 110 120 40 150" />
+      <path class="shot" style="--l:200" d="M200 175 Q 300 230 350 300"/>
+      <path class="shot" style="--l:170" d="M200 175 Q 160 280 120 360"/>
+      <text x="200" y="44" text-anchor="middle">BOUNDARY</text>
+    </svg>
+    <div>
+      <p class="say" style="font-size:clamp(18px,1.6vw,21px)">Cricket has been a constant, and the part I enjoy most looks a lot like my job: getting a group of people to the same result, on the same day.</p>
+      <div class="nums">
+        <div><b>1,000+</b><span>runs in the 2025 season, average 42</span></div>
+        <div><b>2</b><span>finals with Canterbury Cricket Club, as captain and vice-captain</span></div>
+        <div><b>MVP</b><span>OVCC T20 MVP and Best Batter, 2025 season</span></div>
+      </div>
+      <p style="margin-top:18px;font-size:15.5px"><a class="ln" href="https://canterburycricketclub.com">Canterbury Cricket Club website</a></p>
+    </div>
   </div>
-  <p class="tier">Flagship tools</p>
-  <div class="grid3" id="projs"></div>
-  <ul class="builds" id="builds"></ul>
- </div>
 </section>
 
-<section class="band cream" id="contact">
- <span class="endrail" aria-hidden="true"></span>
- <div class="wrap contact">
-  <div><h2><span class="sn" aria-hidden="true">#05</span>Contact</h2><p class="sub">Let’s talk.</p><p class="lede" style="margin-top:24px">A role, a tricky validation question, a project you’re building, or cricket. Eligible for security clearance.</p></div>
-  <div><div class="cta"><a class="btn solid" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <i aria-hidden="true">→</i></a><a class="go" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn <i aria-hidden="true">↗</i></a><a class="go" href="https://github.com/snj3vpaul/">GitHub <i aria-hidden="true">↗</i></a><a class="go" href="cv.pdf" download="Sanjeev-K-Paul-Resume.pdf">Résumé <i aria-hidden="true">↓</i></a></div><p class="mono" style="color:var(--sage-d);margin:14px 0 0;overflow-wrap:anywhere">sanjeevkumarpaul25@gmail.com</p></div>
- </div>
+<!-- §7 tools -->
+<section class="sec" id="tools" data-sec="§7 Tools">
+  <div class="sh">
+    <span class="no" data-hex aria-hidden="true">§7</span>
+    <h2>Tools I built for problems I kept running into.</h2>
+  </div>
+  <ul class="tools flag" id="tl1"></ul>
+  <p class="lbl tier">Community and ongoing builds</p>
+  <ul class="tools" id="tl2"></ul>
 </section>
 
-<footer><div class="wrap"><span>Sanjeev K Paul · Ottawa · © 2026</span><span class="mono">FIPS 140-3 · CMVP · Common Criteria</span></div></footer>
+<!-- §8 contact -->
+<section class="sec contact" id="contact" data-sec="§8 Contact">
+  <div class="sh">
+    <span class="no" data-hex aria-hidden="true">§8</span>
+    <h2>Let’s talk.</h2>
+  </div>
+  <a class="big" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">sanjeevkumarpaul25@gmail.com</a>
+  <p class="note">A role, a tricky validation question, a project you’re building, or cricket. Eligible for security clearance.</p>
+  <div class="row">
+    <a class="ln" href="https://www.linkedin.com/in/sanjeev-kumar-paul/">LinkedIn</a>
+    <a class="ln" href="https://github.com/snj3vpaul/">GitHub</a>
+    <a class="ln" href="cv.pdf">Résumé (PDF)</a>
+  </div>
+  <footer>
+    <span class="lbl">End of document · Sanjeev K Paul · Ottawa · © 2026</span>
+    <span class="lbl">FIPS 140-3 · CMVP · Common Criteria</span>
+  </footer>
+</section>
+</main>
+</div>
 
 <script>
-{const mt=document.querySelector('.mtog'),mn=document.getElementById('mnav');
-const setM=o=>{mt.setAttribute('aria-expanded',String(o));mt.setAttribute('aria-label',o?'Close navigation':'Open navigation');mn.hidden=!o};
-mt.addEventListener('click',()=>{const o=mt.getAttribute('aria-expanded')!=='true';setM(o);if(o)mn.querySelector('a').focus()});
-mn.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mt.getAttribute('aria-expanded')==='true'){setM(false);mt.focus()}});
-document.addEventListener('click',e=>{if(!e.target.closest('nav'))setM(false)});}
-{
-const F='var(--forest)',B='var(--bone)',O='var(--orange)',S='var(--sage)';
-const NS='http://www.w3.org/2000/svg';
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+document.documentElement.classList.add('js');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
 
+/* §3 records */
+const recs=[
+ {on:1,k:'#5493',d:'17 Aug 2026 · Level 1',s:'Validated',t:'FortiClient Crypto Module v1.0',p:'Scoped the module boundary, then wrote the Security Policy, the finite state model and the evidence NIST validated.',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493'],['Case study','project-forticlient-crypto-module.html']]},
+ {on:1,k:'#4931',d:'20 Dec 2024 · Level 1',s:'Validated',x:'Interim · sunset 19 Dec 2026',t:'FortiClient Crypto Library 7.0.2',p:'Fortinet’s first FIPS 140-3 VPN certification. I led the workstream and wrote the Security Policy, finite state model and supporting evidence.',a:[['NIST record','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931'],['Case study','project-forticlient-7-0-2.html']]},
+ {k:'2 modules',d:'Firmware and VM · Level 1',s:'In CMVP review',t:'FortiProxy firmware and VM',p:'Coordinating two Level 1 validations through NIST CMVP review, and writing the Security Policy, finite state model and evidence for both.',a:[['Case study','project-fortiproxy.html']]},
+ {k:'CC',d:'AISEP · under way',s:'In evaluation',t:'FortiProxy 7.4',p:'Common Criteria evaluation of FortiProxy 7.4, Fortinet’s secure web gateway, through the Australian Information Security Evaluation Program.',a:[['AISEP listing','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74']]}
+];
+$('#rec').innerHTML=recs.map(r=>`<li><div class="k">${r.k}<small>${r.d}</small></div><div><h3>${r.t}</h3><p>${r.p}</p><div class="links">${r.a.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></div><div class="st"><span class="pill${r.on?' on':''}">${r.s}</span>${r.x?`<span>${r.x}</span>`:''}</div></li>`).join('');
+
+/* §7 tools */
+const tl1=[
+ {t:'ForkCast',m:'Web app · Live · Next.js 15 · TypeScript',d:'Paste a written decision, get a flowchart back, with unstated paths, assumptions and the open question flagged.',l:[['Try it','https://forkcast-rose.vercel.app'],['Code','https://github.com/snj3vpaul/ForkCast'],['Case study','project-forkcast.html']]},
+ {t:'Crypto Lab Chip',m:'Private tool · Rust · Actix Web',d:'One toolkit for certification chores: Excel to PDF with links intact, firmware teardown, TLS and SSH scans.',l:[]},
+ {t:'What-The-Fabric',m:'Web app · Live · Solo',d:'Explains fabric names, blends and care labels in plain words.',l:[['Try it','https://what-the-fabric.vercel.app'],['Case study','project-what-the-fabric.html']]}
+];
+const tl2=[
+ {t:'RSFC League',m:'Live, weekly · Next.js · Upstash Redis',d:'RSFC’s in-house soccer league: a verifiable seeded draw picks the teams, and members play Pick 7, an FPL-style game.',l:[['Open','https://s3v-xi.vercel.app'],['Code','https://github.com/snj3vpaul/s3v-xi']]},
+ {t:'Canterbury Cricket Club',m:'Live, maintained · React · Vercel',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',l:[['Visit','https://canterburycricketclub.com'],['Case study','project-canterbury-cricket-club.html']]},
+ {t:'The Journey',m:'Ongoing',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',l:[]}
+];
+const tr=(x,f)=>x.map(p=>f?`<li><div class="bd"><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></div></li>`:`<li><div><h3>${p.t}</h3><span class="m">${p.m}</span></div><p>${p.d}</p><div class="links">${p.l.map(([l,h])=>`<a class="ln" href='${h}'>${l} <i class="ic ${/^http/.test(h)?'out':'right'}" aria-hidden="true"></i></a>`).join('')}</div></li>`).join('');
+$('#tl1').innerHTML=tr(tl1,1);$('#tl2').innerHTML=tr(tl2);
+
+/* hex scramble on section labels */
+const HX='0123456789ABCDEF';
+function scramble(el){
+  if(RM||el.dataset.done)return;el.dataset.done=1;
+  const fin=el.textContent;let f=0;const N=14;
+  const tick=()=>{f++;el.textContent=[...fin].map((c,i)=>/[\s·§]/.test(c)||i<(f/N)*fin.length?c:HX[Math.random()*16|0]).join('');
+    if(f<N)requestAnimationFrame(()=>setTimeout(tick,28));else el.textContent=fin};
+  tick();
+}
+
+/* running header + contents rail */
+const secs=[...document.querySelectorAll('[data-sec]')],toc=[...document.querySelectorAll('.toc a')];
+const setCur=i=>{$('#cur').textContent=secs[i].dataset.sec;$('#pgn').textContent=i+1;toc.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const onScroll=()=>{const y=innerHeight*.35;let i=0;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<y)i=j});setCur(i)};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* contents toggle (phones and tablets) */
+const tocEl=$('#toc'),pgb=$('#pgbtn');
+const setToc=o=>{tocEl.classList.toggle('open',o);pgb.setAttribute('aria-expanded',o)};
+pgb.onclick=()=>setToc(!tocEl.classList.contains('open'));
+toc.forEach(a=>a.addEventListener('click',()=>setToc(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&tocEl.classList.contains('open')){setToc(false);pgb.focus()}});
+/* reveal triggers */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;
+  if(t.matches('[data-hex]'))scramble(t);
+  if(t.id==='bnd')runBoundary();
+  if(t.id==='fieldwrap')t.classList.add('go');
+  io.unobserve(t)}),{threshold:0,rootMargin:'0px 0px -30% 0px'});
+document.querySelectorAll('[data-hex],#bnd,#fieldwrap').forEach(el=>io.observe(el));
+
+/* §2 boundary sequence: inputs arrive, boundary draws, contents light, outputs leave */
+function runBoundary(){const b=$('#bnd');
+  if(!RM){[...b.querySelectorAll('.in .ext')].forEach((e,i)=>e.style.transitionDelay=(i*.15)+'s');
+    [...b.querySelectorAll('.box li')].forEach((e,i)=>e.style.transitionDelay=(1+i*.14)+'s');
+    [...b.querySelectorAll('.out .ext')].forEach((e,i)=>e.style.transitionDelay=(2+i*.15)+'s');}
+  requestAnimationFrame(()=>b.classList.add('go'));
+}
+/* size the dashed boundary to its box */
+const edge=$('#edge');const fitEdge=()=>{const r=edge.parentNode.getBoundingClientRect();edge.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);const q=edge.firstElementChild;q.setAttribute('width',r.width-1.5);q.setAttribute('height',r.height-1.5)};
+fitEdge();addEventListener('resize',fitEdge);
+/* ---- ported from the live site ---- */
+{
+const NS='http://www.w3.org/2000/svg';
+const reduce=RM;
 /* ---- Fig. 1: the traceability graph, kept from the current site ---- */
 const ROWS=['Requirement','Algorithm','Test','Evidence','Validation'];
 const ry=r=>40+r*120;
@@ -759,33 +734,6 @@ net.addEventListener('keydown',ev=>{
 });
 if(reduce)trace('aes');else{const tvx=tv.textContent;trace('aes');runId++;pk.style.opacity=0;tv.textContent=tvx;setTimeout(()=>{if(idle)trace('aes')},1100)}
 if(!reduce){const algs=['aes','sha','hmac','rsa','ecdsa','drbg'];let k=0,seen=true;if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{seen=e.isIntersecting}).observe(net);const tick=setInterval(()=>{if(!idle){clearInterval(tick);return}if(!seen)return;k=(k+1)%algs.length;trace(algs[k])},3800)}
-
-/* ---- What a validation proves ---- */
-const layers=[
- {t:'Cryptography',d:'The algorithms: AES, SHA-2, RSA, ECDSA.',g:`<circle cx="36" cy="36" r="30" fill="none" stroke="${F}" stroke-opacity=".3"/><circle cx="36" cy="36" r="18" fill="none" stroke="${F}" stroke-opacity=".5"/><circle cx="36" cy="36" r="6" fill="${F}"/>`},
- {t:'Implementation',d:'The module and its boundary.',g:`<rect x="8" y="8" width="56" height="56" fill="none" stroke="${F}" stroke-dasharray="4 4"/><rect x="24" y="24" width="24" height="24" fill="${O}"/>`},
- {t:'Validation',d:'ACVP, self-tests, the lab’s review.',g:`<path d="M36 6 L66 60 H6 Z" fill="none" stroke="${F}"/>${[0,1,2,3].map(r=>[...Array(r+1)].map((_,c)=>`<rect x="${33-r*5+c*10}" y="${24+r*9}" width="4" height="4" fill="${F}" fill-opacity="${(r+c)%2?.35:1}"/>`).join('')).join('')}`},
- {t:'Certification',d:'The public CMVP record.',g:`<circle cx="36" cy="36" r="28" fill="${F}"/><path d="M24 37 L32 45 L49 27" fill="none" stroke="${O}" stroke-width="3"/>`}
-];
-document.getElementById('layers').innerHTML=layers.map((l,i)=>`<div class="layer${i?' mine':''}"><svg viewBox="0 0 72 72" aria-hidden="true">${l.g}</svg><span class="ix">0${i+1}</span><b>${l.t}</b><p>${l.d}</p></div>`).join('');
-
-/* ---- Work ---- */
-const cases=[
- {on:1,k:'CMVP #5493',d:'17 Aug 2026',m:'Validated · Level 1',t:'FortiClient Crypto Module v1.0',p:'Scoped the module boundary, then wrote the Security Policy, the finite state model and the evidence NIST validated.',a:[['NIST record ↗','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5493',1],['Case study →','project-forticlient-crypto-module.html']]},
- {on:1,k:'CMVP #4931',d:'20 Dec 2024',m:'Validated · Level 1',t:'FortiClient Crypto Library 7.0.2',p:'Fortinet’s first FIPS 140-3 VPN certification. I led the workstream and wrote the Security Policy, finite state model and supporting evidence.',a:[['NIST record ↗','https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4931',1],['Case study →','project-forticlient-7-0-2.html']]},
- {k:'In CMVP review',d:'2 modules',m:'Firmware and VM',t:'FortiProxy firmware and VM',p:'Coordinating two Level 1 validations through NIST CMVP review, and writing the Security Policy, finite state model and evidence for both.',a:[['Case study →','project-fortiproxy.html']]},
- {k:'Common Criteria',d:'Under way',m:'AISEP',t:'FortiProxy 7.4',p:'Common Criteria evaluation of FortiProxy 7.4, Fortinet’s secure web gateway, through the Australian Information Security Evaluation Program.',a:[['AISEP listing ↗','https://www.cyber.gov.au/australian-information-security-evaluation-program/fortinet-fortiproxy-v74',1]]}
-];
-/* arriving from a case page's Back link: land on the item, below the sticky bar (items are rendered by script, after the browser's own jump) */
-if(location.hash)addEventListener('load',()=>requestAnimationFrame(()=>{const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;const h=document.documentElement,sb=h.style.scrollBehavior;h.style.scrollBehavior='auto';t.scrollIntoView({block:'start'});h.style.scrollBehavior=sb}));
-const AID={'FortiClient Crypto Module v1.0':'work-forticlient-crypto-module','FortiClient Crypto Library 7.0.2':'work-forticlient-7-0-2','FortiProxy firmware and VM':'work-fortiproxy','FortiProxy 7.4':'work-fortiproxy-cc','ForkCast':'forkcast','Crypto Lab Chip':'crypto-lab-chip','What-The-Fabric':'what-the-fabric','RSFC League':'rsfc-league','Canterbury Cricket Club':'canterbury-site','The Journey':'the-journey'};
-const aid=t=>AID[t]?` id="${AID[t]}"`:'';
-const VT={'FortiClient Crypto Module v1.0':'t-crypto','FortiClient Crypto Library 7.0.2':'t-fc','FortiProxy firmware and VM':'t-fproxy','ForkCast':'t-forkcast','What-The-Fabric':'t-fabric','Canterbury Cricket Club':'t-canterbury'};
-const vt=t=>VT[t]?` style="view-transition-name:${VT[t]}"`:'';
-const go=(l,h,x='')=>{const m=l.match(/^(.*?)\s*([↗→↓])$/);return `<a class="go" href='${h}'${x}>${m?m[1]:l} <i aria-hidden="true">${m?m[2]:'→'}</i></a>`};
-document.getElementById('cases').innerHTML=cases.map(c=>`<li${aid(c.t)}${c.on?' class="on"':''}><p class="when"><span class="k">${c.k}</span><span>${c.d}</span><span class="m">${c.m}</span></p><span class="dot${c.on?' on':''}" aria-hidden="true"></span><div><h3${vt(c.t)}>${c.t}</h3><p>${c.p}</p><div class="acts">${c.a.map(([l,h])=>go(l,h)).join('')}</div></div></li>`).join('');
-
-
 /* ---- Evidence package loop ---- */
 const LOOP=[
  {s:'Assertions',t:'Map every assertion',p:'Start from ISO/IEC 24759: every assertion (AS) that applies to this module, with its vendor evidence (VE) requirements, plus the NIST SP 800-140 series supplements.',out:'An assertion map: each AS tied to a source, an owner and a document section.',ref:'ISO/IEC 24759 · SP 800-140'},
@@ -820,7 +768,7 @@ const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents',
  `<rect x="${(1190+98)/2-170}" y="398" width="340" height="24" fill="var(--forest)"/><text class="rlab" data-i="6" x="${(1190+98)/2}" y="414" style="cursor:pointer">07 · LAB COMMENTS FEED THE NEXT ROUND ↺</text>`+
  `<path class="spoke" d="M${tx(0)} 66V${TY-38}"/><text class="spl" x="${tx(0)}" y="56" text-anchor="middle" style="fill:var(--sage)">Module boundary agreed</text>`+
  [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${tx(i)} ${TY})"><rect x="-32" y="-32" width="64" height="64" rx="6"/>${ico(GLY[i],4)}</g>`+
- `<text class="num" x="${tx(i)}" y="${TY+64}">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${tx(i)}" y="${TY+94}">${LOOP[i].s}</text>`+
+ `<text class="num" x="${tx(i)}" y="${TY+64}">0${i+1}</text><text class="ttl slb" data-i="${i}" x="${tx(i)}" y="${TY+94}">${LOOP[i].s}</text>`+
  DSC[i].split('|').map((d,k)=>`<text class="dsc" x="${tx(i)}" y="${TY+120+k*19}">${d}</text>`).join('')).join('');}
 /* phones */
 {const VX=80,vy=i=>112+i*84;
@@ -831,18 +779,18 @@ const INP=['ISO/IEC 24759','SP 800-140 series','Source code','Design documents',
  `<path class="seg ret" data-i="6" marker-end="url(#lahv)" d="M${VX-30} ${vy(5)}H30Q18 ${vy(5)} 18 ${vy(5)-12}V${vy(0)+12}Q18 ${vy(0)} 30 ${vy(0)}H${VX-34}"/>`+
  `<rect x="10" y="${(vy(0)+vy(5))/2-110}" width="16" height="220" fill="var(--forest)"/><text class="rlab" data-i="6" transform="translate(22 ${(vy(0)+vy(5))/2}) rotate(-90)">07 · COMMENTS: NEXT ROUND ↺</text>`+
  [0,1,2,3,4,5].map(i=>`<g class="st" data-i="${i}" role="button" tabindex="${i?-1:0}" aria-label="Step ${i+1}: ${LOOP[i].t}" transform="translate(${VX} ${vy(i)})"><rect x="-28" y="-28" width="56" height="56" rx="6"/>${ico(GLY[i],3.5)}</g>`+
- `<text class="num" x="${VX+46}" y="${vy(i)-14}" style="text-anchor:start">0${i+1}</text><text class="ttl lbl" data-i="${i}" x="${VX+46}" y="${vy(i)+8}" style="text-anchor:start;font-size:19px">${LOOP[i].s}</text><text class="dsc" x="${VX+46}" y="${vy(i)+28}" style="text-anchor:start">${DSC[i].split('|').map((t,j)=>`<tspan x="${VX+46}"${j?' dy="1.2em"':''}>${t}</tspan>`).join('')}</text>`).join('');}
+ `<text class="num" x="${VX+46}" y="${vy(i)-14}" style="text-anchor:start">0${i+1}</text><text class="ttl slb" data-i="${i}" x="${VX+46}" y="${vy(i)+8}" style="text-anchor:start;font-size:19px">${LOOP[i].s}</text><text class="dsc" x="${VX+46}" y="${vy(i)+28}" style="text-anchor:start">${DSC[i].split('|').map((t,j)=>`<tspan x="${VX+46}"${j?' dy="1.2em"':''}>${t}</tspan>`).join('')}</text>`).join('');}
 const FIG=[LS,LV];
 const det=document.getElementById('detail'),playB=document.getElementById('loopplay');
 let li=0,playing=false,lt=null;
 const show=(i,user)=>{li=i;
  FIG.forEach(F=>{F.querySelectorAll('.st').forEach(g=>{const on=+g.dataset.i===i;g.classList.toggle('on',on);g.tabIndex=on?0:-1});
- F.querySelectorAll('.seg,.lbl,.rlab').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));F.querySelectorAll('.seg.main').forEach(g=>g.classList.toggle('on',+g.dataset.i<=i&&i<6))});
+ F.querySelectorAll('.seg,.slb,.rlab').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));F.querySelectorAll('.seg.main').forEach(g=>g.classList.toggle('on',+g.dataset.i<=i&&i<6))});
  det.setAttribute('aria-live',playing&&!user?'off':'polite');const l=LOOP[i];det.innerHTML=`<span class="k">Step 0${i+1} of 0${LN}</span><h4>${l.t}</h4><p>${l.p}</p><dl><dt>I produce</dt><dd>${l.out}</dd><dt>Against</dt><dd>${l.ref}</dd></dl>`;
  if(user)stop()};
 const stop=()=>{playing=false;clearInterval(lt);playB.textContent='Play the loop';playB.setAttribute('aria-pressed','false')};
 const start=()=>{playing=true;playB.textContent='Pause';playB.setAttribute('aria-pressed','true');clearInterval(lt);lt=setInterval(()=>show((li+1)%LN),6000)};
-FIG.forEach(F=>{F.addEventListener('click',e=>{const g=e.target.closest('.st,.lbl,.rlab,.ret');if(g)show(+g.dataset.i,true)});
+FIG.forEach(F=>{F.addEventListener('click',e=>{const g=e.target.closest('.st,.slb,.rlab,.ret');if(g)show(+g.dataset.i,true)});
 F.addEventListener('keydown',e=>{if(!e.target.closest('.st'))return;let t=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')t=(li+1)%LN;if(e.key==='ArrowLeft'||e.key==='ArrowUp')t=(li-1+LN)%LN;if(e.key==='Enter'||e.key===' '){e.preventDefault();show(li,true);return}if(t!==null){e.preventDefault();show(t,true);F.querySelector(`.st[data-i="${t}"]`).focus()}})});
 playB.addEventListener('click',()=>playing?stop():start());
 show(0);
@@ -869,72 +817,20 @@ if(!reduce){const loopEl=document.getElementById('loop'),wide=matchMedia('(min-w
   endG.classList.toggle('stamped',p>=.995)};
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',size);wide.addEventListener('change',size);
  if(document.fonts)document.fonts.ready.then(size);size();}
-
-/* ---- Projects: the site's own tool diagrams, restyled ---- */
 const dg={
  fork:`<rect class="bx" x="14" y="66" width="76" height="48"/><text x="52" y="87">Decision</text><text x="52" y="101">text</text><path class="ln" d="M90 90h34"/><rect class="bx" x="135" y="77" width="44" height="26" transform="rotate(45 157 90)"/><text x="157" y="94">Parse</text><path class="ln" d="M186 90c18 0 18-46 40-46M186 90h40M186 90c18 0 18 46 40 46"/><rect class="ac" x="228" y="30" width="80" height="28" rx="3"/><text class="on" x="268" y="48">Flowchart</text><rect class="bx" x="228" y="76" width="80" height="28" rx="3"/><text x="268" y="94">Assumptions</text><rect class="bx ds" x="226" y="122" width="88" height="28" rx="3"/><text x="270" y="140">Open question</text>`,
  chip:`<rect class="ac" x="120" y="70" width="80" height="40" rx="3"/><text class="on" x="160" y="88">Actix Web</text><text class="on xs" x="160" y="101">Rust</text><path class="ln" d="M120 80H96V36H74M120 90H74M120 100H96v44H74"/><rect class="bx" x="10" y="22" width="64" height="28" rx="3"/><text x="42" y="40">Excel→PDF</text><rect class="bx" x="10" y="76" width="64" height="28" rx="3"/><text x="42" y="94">Firmware</text><rect class="bx" x="10" y="130" width="64" height="28" rx="3"/><text x="42" y="148">TLS · SSH</text><path class="ln" d="M200 90h34"/><rect class="bx ds" x="238" y="70" width="72" height="40" rx="3"/><text x="274" y="88">Evidence,</text><text x="274" y="101">checked</text>`,
  fabric:`<rect class="bx" x="14" y="62" width="84" height="56" rx="3"/><text x="56" y="85">Care label</text><text class="sm" x="56" y="101">60% cotton</text><path class="ln" d="M98 90h30"/><rect class="bx" x="132" y="70" width="64" height="40" rx="3"/><text x="164" y="94">Decode</text><path class="ln" d="M196 90c16 0 16-46 34-46M196 90h34M196 90c16 0 16 46 34 46"/><rect class="ac" x="232" y="30" width="80" height="28" rx="3"/><text class="on" x="272" y="48">Fabric name</text><rect class="ac" x="232" y="76" width="80" height="28" rx="3"/><text class="on" x="272" y="94">Composition</text><rect class="ac" x="232" y="122" width="80" height="28" rx="3"/><text class="on" x="272" y="140">Care advice</text>`
 };
-const projs=[
- {a:'fork',t:'ForkCast',tag:'Web app · Live',d:'Paste a written decision, get a flowchart back, with unstated paths, assumptions and the open question flagged.',s:'Next.js 15 · TypeScript · SVG',l:[['Try it ↗','https://forkcast-rose.vercel.app'],['Code ↗','https://github.com/snj3vpaul/ForkCast'],['Case study →','project-forkcast.html']]},
- {a:'chip',t:'Crypto Lab Chip',tag:'Private tool · No public demo',d:'One toolkit for certification chores: Excel to PDF with links intact, firmware teardown, TLS and SSH scans.',s:'Rust · Actix Web',l:[]},
- {a:'fabric',t:'What-The-Fabric',tag:'Web app · Live · Solo',d:'Explains fabric names, blends and care labels in plain words.',s:'',l:[['Try it ↗','https://what-the-fabric.vercel.app'],['Case study →','project-what-the-fabric.html']]}
-];
-document.getElementById('projs').innerHTML=projs.map(p=>`<article class="proj"${aid(p.t)}><span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[p.a]}</g></svg></span><div class="bd"><span class="pill${p.tag.includes('Live')?' on':''}" style="align-self:flex-start">${p.tag}</span><h3${vt(p.t)}>${p.t}</h3><p>${p.d}</p>${p.s?`<span class="mono" style="color:var(--sage-d)">${p.s}</span>`:''}<div class="row">${p.l.map(([l,h])=>go(l,h)).join('')}</div></div></article>`).join('');
-const builds=[
- {t:'RSFC League',d:'RSFC’s in-house soccer league: a verifiable seeded draw picks the teams, and members play Pick 7, an FPL-style game.',m:'Live, weekly · Next.js · Upstash Redis',l:[['Open ↗','https://s3v-xi.vercel.app'],['Code ↗','https://github.com/snj3vpaul/s3v-xi']]},
- {t:'Canterbury Cricket Club',d:'The club’s public website, built end to end with access control and secure-SDLC practices, and maintained since.',m:'Live, maintained · React · Vercel',l:[['Visit ↗','https://canterburycricketclub.com'],['Case study →','project-canterbury-cricket-club.html']]},
- {t:'The Journey',d:'A 3D globe that tells a life as a story of places, joined by animated routes.',m:'Ongoing',l:[]}
-];
-document.getElementById('builds').innerHTML=`<li style="grid-column:1/-1;padding-top:18px"><p class="tier" style="margin:0">Community and ongoing builds</p></li>`+builds.map(b=>`<li${aid(b.t)}><h3${vt(b.t)}>${b.t}</h3><p>${b.d}</p><span class="mono">${b.m}</span><div class="row" style="margin-top:4px;padding-top:0">${b.l.map(([l,h])=>go(l,h)).join('')}</div></li>`).join('');
-
-/* ---- Cricket: a flat field composition replaces the wireframe sphere ---- */
-document.getElementById('pitch').innerHTML=`
- <circle cx="260" cy="230" r="220" fill="${F}"/>
- <circle cx="260" cy="230" r="220" fill="none" stroke="${O}" stroke-width="1.5" stroke-dasharray="2 6"/>
- <circle cx="260" cy="230" r="120" fill="none" stroke="${S}" stroke-opacity=".5"/>
- <rect x="236" y="150" width="48" height="160" fill="${B}" fill-opacity=".92"/>
- <g fill="${F}"><rect x="250" y="160" width="4" height="14"/><rect x="258" y="160" width="4" height="14"/><rect x="266" y="160" width="4" height="14"/><rect x="250" y="286" width="4" height="14"/><rect x="258" y="286" width="4" height="14"/><rect x="266" y="286" width="4" height="14"/></g>
- <path d="M236 182 h48 M236 278 h48" stroke="${F}"/>
- <path d="M260 290 Q380 250 420 120" fill="none" stroke="${O}" stroke-width="1.5"/>
- <circle cx="420" cy="120" r="14" fill="${O}"/>
- <path d="M409 113 q11 6 22 0 M409 127 q11 -6 22 0" stroke="${F}" fill="none"/>
- ${[...Array(9)].map((_,i)=>{const a=i/9*Math.PI*2+.3,r=i%2?170:95;return `<rect x="${(260+Math.cos(a)*r-4)|0}" y="${(230+Math.sin(a)*r-4)|0}" width="8" height="8" fill="${i===2?O:B}" fill-opacity="${i===2?1:.7}"/>`}).join('')}`;
-
-/* ---- Page rail ---- */
-const ids=['top','work','about','beyond','projects','contact'];
-const rail=document.querySelector('.rail'),bar=rail.querySelector('i');
-rail.insertAdjacentHTML('beforeend',ids.map(id=>`<a href="#${id}" tabindex="-1" aria-label="${id}"></a>`).join(''));
-const dots=[...rail.querySelectorAll('a')],navl=[...document.querySelectorAll('.links a')];
-const span=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
-const place=()=>ids.forEach((id,i)=>{const el=document.getElementById(id);dots[i].style.top=Math.min(100,(el?el.offsetTop:0)/span()*100)+'%'});
-const onScroll=()=>{const f=Math.min(1,scrollY/span()),y=scrollY+innerHeight*.4;let cur=0;ids.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i});dots.forEach(d=>d.classList.toggle('on',parseFloat(d.style.top)<=f*100+.5));bar.style.setProperty('--p',f*100+'%');navl.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+ids[cur]))};
-addEventListener('resize',()=>{place();onScroll()});place();
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-
-
-}
-</script>
-
-<script>
-/* Motion: one authored arrival (hero), drafting-order line work, clip-reveal headings. Off for reduced motion. */
-{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
-const R=document.documentElement;R.classList.add('mo');
-const h1=document.querySelector('h1');let n=0;
-h1.innerHTML=h1.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span style="--i:${n++}">${w}</span></span>`).join(' ');
-document.querySelectorAll('.proof .vf').forEach((v,i)=>v.style.setProperty('--i',i));
-document.querySelectorAll('.proofck .bar i,.tl li').forEach((v,i,a)=>v.style.setProperty('--i',[...v.parentNode.children].indexOf(v)));
-document.querySelectorAll('section h2').forEach(h=>h.classList.add('mo-h'));
+document.querySelectorAll('#tl1 li').forEach((li,k)=>{const a=['fork','chip','fabric'][k];li.insertAdjacentHTML('afterbegin',`<span class="art"><svg viewBox="0 0 320 180" aria-hidden="true"><g class="dg">${dg[a]}</g></svg></span>`)});
+if(!RM&&'IntersectionObserver' in window){document.documentElement.classList.add('mo');
 const draw=(svg,sel,base,step,dur)=>{svg&&svg.querySelectorAll(sel).forEach((p,k)=>{if(p.classList.contains('ret'))return;p.setAttribute('pathLength','1');p.classList.add('mo-draw');p.style.setProperty('--t',(base+k*step)+'s');p.style.setProperty('--d',dur+'s');
  p.addEventListener('animationend',()=>{p.classList.remove('mo-draw');p.removeAttribute('pathLength');p.style.removeProperty('--t');p.style.removeProperty('--d')},{once:true})})};
 draw(document.getElementById('net'),'.e',.35,.04,.6);
 ['loopsvg','loopsvgv'].forEach(id=>draw(document.getElementById(id),'.fan,.main',0,.09,.45));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
-document.querySelectorAll('.mo-h,.proof,.proofck,.tl,#net,.loop-fig,.loop-figv').forEach(el=>io.observe(el));
-addEventListener('beforeprint',()=>R.classList.remove('mo'));
-}}
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+['net','loopsvg','loopsvgv'].forEach(id=>{const el=document.getElementById(id);el&&io2.observe(el)});}
+}
 </script>
 </body>
 </html>
