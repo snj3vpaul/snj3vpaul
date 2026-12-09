@@ -7,14 +7,15 @@ credible, and human." One design system for the home page and all six case
 studies (assets/site.css, assets/site.js; no dependencies).
 
 ### Design system
-- Palette: midnight navy, deep charcoal, steel blue, muted teal, a little
-  warm amber, ivory and off-white
+- Palette: near-black and grey neutrals with ONE accent, ice blue #9dc3e6
+  (Comet's choice, 9 Dec); no other hue anywhere
 - Type: Newsreader (editorial serif headlines), IBM Plex Sans (body),
   JetBrains Mono (labels and data); all self-hosted, no Google Fonts call
 - 12-column grid, fluid type scale, one easing curve, reduced-motion support
 
 ### Sections
-- Hero: serif headline, guilloche seal (security-printing motif), Fig. 0
+- Hero: serif headline, security-print rosette drawn live in WebGL (one
+  fragment shader, no libraries, SVG fallback), Fig. 0
   validation journey (Requirements → Algorithms → Testing → Evidence →
   Certification) that plays once, replays, and responds to hover/focus
 - Work: three programmes as numbered editorial spreads, each separating
