@@ -552,3 +552,12 @@ section { position: relative; }
 .track li.done::before { background: var(--teal-d); border-color: var(--teal-d); }
 .track li.now::before { background: var(--amber); border-color: var(--amber); }
 .track li small { display: block; font: 500 .62rem/1.5 var(--mono); letter-spacing: .12em; color: var(--ink-3); margin-bottom: .3rem; }
+
+/* refs: Lusion (staggered display line, registration marks on the rule), Carmelo Bisignano (one-line proof under the claim) */
+@media (min-width: 881px) { .hero .display .ln:nth-child(2) { padding-left: 1.15em; } }
+.hero-proof { display: flex; flex-wrap: wrap; gap: .5rem 0; margin: 1.8rem 0 0; color: var(--fog); }
+.hero-proof span + span::before { content: "/"; margin: 0 .8rem; color: var(--steel); }
+.hero-proof span:first-child { color: var(--accent); }
+.journey::before, .journey::after { content: "+"; position: absolute; top: -.62em; font: 300 1rem/1 var(--mono); color: var(--mist); background: #111113; padding: 0 .15em; }
+.journey::before { left: -.3em; } .journey::after { right: -.3em; }
+@media (max-width: 880px) { .hero-proof { gap: .5rem 1.4rem; } .hero-proof span + span::before { content: none; } }

@@ -6,6 +6,12 @@ Editorial redesign: "Making complex cybersecurity assurance understandable,
 credible, and human." One design system for the home page and all six case
 studies (assets/site.css, assets/site.js; no dependencies).
 
+### From the Awwwards references (studied in the browser, 9 Dec)
+- Lusion: staggered second line in the hero headline; registration "+" marks on the
+  Fig. 0 rule
+- Carmelo Bisignano portfolio (WebGL nominee, 9 Dec): one-line proof under the
+  claim (CMVP #5493 / #4931 / 2 modules in review / CC FortiProxy 7.4)
+
 ### Design system
 - Palette: near-black and grey neutrals with ONE accent, ice blue #9dc3e6
   (Comet's choice, 9 Dec); no other hue anywhere
