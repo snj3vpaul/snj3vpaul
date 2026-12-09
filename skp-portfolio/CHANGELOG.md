@@ -25,9 +25,8 @@ studies (assets/site.css, assets/site.js; no dependencies).
 - Projects: three flagship spreads (Problem / Solution / Built with) with
   per-project illustrations, plus a personal and community index
 - About: statement headline, story, three-part approach, facts, path
-- Beyond work: real AES-256-GCM message (WebCrypto) that decrypts into a
-  greeting in four languages, with a "flip one bit" tamper test; cricket
-  field and 2025 season record; portrait removed
+- Beyond work: cricket field drawing and 2025 season record; portrait
+  removed
 - Contact: large email link, Email me button, channels; footer shows the
   page's SHA-256 computed in the browser
 
