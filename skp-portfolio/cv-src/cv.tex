@@ -1,7 +1,7 @@
 % Sanjeev Kumar Paul -- résumé. Build: see README.md in this folder.
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage[margin=0.55in,top=0.4in,bottom=0.35in]{geometry}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[utf8]{inputenc}
@@ -64,10 +64,9 @@ Analyze how network security products protect keys and data, and prove it to NIS
 \section{Skills}
 \newcommand{\skEng}{\item \textbf{Security engineering:} cryptographic boundary analysis, key and CSP lifecycle, self-tests, entropy and DRBG, protocol testing (TLS, SSH), X.509 PKI, test automation}
 \newcommand{\skGrc}{\item \textbf{Standards \& compliance:} FIPS 140-3, ISO/IEC 19790/24759, NIST SP 800-53, SP 800-90A/B, SP 800-140B, Common Criteria, NDcPP v4, CMVP, ACVP; control mapping, audit-ready evidence}
-\newcommand{\skDel}{\item \textbf{Delivery:} independent ownership of multi-team programs, lab and assessor liaison, technical writing, pre-sales advisory}
-\newcommand{\skTool}{\item \textbf{Tools:} OpenSSL (CA chains, keys), Wireshark, Nmap, SSHScan, KVM, Linux, Python, Bash, Git, Jira, MadCap Flare}
+\newcommand{\skTool}{\item \textbf{Tools:} OpenSSL (CA chains, keys), Wireshark, Nmap, SSHScan, KVM, Linux, Python, Bash, Git, Jira}
 \begin{itemize}
-  \pick{\skGrc\skEng\skDel\skTool}{\skGrc\skDel\skEng\skTool}{\skEng\skTool\skGrc\skDel}
+  \pick{\skGrc\skEng\skTool}{\skGrc\skEng\skTool}{\skEng\skTool\skGrc}
 \end{itemize}
 
 \section{Professional Experience}
@@ -76,27 +75,22 @@ Analyze how network security products protect keys and data, and prove it to NIS
 \role{Project Management Compliance Analyst}{Feb 2025 -- Present}
 \begin{itemize}
   \item Delivered the evidence behind \textbf{CMVP Certificate~\#5493} (Aug~2026), FortiClient Crypto Module v1.0: defined the boundary, enumerated approved services and CSPs, and specified self-tests and zeroization in the Security Policy and FSM.
-  \item Own the FIPS 140-3 documentation for all current Fortinet modules, running \textbf{5--6 software and firmware programs in parallel} and closing lab and CMVP comments \textbf{within 2 days}.
+  \item Own the FIPS 140-3 documentation for all current Fortinet modules, coordinating engineering, QA and accredited labs across software and firmware programs.
   \item Built \textbf{FortiProxy firmware and VM evidence packages} in parallel (Security Policy, FSM, Vendor Evidence, SP 800-90B entropy); both now in CMVP review.
-  \item Contributing to the \textbf{Common Criteria evaluation of FortiProxy 7.4}, Fortinet's secure web gateway, under Australia's AISEP.
-  \item Built an \textbf{automated ACVP test harness} script for software-module algorithm testing.
-  \item Advise Sales Engineers on FIPS 140-3 and Common Criteria scope for U.S. customers, supporting deals of \textbf{\$3.9M+}.
-  \item Leading the \textbf{NDcPP v4 transition}; built reusable KVM test environments for repeatable lab setups.
+  \item Built an \textbf{automated ACVP test harness} for software-module algorithm testing and reusable KVM test environments; leading the \textbf{NDcPP v4 transition}.
+  \item Advise Sales Engineers on FIPS 140-3 and Common Criteria scope for U.S. customers during pre-sales.
 \end{itemize}
 
 \role{Junior Project Management Compliance Analyst}{Feb 2023 -- Feb 2025}
 \begin{itemize}
-  \item Led \textbf{Fortinet's first FIPS 140-3 VPN validation} end to end, delivering the evidence behind \textbf{CMVP Certificate~\#4931} (Dec~2024).
-  \item Ran \textbf{ACVP} algorithm testing for AES, RSA, SHA, HMAC and ECDSA, and validated modules in FIPS mode on virtual and hardware platforms.
-  \item Authored Security Policies and certification evidence; primary liaison with accredited test labs, supplying Wireshark, Nmap and SSHScan protocol evidence.
+  \item Delivered the evidence behind \textbf{CMVP Certificate~\#4931} (Dec~2024), FortiClient Crypto Library 7.0.2, as primary liaison with the accredited lab from scoping to validation.
+  \item Ran \textbf{ACVP} testing for AES, RSA, SHA, HMAC and ECDSA; validated modules in FIPS mode on virtual and hardware platforms; authored Security Policies and Wireshark, Nmap and SSHScan protocol evidence.
 \end{itemize}
 
 \role{Junior Compliance Analyst}{Jul 2022 -- Feb 2023}
 \begin{itemize}
-  \item Analyzed the \textbf{FIPS 140-2 to FIPS 140-3 transition} (ISO/IEC 19790/24759) and its impact on module documentation.
-  \item Built \textbf{software-module evidence packages} alongside a Senior Director.
-  \item Designed and executed \textbf{Common Criteria EAL4} test cases; supported IPv6 compliance testing with the UNH lab; configured and validated FortiGate access controls.
-  \item Learned \textbf{MadCap Flare} to author snippets and technotes and troubleshoot Flare issues; published project news on the certifications web page.
+  \item Analyzed the \textbf{FIPS 140-2 to FIPS 140-3 transition} (ISO/IEC 19790/24759) and co-built software-module evidence packages with a Senior Director.
+  \item Designed and executed \textbf{Common Criteria EAL4} test cases; supported IPv6 compliance testing with the UNH lab.
 \end{itemize}
 
 \section{Certifications}
