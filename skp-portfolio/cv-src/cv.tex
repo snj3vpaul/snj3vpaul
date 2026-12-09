@@ -1,7 +1,7 @@
 % Sanjeev Kumar Paul -- résumé. Build: see README.md in this folder.
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage[margin=0.55in,top=0.45in,bottom=0.45in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[utf8]{inputenc}
@@ -17,15 +17,16 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{0pt}
+\linespread{0.97}
 \raggedbottom
 \emergencystretch=3em
 \hyphenpenalty=10000 \exhyphenpenalty=10000 % no split words (cleaner ATS text)
 
 % Section headings: bold, full-width rule underneath (matches the Jan 2026 CV)
 \titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
-\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
 
-\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,parsep=0pt,topsep=2pt,label=\textbullet}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,parsep=0pt,topsep=2pt,label=\textbullet}
 
 % \role{Title}{Dates}
 \newcommand{\role}[2]{%
@@ -36,19 +37,20 @@
 
 \begin{center}
   {\LARGE\bfseries Sanjeev Kumar Paul}\\[4pt]
-  Cryptographic Compliance Analyst \textbar{} FIPS 140-3 \sep Common Criteria \sep NIST CMVP\\[3pt]
+  Cybersecurity Professional \textbar{} Security Assurance \sep Cryptography \sep Compliance \sep Program Delivery\\[3pt]
   {\small Ottawa, ON \sep +1 514 572 9005 \sep \href{mailto:sanjeevkumarpaul25@gmail.com}{sanjeevkumarpaul25@gmail.com} \sep \href{https://www.linkedin.com/in/sanjeev-kumar-paul/}{linkedin.com/in/sanjeev-kumar-paul}\\[1pt]
   \href{https://snj3vpaul.vercel.app}{snj3vpaul.vercel.app} \sep \href{https://github.com/snj3vpaul/}{github.com/snj3vpaul} \sep Security clearance eligible}
 \end{center}
 
 \section{Professional Summary}
-Compliance analyst who works autonomously, owns every action item, and has evidence ready before lab deadlines. Works closely with engineering, test labs and sales engineers to get \textbf{FIPS 140-3} and \textbf{Common Criteria} submissions over the line on time; led \textbf{Fortinet's first FIPS 140-3 VPN validation}.
+I take security work from requirement to sign-off on my own: read the standard, test the product, write the evidence, and close the reviewer's questions. That skill set carries to any team that has to prove a product or organization is secure, whether in product security, GRC or security engineering. Track record at Fortinet: the evidence behind \textbf{2 CMVP-validated modules} (\#4931, the company's \textbf{first FIPS 140-3 VPN validation}, and \#5493), \textbf{2 more in review}, a \textbf{Common Criteria evaluation} under Australia's AISEP, \textbf{5--6 programs run in parallel with minimal oversight}, and pre-sales support on \textbf{\$3.9M+ deals}.
 
-\section{Core Competencies}
+\section{Transferable Skills}
 \begin{itemize}
-  \item \textbf{Standards:} FIPS 140-3, ISO/IEC 19790, ISO/IEC 24759, NIST SP 800-140B, NIST SP 800-90B, NIST SP 800-53, Common Criteria, NDcPP v4, CMVP, CAVP/ACVP
-  \item \textbf{Expertise:} cryptographic boundary and key management analysis, Security Policy and FSM authoring, evidence packages, entropy assessment, lab comment resolution
-  \item \textbf{Tools:} Wireshark, Nmap, KVM, Linux, Python, Bash, Jira
+  \item \textbf{Security engineering:} cryptographic boundary analysis, key and CSP lifecycle, self-tests, entropy and DRBG, protocol testing (TLS, SSH), X.509 PKI, test automation
+  \item \textbf{Risk \& compliance:} FIPS 140-3, ISO/IEC 19790/24759, NIST SP 800-53, SP 800-90A/B, SP 800-140B, Common Criteria, NDcPP v4, CMVP, ACVP; control mapping and audit-ready evidence
+  \item \textbf{Delivery:} independent ownership of multi-team programs, lab and auditor liaison, technical writing, pre-sales advisory
+  \item \textbf{Tools:} OpenSSL (CA chains, keys), Wireshark, Nmap, SSHScan, KVM, Linux, Python, Bash, Git, Jira
 \end{itemize}
 
 \section{Professional Experience}
@@ -56,34 +58,33 @@ Compliance analyst who works autonomously, owns every action item, and has evide
 
 \role{Project Management Compliance Analyst}{Feb 2025 -- Present}
 \begin{itemize}
-  \item Run \textbf{5--6 concurrent FIPS 140-3 software and firmware module programs} under NIST CMVP with minimal oversight, tracking every action item across engineering, QA and labs to keep submissions on schedule.
-  \item Join Sales Engineer calls to clarify FIPS 140-3 and Common Criteria status and scope for U.S.\ customers, helping land multimillion-dollar deals.
-  \item Delivered the evidence behind \textbf{CMVP Certificate~\#5493} (Aug~2026) for FortiClient Crypto Module v1.0, mapping its boundary, key management and approved mode into reviewer-ready documentation.
+  \item Own the FIPS 140-3 documentation for all current Fortinet modules, running \textbf{5--6 software and firmware module programs in parallel} under NIST CMVP and closing lab and CMVP comments \textbf{within 2 days}.
+  \item Delivered the evidence behind \textbf{CMVP Certificate~\#5493} (Aug~2026), FortiClient Crypto Module v1.0: defined the boundary, enumerated approved services and CSPs, and specified self-tests and zeroization in the Security Policy and FSM.
   \item Built \textbf{FortiProxy firmware and VM evidence packages} in parallel (Security Policy, FSM, Vendor Evidence, SP 800-90B entropy); both now under CMVP review.
-  \item Own lab and CMVP comment resolution, \textbf{closing comments within 2 days} so review cycles never stall.
-  \item Leading the \textbf{NDcPP v4 transition}; built reusable KVM test environments that shorten test setup.
+  \item Contributing to the \textbf{Common Criteria evaluation of FortiProxy 7.4}, Fortinet's secure web gateway, under Australia's AISEP.
+  \item Advise Sales Engineers on FIPS 140-3 and Common Criteria scope for U.S. customers, supporting deals of \textbf{\$3.9M+}.
+  \item Leading the \textbf{NDcPP v4 transition}; built reusable KVM test environments for repeatable lab setups.
+  \item Built an \textbf{automated ACVP test harness} script for software-module algorithm testing.
 \end{itemize}
 
-\role{Junior Project Management Compliance Analyst}{2023 -- Feb 2025}
+\role{Junior Project Management Compliance Analyst}{Feb 2023 -- Feb 2025}
 \begin{itemize}
   \item Led \textbf{Fortinet's first FIPS 140-3 VPN validation} end to end, delivering the evidence behind \textbf{CMVP Certificate~\#4931} (Dec~2024).
-  \item Ran CAVP algorithm testing through \textbf{ACVP}, obtaining the algorithm certificates required for module validation.
-  \item Served as primary test-lab liaison; produced Wireshark and Nmap protocol evidence accepted by the lab.
+  \item Ran \textbf{ACVP} algorithm testing for AES, RSA, SHA, HMAC and ECDSA, and validated modules in FIPS mode on virtual and hardware platforms.
+  \item Authored Security Policies and certification evidence; primary liaison with accredited test labs, supplying Wireshark, Nmap and SSHScan protocol evidence.
 \end{itemize}
 
-\role{Junior Compliance Analyst}{2022 -- 2023}
+\role{Junior Compliance Analyst}{Jul 2022 -- Feb 2023}
 \begin{itemize}
-  \item Executed and documented \textbf{Common Criteria EAL4} test cases; configured firewalls for IPv6 compliance testing.
+  \item Designed and executed \textbf{Common Criteria EAL4} test cases; supported IPv6 compliance testing with the UNH lab; configured and validated FortiGate access controls.
 \end{itemize}
 
 \section{Certifications}
-CompTIA CySA+ (2025) \sep CompTIA Security+ (2025) \sep Fortinet Certified Associate
+CompTIA CySA+ (2025) \sep CompTIA Security+ (2025) \sep Fortinet Certified Associate \sep INE eJPT
 
-\section{Education}
+\section{Education \& Publication}
 \role{MEng, Information Systems Security --- \normalfont Concordia University, Montr\'eal}{2022}
 \role{BE, Information Technology --- \normalfont University Institute of Engineering and Technology, Panjab University}{2019}
-
-\section{Publication}
-\href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{\textbf{SoK: Is iPhone Actually Secure?}} --- \textit{International Journal of Advanced Research (IJAR)}, 2022
+\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022
 
 \end{document}
