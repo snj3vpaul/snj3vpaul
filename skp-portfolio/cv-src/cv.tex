@@ -1,4 +1,4 @@
-% Sanjeev Kumar Paul -- résumé. Build: see README.md in this folder.
+% Sanjeev Kumar Paul -- résumé. Build: ./build.sh (see README.md).
 \documentclass[letterpaper,10pt]{article}
 
 \usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
@@ -9,14 +9,6 @@
 \usepackage{enumitem}
 \usepackage[hidelinks,pdftitle={Sanjeev Kumar Paul - Resume},pdfauthor={Sanjeev Kumar Paul}]{hyperref}
 \usepackage{tabularx}
-\usepackage{etoolbox}
-
-% Variant switch. Default "general" (the copy served on the website).
-% Build another with:  pdflatex -jobname=cv-grc "\def\variant{grc}\input{cv.tex}"
-% Variants: general, grc, prodsec. Facts are identical in all; only headline,
-% summary, skills order and the publication line change.
-\providecommand{\variant}{general}
-\newcommand{\pick}[3]{\ifdefstring{\variant}{grc}{#2}{\ifdefstring{\variant}{prodsec}{#3}{#1}}}
 
 % ATS: make every glyph map back to Unicode text
 \input{glyphtounicode}
@@ -45,28 +37,21 @@
 
 \begin{center}
   {\LARGE\bfseries Sanjeev Kumar Paul}\\[4pt]
-  \pick{Security Assurance \& Cryptographic Validation \textbar{} FIPS 140-3 \sep Common Criteria \sep NIST CMVP}%
-       {GRC \& Security Compliance \textbar{} FIPS 140-3 \sep Common Criteria \sep NIST SP 800-53}%
-       {Product Security \& Cryptographic Validation \textbar{} FIPS 140-3 \sep Common Criteria \sep ACVP}\\[3pt]
+  Security Assurance \& Compliance \textbar{} FIPS 140-3 \sep Common Criteria \sep Cryptographic Validation\\[3pt]
   {\small Ottawa, ON \sep +1 514 572 9005 \sep \href{mailto:sanjeevkumarpaul25@gmail.com}{sanjeevkumarpaul25@gmail.com} \sep \href{https://www.linkedin.com/in/sanjeev-kumar-paul/}{linkedin.com/in/sanjeev-kumar-paul}\\[1pt]
   \href{https://snj3vpaul.vercel.app}{snj3vpaul.vercel.app} \sep \href{https://github.com/snj3vpaul/}{github.com/snj3vpaul} \sep Eligible for Canadian security clearance}
 \end{center}
 
 \section{Summary}
-\pick{%
-Led \textbf{Fortinet's first FIPS 140-3 VPN validation} and delivered the evidence behind \textbf{2 CMVP certificates}, with \textbf{2 more in review} and a \textbf{Common Criteria evaluation} under way. Run \textbf{5--6 validation programs in parallel} with minimal oversight, close lab comments \textbf{within 2 days}, and support \textbf{\$3.9M+ deals} in pre-sales.%
-}{%
-Turn security standards into audit-ready evidence: led \textbf{Fortinet's first FIPS 140-3 VPN validation}, delivered the evidence behind \textbf{2 CMVP certificates}, with \textbf{2 more in review} and a \textbf{Common Criteria evaluation} under way. Run \textbf{5--6 compliance programs in parallel} with minimal oversight and close assessor comments \textbf{within 2 days}.%
-}{%
-Analyze how network security products protect keys and data, and prove it to NIST: led \textbf{Fortinet's first FIPS 140-3 VPN validation}, did the boundary, CSP and self-test analysis behind \textbf{2 CMVP certificates} (\textbf{2 more in review}), and built an \textbf{automated ACVP test harness}. Run \textbf{5--6 module programs in parallel} with minimal oversight.%
-}
+Led \textbf{Fortinet's first FIPS 140-3 VPN validation} and delivered the evidence behind \textbf{2 CMVP certificates}, with \textbf{2 more in review} and a \textbf{Common Criteria evaluation} under way. Bring hands-on cryptographic analysis, fluency in NIST and ISO standards, and independent ownership of multi-team programs to security assurance, GRC and product security teams.
+
 
 \section{Skills}
 \newcommand{\skEng}{\item \textbf{Security engineering:} cryptographic boundary analysis, key and CSP lifecycle, self-tests, entropy and DRBG, protocol testing (TLS, SSH), X.509 PKI, test automation}
 \newcommand{\skGrc}{\item \textbf{Standards \& compliance:} FIPS 140-3, ISO/IEC 19790/24759, NIST SP 800-53, SP 800-90A/B, SP 800-140B, Common Criteria, NDcPP v4, CMVP, ACVP; control mapping, audit-ready evidence}
 \newcommand{\skTool}{\item \textbf{Tools:} OpenSSL (CA chains, keys), Wireshark, Nmap, SSHScan, KVM, Linux, Python, Bash, Git, Jira}
 \begin{itemize}
-  \pick{\skGrc\skEng\skTool}{\skGrc\skEng\skTool}{\skEng\skTool\skGrc}
+  \skGrc\skEng\skTool
 \end{itemize}
 
 \section{Professional Experience}
@@ -75,10 +60,10 @@ Analyze how network security products protect keys and data, and prove it to NIS
 \role{Project Management Compliance Analyst}{Feb 2025 -- Present}
 \begin{itemize}
   \item Delivered the evidence behind \textbf{CMVP Certificate~\#5493} (Aug~2026), FortiClient Crypto Module v1.0: defined the boundary, enumerated approved services and CSPs, and specified self-tests and zeroization in the Security Policy and FSM.
-  \item Own the FIPS 140-3 documentation for all current Fortinet modules, coordinating engineering, QA and accredited labs across software and firmware programs.
+  \item Own the FIPS 140-3 documentation for all current Fortinet modules, running \textbf{5--6 software and firmware programs in parallel} with minimal oversight and closing lab and CMVP comments \textbf{within 2 days}.
   \item Built \textbf{FortiProxy firmware and VM evidence packages} in parallel (Security Policy, FSM, Vendor Evidence, SP 800-90B entropy); both now in CMVP review.
   \item Built an \textbf{automated ACVP test harness} for software-module algorithm testing and reusable KVM test environments; leading the \textbf{NDcPP v4 transition}.
-  \item Advise Sales Engineers on FIPS 140-3 and Common Criteria scope for U.S. customers during pre-sales.
+  \item Advise Sales Engineers on FIPS 140-3 and Common Criteria scope for U.S. customers, supporting deals of \textbf{\$3.9M+}.
 \end{itemize}
 
 \role{Junior Project Management Compliance Analyst}{Feb 2023 -- Feb 2025}
@@ -89,16 +74,16 @@ Analyze how network security products protect keys and data, and prove it to NIS
 
 \role{Junior Compliance Analyst}{Jul 2022 -- Feb 2023}
 \begin{itemize}
-  \item Analyzed the \textbf{FIPS 140-2 to FIPS 140-3 transition} (ISO/IEC 19790/24759) and co-built software-module evidence packages with a Senior Director.
+  \item Analyzed the \textbf{FIPS 140-2 to FIPS 140-3 transition} (ISO/IEC 19790/24759) and built evidence packages for software modules.
   \item Designed and executed \textbf{Common Criteria EAL4} test cases; supported IPv6 compliance testing with the UNH lab.
 \end{itemize}
 
 \section{Certifications}
-CompTIA CySA+ (2025) \sep CompTIA Security+ (2025) \sep Fortinet Certified Associate\pick{ \sep INE eJPT}{}{ \sep INE eJPT}
+CompTIA CySA+ (2025) \sep CompTIA Security+ (2025) \sep Fortinet Certified Associate \sep INE eJPT
 
-\section{Education\pick{ \& Publication}{}{ \& Publication}}
+\section{Education \& Publication}
 \role{MEng, Information Systems Security --- \normalfont Concordia University, Montr\'eal}{2022}
 \role{BE, Information Technology --- \normalfont University Institute of Engineering and Technology, Panjab University}{2019}
-\pick{\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022}{}{\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022}
+\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022
 
 \end{document}

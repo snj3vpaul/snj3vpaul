@@ -1,10 +1,8 @@
 #!/bin/sh
-# Builds cv-general.pdf (served on the site), cv-grc.pdf and cv-prodsec.pdf.
+# Builds cv.pdf and copies it to the site (../cv.pdf, ../public/cv.pdf).
 set -e
 cd "$(dirname "$0")"
-for v in general grc prodsec; do
-  pdflatex -interaction=nonstopmode -jobname=cv-$v "\def\variant{$v}\input{cv.tex}" >/dev/null
-  pdflatex -interaction=nonstopmode -jobname=cv-$v "\def\variant{$v}\input{cv.tex}" >/dev/null
-done
-cp cv-general.pdf ../cv.pdf && cp cv-general.pdf ../public/cv.pdf
+pdflatex -interaction=nonstopmode cv.tex >/dev/null
+pdflatex -interaction=nonstopmode cv.tex >/dev/null
+cp cv.pdf ../cv.pdf && cp cv.pdf ../public/cv.pdf
 rm -f *.aux *.log *.out
