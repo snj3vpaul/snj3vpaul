@@ -9,6 +9,14 @@
 \usepackage{enumitem}
 \usepackage[hidelinks,pdftitle={Sanjeev Kumar Paul - Resume},pdfauthor={Sanjeev Kumar Paul}]{hyperref}
 \usepackage{tabularx}
+\usepackage{etoolbox}
+
+% Variant switch. Default "general" (the copy served on the website).
+% Build another with:  pdflatex -jobname=cv-grc "\def\variant{grc}\input{cv.tex}"
+% Variants: general, grc, prodsec. Facts are identical in all; only headline,
+% summary, skills order and the publication line change.
+\providecommand{\variant}{general}
+\newcommand{\pick}[3]{\ifdefstring{\variant}{grc}{#2}{\ifdefstring{\variant}{prodsec}{#3}{#1}}}
 
 % ATS: make every glyph map back to Unicode text
 \input{glyphtounicode}
@@ -37,20 +45,29 @@
 
 \begin{center}
   {\LARGE\bfseries Sanjeev Kumar Paul}\\[4pt]
-  Cybersecurity Professional \textbar{} Security Assurance \sep Cryptography \sep Compliance \sep Program Delivery\\[3pt]
+  \pick{Security Assurance \& Cryptographic Validation \textbar{} FIPS 140-3 \sep Common Criteria \sep NIST CMVP}%
+       {GRC \& Security Compliance \textbar{} FIPS 140-3 \sep Common Criteria \sep NIST SP 800-53}%
+       {Product Security \& Cryptographic Validation \textbar{} FIPS 140-3 \sep Common Criteria \sep ACVP}\\[3pt]
   {\small Ottawa, ON \sep +1 514 572 9005 \sep \href{mailto:sanjeevkumarpaul25@gmail.com}{sanjeevkumarpaul25@gmail.com} \sep \href{https://www.linkedin.com/in/sanjeev-kumar-paul/}{linkedin.com/in/sanjeev-kumar-paul}\\[1pt]
-  \href{https://snj3vpaul.vercel.app}{snj3vpaul.vercel.app} \sep \href{https://github.com/snj3vpaul/}{github.com/snj3vpaul} \sep Security clearance eligible}
+  \href{https://snj3vpaul.vercel.app}{snj3vpaul.vercel.app} \sep \href{https://github.com/snj3vpaul/}{github.com/snj3vpaul} \sep Eligible for security clearance}
 \end{center}
 
-\section{Professional Summary}
-I take security work from requirement to sign-off on my own: read the standard, test the product, write the evidence, and close the reviewer's questions. That skill set carries to any team that has to prove a product or organization is secure, whether in product security, GRC or security engineering. Track record at Fortinet: the evidence behind \textbf{2 CMVP-validated modules} (\#4931, the company's \textbf{first FIPS 140-3 VPN validation}, and \#5493), \textbf{2 more in review}, a \textbf{Common Criteria evaluation} under Australia's AISEP, \textbf{5--6 programs run in parallel with minimal oversight}, and pre-sales support on \textbf{\$3.9M+ deals}.
+\section{Summary}
+\pick{%
+Led \textbf{Fortinet's first FIPS 140-3 VPN validation} and delivered the evidence behind \textbf{2 CMVP certificates}, with \textbf{2 more in review} and a \textbf{Common Criteria evaluation} under way. Run \textbf{5--6 validation programs in parallel} with minimal oversight, close lab comments \textbf{within 2 days}, and support \textbf{\$3.9M+ deals} in pre-sales.%
+}{%
+Turn security standards into audit-ready evidence: led \textbf{Fortinet's first FIPS 140-3 VPN validation}, delivered the evidence behind \textbf{2 CMVP certificates}, with \textbf{2 more in review} and a \textbf{Common Criteria evaluation} under way. Run \textbf{5--6 compliance programs in parallel} with minimal oversight and close assessor comments \textbf{within 2 days}.%
+}{%
+Analyze how network security products protect keys and data, and prove it to NIST: led \textbf{Fortinet's first FIPS 140-3 VPN validation}, did the boundary, CSP and self-test analysis behind \textbf{2 CMVP certificates} (\textbf{2 more in review}), and built an \textbf{automated ACVP test harness}. Run \textbf{5--6 module programs in parallel} with minimal oversight.%
+}
 
 \section{Skills}
+\newcommand{\skEng}{\item \textbf{Security engineering:} cryptographic boundary analysis, key and CSP lifecycle, self-tests, entropy and DRBG, protocol testing (TLS, SSH), X.509 PKI, test automation}
+\newcommand{\skGrc}{\item \textbf{Standards \& compliance:} FIPS 140-3, ISO/IEC 19790/24759, NIST SP 800-53, SP 800-90A/B, SP 800-140B, Common Criteria, NDcPP v4, CMVP, ACVP; control mapping, audit-ready evidence}
+\newcommand{\skDel}{\item \textbf{Delivery:} independent ownership of multi-team programs, lab and assessor liaison, technical writing, pre-sales advisory}
+\newcommand{\skTool}{\item \textbf{Tools:} OpenSSL (CA chains, keys), Wireshark, Nmap, SSHScan, KVM, Linux, Python, Bash, Git, Jira}
 \begin{itemize}
-  \item \textbf{Security engineering:} cryptographic boundary analysis, key and CSP lifecycle, self-tests, entropy and DRBG, protocol testing (TLS, SSH), X.509 PKI, test automation
-  \item \textbf{Risk \& compliance:} FIPS 140-3, ISO/IEC 19790/24759, NIST SP 800-53, SP 800-90A/B, SP 800-140B, Common Criteria, NDcPP v4, CMVP, ACVP; control mapping and audit-ready evidence
-  \item \textbf{Delivery:} independent ownership of multi-team programs, lab and auditor liaison, technical writing, pre-sales advisory
-  \item \textbf{Tools:} OpenSSL (CA chains, keys), Wireshark, Nmap, SSHScan, KVM, Linux, Python, Bash, Git, Jira
+  \pick{\skGrc\skEng\skDel\skTool}{\skGrc\skDel\skEng\skTool}{\skEng\skTool\skGrc\skDel}
 \end{itemize}
 
 \section{Professional Experience}
@@ -58,13 +75,13 @@ I take security work from requirement to sign-off on my own: read the standard, 
 
 \role{Project Management Compliance Analyst}{Feb 2025 -- Present}
 \begin{itemize}
-  \item Own the FIPS 140-3 documentation for all current Fortinet modules, running \textbf{5--6 software and firmware module programs in parallel} under NIST CMVP and closing lab and CMVP comments \textbf{within 2 days}.
   \item Delivered the evidence behind \textbf{CMVP Certificate~\#5493} (Aug~2026), FortiClient Crypto Module v1.0: defined the boundary, enumerated approved services and CSPs, and specified self-tests and zeroization in the Security Policy and FSM.
-  \item Built \textbf{FortiProxy firmware and VM evidence packages} in parallel (Security Policy, FSM, Vendor Evidence, SP 800-90B entropy); both now under CMVP review.
+  \item Own the FIPS 140-3 documentation for all current Fortinet modules, running \textbf{5--6 software and firmware programs in parallel} and closing lab and CMVP comments \textbf{within 2 days}.
+  \item Built \textbf{FortiProxy firmware and VM evidence packages} in parallel (Security Policy, FSM, Vendor Evidence, SP 800-90B entropy); both now in CMVP review.
   \item Contributing to the \textbf{Common Criteria evaluation of FortiProxy 7.4}, Fortinet's secure web gateway, under Australia's AISEP.
+  \item Built an \textbf{automated ACVP test harness} script for software-module algorithm testing.
   \item Advise Sales Engineers on FIPS 140-3 and Common Criteria scope for U.S. customers, supporting deals of \textbf{\$3.9M+}.
   \item Leading the \textbf{NDcPP v4 transition}; built reusable KVM test environments for repeatable lab setups.
-  \item Built an \textbf{automated ACVP test harness} script for software-module algorithm testing.
 \end{itemize}
 
 \role{Junior Project Management Compliance Analyst}{Feb 2023 -- Feb 2025}
@@ -80,11 +97,11 @@ I take security work from requirement to sign-off on my own: read the standard, 
 \end{itemize}
 
 \section{Certifications}
-CompTIA CySA+ (2025) \sep CompTIA Security+ (2025) \sep Fortinet Certified Associate \sep INE eJPT
+CompTIA CySA+ (2025) \sep CompTIA Security+ (2025) \sep Fortinet Certified Associate\pick{ \sep INE eJPT}{}{ \sep INE eJPT}
 
-\section{Education \& Publication}
+\section{Education\pick{ \& Publication}{}{ \& Publication}}
 \role{MEng, Information Systems Security --- \normalfont Concordia University, Montr\'eal}{2022}
 \role{BE, Information Technology --- \normalfont University Institute of Engineering and Technology, Panjab University}{2019}
-\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022
+\pick{\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022}{}{\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022}
 
 \end{document}
