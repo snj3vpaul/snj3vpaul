@@ -1,0 +1,89 @@
+% Sanjeev Kumar Paul -- résumé. Build: ./build.sh (see README.md).
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks,pdftitle={Sanjeev Kumar Paul - Resume},pdfauthor={Sanjeev Kumar Paul}]{hyperref}
+\usepackage{tabularx}
+
+% ATS: make every glyph map back to Unicode text
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\linespread{0.97}
+\raggedbottom
+\emergencystretch=3em
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % no split words (cleaner ATS text)
+
+% Section headings: bold, full-width rule underneath (matches the Jan 2026 CV)
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-6pt}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,parsep=0pt,topsep=2pt,label=\textbullet}
+
+% \role{Title}{Dates}
+\newcommand{\role}[2]{%
+  \vspace{2pt}\begin{tabularx}{\textwidth}{@{}X r@{}}\textbf{#1} & \textit{#2}\end{tabularx}\par}
+\newcommand{\sep}{\unskip\enspace\textperiodcentered\enspace\ignorespaces}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Sanjeev Kumar Paul}\\[4pt]
+  Product Security Certification\\[3pt]
+  {\small Ottawa, ON \sep +1 514 572 9005 \sep \href{mailto:sanjeevkumarpaul25@gmail.com}{sanjeevkumarpaul25@gmail.com} \sep \href{https://www.linkedin.com/in/sanjeev-kumar-paul/}{linkedin.com/in/sanjeev-kumar-paul}\\[1pt]
+  \href{https://snj3vpaul.vercel.app}{snj3vpaul.vercel.app} \sep \href{https://github.com/snj3vpaul/}{github.com/snj3vpaul} \sep Eligible for Canadian security clearance}
+\end{center}
+
+\section{Summary}
+Led \textbf{Fortinet's first FIPS 140-3 VPN validation} and delivered the evidence behind \textbf{2 CMVP certificates}, with \textbf{2 more in review} and a \textbf{Common Criteria evaluation} under way. Bring hands-on cryptographic analysis, fluency in NIST and ISO standards, and independent ownership of multi-team programs to security assurance, GRC and product security teams.
+
+
+\section{Skills}
+\newcommand{\skEng}{\item \textbf{Security engineering:} cryptographic boundary analysis, key and CSP lifecycle, self-tests, entropy and DRBG, protocol testing (TLS, SSH), X.509 PKI, test automation}
+\newcommand{\skGrc}{\item \textbf{Standards \& compliance:} FIPS 140-3, ISO/IEC 19790/24759, NIST SP 800-53, SP 800-90A/B, SP 800-140B, Common Criteria, NDcPP v4, CMVP, ACVP; control mapping, audit-ready evidence}
+\newcommand{\skTool}{\item \textbf{Tools:} OpenSSL (CA chains, keys), Wireshark, Nmap, SSHScan, KVM, Linux, Python, Bash, Git, Jira}
+\begin{itemize}
+  \skGrc\skEng\skTool
+\end{itemize}
+
+\section{Professional Experience}
+\textbf{Fortinet} --- \textit{Ottawa, ON}
+
+\role{Project Management Compliance Analyst}{Feb 2025 -- Present}
+\begin{itemize}
+  \item Delivered the evidence behind \textbf{CMVP Certificate~\#5493} (Aug~2026), FortiClient Crypto Module v1.0: defined the boundary, enumerated approved services and CSPs, and specified self-tests and zeroization in the Security Policy and FSM.
+  \item Own the FIPS 140-3 documentation for all current Fortinet modules, running \textbf{5--6 software and firmware programs in parallel} with minimal oversight and closing lab and CMVP comments \textbf{within 2 days}.
+  \item Built \textbf{FortiProxy firmware and VM evidence packages} in parallel (Security Policy, FSM, Vendor Evidence, SP 800-90B entropy); both now in CMVP review.
+  \item Built an \textbf{automated ACVP test harness} for software-module algorithm testing and reusable KVM test environments; leading the \textbf{NDcPP v4 transition}.
+  \item Advise Sales Engineers on FIPS 140-3 and Common Criteria scope for U.S. customers, supporting deals of \textbf{\$3.9M+}.
+\end{itemize}
+
+\role{Junior Project Management Compliance Analyst}{Feb 2023 -- Feb 2025}
+\begin{itemize}
+  \item Delivered the evidence behind \textbf{CMVP Certificate~\#4931} (Dec~2024), FortiClient Crypto Library 7.0.2, as primary liaison with the accredited lab from scoping to validation.
+  \item Ran \textbf{ACVP} testing for AES, RSA, SHA, HMAC and ECDSA; validated modules in FIPS mode on virtual and hardware platforms; authored Security Policies and Wireshark, Nmap and SSHScan protocol evidence.
+\end{itemize}
+
+\role{Junior Compliance Analyst}{Jul 2022 -- Feb 2023}
+\begin{itemize}
+  \item Analyzed the \textbf{FIPS 140-2 to FIPS 140-3 transition} (ISO/IEC 19790/24759) and built evidence packages for software modules.
+  \item Designed and executed \textbf{Common Criteria EAL4} test cases; supported IPv6 compliance testing with the UNH lab.
+\end{itemize}
+
+\section{Certifications}
+CompTIA CySA+ (2025) \sep CompTIA Security+ (2025) \sep Fortinet Certified Associate \sep INE eJPT
+
+\section{Education \& Publication}
+\role{MEng, Information Systems Security --- \normalfont Concordia University, Montr\'eal}{2022}
+\role{BE, Information Technology --- \normalfont University Institute of Engineering and Technology, Panjab University}{2019}
+\vspace{2pt}\textbf{Publication:} \href{https://www.journalijar.com/uploads/2022/04/6276555b2375a_IJAR-39401.pdf}{SoK: Is iPhone Actually Secure?} --- \textit{International Journal of Advanced Research (IJAR)}, 2022
+
+\end{document}
