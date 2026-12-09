@@ -2,69 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1C1C1E">
-  <meta name="description" content="FortiProxy firmware &amp; VM — Coordinating two Level 1 validations, firmware and VM, through CMVP review. A case study by Sanjeev K Paul.">
-  <meta property="og:title" content="FortiProxy firmware &amp; VM · Sanjeev K Paul">
-  <meta property="og:image" content="https://snj3vpaul.vercel.app/og.png">
-  <title>FortiProxy firmware &amp; VM · Sanjeev K Paul</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FortiProxy firmware and VM · Sanjeev K Paul</title>
+  <meta name="description" content="Coordinating two FIPS 140-3 Level 1 validations, firmware and VM, through CMVP review.">
+  <meta name="theme-color" content="#111113">
+  <link rel="canonical" href="https://snj3vpaul.vercel.app/project-fortiproxy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sanjeev K Paul">
+  <meta property="og:url" content="https://snj3vpaul.vercel.app/project-fortiproxy.html">
+  <meta property="og:title" content="FortiProxy firmware and VM · Sanjeev K Paul">
+  <meta property="og:description" content="Coordinating two FIPS 140-3 Level 1 validations, firmware and VM, through CMVP review.">
+  <meta property="og:image" content="https://snj3vpaul.vercel.app/og.png?v=4">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/site.css">
   <script>document.documentElement.classList.add('js');</script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="script.js" defer></script>
-  <script src="life.js" defer></script>
 </head>
-<body class="cs-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="topbar">
-    <a class="brand" href="index.html">Sanjeev K Paul</a>
-    <nav class="nav" aria-label="Primary"><a href="index.html#work">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
-    <a class="nav-resume" href="cv.pdf" target="_blank" rel="noopener noreferrer">Résumé PDF</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden><a href="index.html#work">Work</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="cv.pdf" target="_blank" rel="noopener noreferrer">Résumé PDF</a></nav>
-  </header>
-  <main id="main" class="cs">
-    <div class="wrap">
-      <a class="link pp-back" href="index.html#work-fortiproxy"><span aria-hidden="true">←</span> Back</a>
-      <header class="cs-hero">
-        <h1 class="cs-h1" style="view-transition-name: t-fproxy">FortiProxy firmware &amp; VM</h1>
-        <p class="eyebrow cs-kicker">At Fortinet · FIPS 140-3</p>
-        <p class="case-status "><span class="mark " aria-hidden="true"></span>Submitted · in CMVP review</p>
-        <p class="cs-lead">Coordinating two Level 1 validations, firmware and VM, through CMVP review.</p>
-      </header>
-      <dl class="cs-ledger" data-reveal><div><dt>Modules</dt><dd>Two: firmware and virtual machine</dd></div><div><dt>Level</dt><dd>Security Level 1 targets</dd></div><div><dt>Status</dt><dd>Submitted to NIST CMVP, in review</dd></div><div><dt>Standard</dt><dd>FIPS 140-3</dd></div></dl>
-      <figure class="cs-fig" data-reveal>
-        <div class="cs-fig-frame"><svg class="cs-track" viewBox="0 0 1000 200" role="img" aria-label="Validation stages; three complete, validation in review"><line class="trk-base" x1="110" y1="90" x2="890" y2="90"/><line class="trk-done" pathLength="1" x1="110" y1="90" x2="630" y2="90"/><line class="trk-now" x1="630" y1="90" x2="890" y2="90"/><g class="trk-node is-done" style="--i:0" transform="translate(110 90)"><rect x="-9" y="-9" width="18" height="18"/><text class="trk-num" y="-28">01</text><text class="trk-name" y="44">Scoped</text></g><g class="trk-node is-done" style="--i:1" transform="translate(370 90)"><rect x="-9" y="-9" width="18" height="18"/><text class="trk-num" y="-28">02</text><text class="trk-name" y="44">Tested</text></g><g class="trk-node is-done" style="--i:2" transform="translate(630 90)"><rect x="-9" y="-9" width="18" height="18"/><text class="trk-num" y="-28">03</text><text class="trk-name" y="44">Submitted</text></g><g class="trk-node is-now" style="--i:3" transform="translate(890 90)"><rect x="-9" y="-9" width="18" height="18"/><text class="trk-num" y="-28">04</text><text class="trk-name" y="44">Validated</text></g></svg></div>
-        <figcaption>Fig. 1 · Where it stands — scoped, tested and submitted; validation is in CMVP review.</figcaption>
-      </figure>
-      <div class="cs-rows">
-      <section class="cs-row" data-reveal>
-        <h2 class="section-title cs-title">What it is</h2>
-        <div class="cs-body"><p>Two FortiProxy cryptographic modules going through FIPS 140-3 validation in parallel: one for the firmware, one for the virtual machine. Both target Security Level 1.</p></div>
-      </section>
-      <section class="cs-row" data-reveal>
-        <h2 class="section-title cs-title">My part</h2>
-        <div class="cs-body"><ul class="cs-list"><li><b>Planning.</b> Planning both validations.</li><li><b>Evidence delivery.</b> Getting the right evidence to the lab in the shape it needs.</li><li><b>Lab findings.</b> Working through what the lab raises, with engineering.</li><li><b>KVM test environments.</b> The environments the virtual-machine module is tested in.</li></ul></div>
-      </section>
-      </div>
-      <p class="cs-note" data-reveal><b>Note</b>Certificates are issued to modules, not people. This page says what my part was.</p>
-      
-    </div>
-    <nav class="cs-next" aria-label="Next case study">
-      <a class="wrap" href="project-forkcast.html">
-        <span class="eyebrow">Next case study</span>
-        <span class="cs-next-title">ForkCast <span aria-hidden="true">→</span></span>
-        <span class="cs-next-lead">Turns decision text into flowcharts, and flags what the text leaves unsaid.</span>
-      </a>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-out" viewBox="0 0 14 14"><path d="M3.5 10.5l7-7M5 3.5h5.5V9" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-r" viewBox="0 0 14 14"><path d="M1.5 7h10.5M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-l" viewBox="0 0 14 14"><path d="M12.5 7H2M6 3L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><rect x=".5" y=".5" width="23" height="23" fill="none" stroke="currentColor" opacity=".5"/><path d="M6 17.5c1.2 1 2.6 1.5 4 1.5 2.3 0 3.6-1.1 3.6-2.7 0-3.6-7.2-2.2-7.2-6.4C6.4 8.3 7.9 7 10.2 7c1.2 0 2.4.4 3.4 1.1" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="16" y="15.5" width="3.5" height="3.5" fill="#9dc3e6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav solid" id="nav">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Sanjeev K Paul, home"><svg aria-hidden="true"><use href="#i-mark"/></svg>Sanjeev K Paul</a>
+    <nav class="menu" aria-label="Site">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#beyond">Beyond Work</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cv" href="cv.pdf" download>Résumé ↓</a>
     </nav>
-  </main>
-  <footer class="footer">
-    <p class="footer-mark" aria-hidden="true">Sanjeev K Paul</p>
-    <span>Sanjeev K Paul · Ottawa</span>
-    <span>© 2026</span>
-  </footer>
+    <a class="burger" href="index.html#work" style="display:none" id="bk">Back</a>
+  </div>
+</header>
+<style>@media (max-width: 880px) { #bk { display: block !important; } }</style>
+<main id="main">
+<section class="cs-hero">
+  <div class="wrap grid">
+    <a class="back label" href="index.html#work" style="grid-column:1/-1"><svg width="12" height="12" aria-hidden="true"><use href="#i-l"/></svg>Back to Work</a>
+    <p class="kick label" style="grid-column:1/-1">At Fortinet · FIPS 140-3 · Submitted, in CMVP review</p>
+    <h1>FortiProxy firmware and VM</h1>
+    <p class="lede">Coordinating two Level 1 validations, firmware and VM, through CMVP review.</p>
+  </div>
+</section>
+<section class="cs-facts"><div class="wrap"><dl><div><dt>Modules</dt><dd>Two: firmware and virtual machine</dd></div><div><dt>Level</dt><dd>Security Level 1 targets</dd></div><div><dt>Status</dt><dd>Submitted to NIST CMVP, in review</dd></div><div><dt>Standard</dt><dd>FIPS 140-3</dd></div></dl></div></section>
+<section class="paper cs-body">
+  <div class="wrap grid">
+    <figure class="cs-stages rv" style="margin:0"><ol class="track"><li class="done"><small>01</small>Scoped</li><li class="done"><small>02</small>Tested</li><li class="done"><small>03</small>Submitted</li><li class="now"><small>04</small>In CMVP review</li></ol>
+  <figcaption class="label" style="margin-top:1.4rem;color:var(--ink-3);letter-spacing:.08em;text-transform:none;font-size:.78rem">Fig. 1 · Where it stands: scoped, tested and submitted; validation is in CMVP review.</figcaption></figure>
+    <div class="cs-block rv"><h2>What it is</h2><p>Two FortiProxy cryptographic modules going through FIPS 140-3 validation in parallel: one for the firmware, one for the virtual machine. Both target Security Level 1.</p></div>
+    <div class="cs-block rv"><h2>My part</h2><dl><div><dt>Planning</dt><dd>Planning both validations.</dd></div><div><dt>Evidence delivery</dt><dd>Getting the right evidence to the lab in the shape it needs.</dd></div><div><dt>Lab findings</dt><dd>Working through what the lab raises, with engineering.</dd></div><div><dt>KVM test environments</dt><dd>The environments the virtual-machine module is tested in.</dd></div></dl></div>
+    
+    <p class="cs-note rv">Certificates are issued to modules, not people. This page says what my part was.</p>
+    <div class="cs-links rv"><a class="lnk" href="index.html#work">Back to the work <svg class="ar r"><use href="#i-r"/></svg></a></div>
+  </div>
+</section>
+<section class="cs-next"><div class="wrap"><a href="project-forkcast.html"><span class="label">Next case study</span><b>ForkCast →</b><span>Turns decision text into flowcharts, and flags what the text leaves unsaid.</span></a></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap grid">
+    <div class="sig"><p>Sanjeev K Paul<small>Ottawa, Canada · © 2026</small></p></div>
+    <p class="digest"><a class="lnk" href="mailto:sanjeevkumarpaul25@gmail.com?subject=Hello%20Sanjeev">Email me <svg class="ar"><use href="#i-out"/></svg></a></p>
+  </div>
+</footer>
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
 </body>
 </html>

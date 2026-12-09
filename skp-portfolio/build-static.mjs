@@ -44,7 +44,8 @@ while (queue.length) {
   seen.add(rel);
   const src = join(root, rel);
   try { await stat(src); } catch { missing.push(rel); continue; }
-  if (/\.(html|css|js)$/.test(rel)) queue.push(...refsIn(rel, await readFile(src, 'utf8')));
+  // references resolve against the referencing file's folder (assets/site.css -> ../fonts/...)
+  if (/\.(html|css|js)$/.test(rel)) queue.push(...refsIn(rel, await readFile(src, 'utf8')).map(r => normalize(join(dirname(rel), r))));
 }
 
 if (missing.length) {
