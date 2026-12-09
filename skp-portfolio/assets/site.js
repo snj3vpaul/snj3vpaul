@@ -100,10 +100,10 @@ const rosette = (() => {
   const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: true, alpha: true });
   if (!gl) { cv.remove(); return null; }
   const vs = 'attribute vec2 p;varying vec2 uv;void main(){uv=p;gl_Position=vec4(p,0.,1.);}';
-  const fs = `precision highp float;varying vec2 uv;uniform float t;uniform float k;uniform vec2 res;
+  const fs = `precision highp float;varying vec2 uv;uniform float t;uniform float k;uniform float s;uniform vec2 res;
   void main(){
     vec2 q=uv*vec2(res.x/res.y,1.);
-    float r=length(q), a=atan(q.y,q.x);
+    float r=length(q)/(1.+s*.9), a=atan(q.y,q.x)+s*.6;
     float px=2./res.y;
     float L=0.;
     // two opposed families per ring make the lattice of security printing
@@ -123,7 +123,7 @@ const rosette = (() => {
     float outer=1.-smoothstep(0.,px*1.2,abs(r-.92)-px*.4);
     float inner=1.-smoothstep(0.,px*1.2,abs(r-.22)-px*.3);
     float reveal=smoothstep(k-.08,k,(a+3.14159)/6.28318)*-1.+1.;
-    float c=clamp(L*.38+outer*.4+inner*.3,0.,1.)*reveal;
+    float c=clamp(L*.38+outer*.4+inner*.3,0.,1.)*reveal*(1.-s*.85)*(1.-smoothstep(.82,1.,max(abs(uv.x),abs(uv.y))));
     vec3 col=vec3(.616,.765,.902);
     gl_FragColor=vec4(col*c,c);
   }`;
@@ -138,12 +138,12 @@ const rosette = (() => {
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const uT = gl.getUniformLocation(pr, 't'), uK = gl.getUniformLocation(pr, 'k'), uR = gl.getUniformLocation(pr, 'res');
+  const uS = gl.getUniformLocation(pr, 's'), uT = gl.getUniformLocation(pr, 't'), uK = gl.getUniformLocation(pr, 'k'), uR = gl.getUniformLocation(pr, 'res');
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   cv.parentElement.classList.add('gl');
-  let phase = 0, reveal = RM ? 1.1 : 0, queued = false;
+  let prog = 0, phase = 0, reveal = RM ? 1.1 : 0, queued = false;
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); gl.viewport(0, 0, cv.width, cv.height); };
-  const draw = () => { queued = false; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, phase); gl.uniform1f(uK, reveal); gl.uniform2f(uR, cv.width, cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  const draw = () => { queued = false; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(uT, phase); gl.uniform1f(uS, prog); gl.uniform1f(uK, reveal); gl.uniform2f(uR, cv.width, cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
   const req = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   size(); draw();
   addEventListener('resize', () => { size(); req(); });
@@ -152,7 +152,7 @@ const rosette = (() => {
     const intro = now => { const x = Math.min((now - t0) / 2400, 1); reveal = 1.1 * (1 - Math.pow(1 - x, 3)); draw(); if (x < 1) requestAnimationFrame(intro); };
     requestAnimationFrame(intro);
   }
-  return window.__ros = { scroll(y) { if (RM) return; const p = y * 0.0016; if (Math.abs(p - phase) > 0.0005 && y < innerHeight * 1.2) { phase = p; req(); } } };
+  return window.__ros = { scroll(y) { if (RM) return; const p = y * 0.0016, g = Math.min(Math.max(y / (innerHeight * .9), 0), 1); if ((Math.abs(p - phase) > 0.0005 || g !== prog) && y < innerHeight * 1.3) { phase = p; prog = g; req(); } } };
 })();
 
 /* ---------- guilloche seal: security-printing rosette ---------- */
